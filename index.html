@@ -521,6 +521,7 @@ function cycOfF(f){                                             // where in the 
   for(var k=0;k<22;k++){ var m = (lo+hi)/2; if(ease(m) < e) lo = m; else hi = m; }
   return i + (lo+0.3)/1.6;
 }
+function fOfN(n){ for(var i=0;i<LAST;i++) if(n <= STEPS[i+1]) return i + (n-STEPS[i])/(STEPS[i+1]-STEPS[i]); return LAST; }
 function nOfF(f){ var i = Math.min(LAST-1, Math.floor(f)); return STEPS[i] + (STEPS[i+1]-STEPS[i])*(f-i); }
 var orbEl = document.getElementById("orb");
 stage("waves", function(ctx, w, h, t){
@@ -549,44 +550,29 @@ stage("waves", function(ctx, w, h, t){
 (function(){
   var embers = [], px = null, vx = 0, lastT = 0, OL = 34, OR = 10, TY = 34;
   function span(){ var r = orbEl.getBoundingClientRect(); return {l:r.left+OL, w:r.width-OL-OR}; }
-  function setFrom(clientX){ var g = span(); WV.f = Math.max(0, Math.min(1, (clientX-g.l)/g.w))*LAST; }
+  function setFrom(clientX){ var g = span(); WV.f = fOfN(Math.max(0, Math.min(1, (clientX-g.l)/g.w))*100); }
   function release(delay){ WV.cyc = cycOfF(WV.f); WV.resumeAt = performance.now() + delay; }
   orbEl.addEventListener("pointerdown", function(e){ WV.drag = true; orbEl.classList.add("drag"); orbEl.setPointerCapture(e.pointerId); setFrom(e.clientX); e.preventDefault(); orbEl.focus({preventScroll:true}); });
   orbEl.addEventListener("pointermove", function(e){ if(WV.drag) setFrom(e.clientX); });
   ["pointerup","pointercancel"].forEach(function(n){ orbEl.addEventListener(n, function(){ if(!WV.drag) return; WV.drag = false; orbEl.classList.remove("drag"); release(700); }); });
   orbEl.addEventListener("keydown", function(e){
-    var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 0.25 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -0.25 : e.key === "Home" ? -99 : e.key === "End" ? 99 : 0;
-    if(!d) return; e.preventDefault(); WV.f = Math.max(0, Math.min(LAST, WV.f + d)); release(1600);
+    var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : e.key === "Home" ? -100 : e.key === "End" ? 100 : 0;
+    if(!d) return; e.preventDefault(); WV.f = fOfN(Math.max(0, Math.min(100, Math.round(nOfF(WV.f)) + d))); release(1600);
   });
   function glow(ctx, x, y, r, stops){ var g = ctx.createRadialGradient(x, y, 0, x, y, r); stops.forEach(function(s){ g.addColorStop(s[0], s[1]); }); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); }
   function capsule(ctx, x0, x1, y, r){ ctx.beginPath(); ctx.moveTo(x0, y-r); ctx.lineTo(x1, y-r); ctx.arc(x1, y, r, -Math.PI/2, Math.PI/2); ctx.lineTo(x0, y+r); ctx.arc(x0, y, r, Math.PI/2, Math.PI*1.5); ctx.closePath(); }
   stage("orb", function(ctx, w, h, t){
     var dt = Math.min(0.1, Math.max(0, t-lastT)); lastT = t;
-    var x0 = OL, x1 = w-OR, x = x0 + (x1-x0)*WV.f/LAST, y = TY, i, k;
+    var x0 = OL, x1 = w-OR, x = x0 + (x1-x0)*nOfF(WV.f)/100, y = TY, i, k;
     if(px === null) px = x; vx += ((x-px)/Math.max(dt, 0.008) - vx)*0.2; px = x; var lean = Math.max(-9, Math.min(9, -vx*0.05));
-    // the channel
-    capsule(ctx, x0, x1, y, 6.5); ctx.fillStyle = "#080C1E"; ctx.fill();
-    // liquid: a slow, breathing fill up to the orb
-    ctx.save(); capsule(ctx, x0, x1, y, 6.5); ctx.clip();
-    var lg = ctx.createLinearGradient(x0, 0, Math.max(x0+1, x), 0); lg.addColorStop(0, "#12206E"); lg.addColorStop(.7, "#2450E6"); lg.addColorStop(1, "#7FE9FF");
-    ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(x0-8, y+8);
-    for(var lx=x0-8; lx<=x; lx+=3){ ctx.lineTo(lx, y-3.2 + Math.sin(lx*0.09 - t*2.4)*1.5 + Math.sin(lx*0.031 + t*1.3)*1.2); }
-    ctx.lineTo(x, y+8); ctx.closePath(); ctx.fill();
-    ctx.globalCompositeOperation = "lighter";
-    for(i=0;i<3;i++){ var sx = x0 + ((t*26*(1+i*0.35) + i*97) % Math.max(1, x-x0)); glow(ctx, sx, y + Math.sin(t*2+i*2)*2, 7, [[0,"rgba(140,220,255,.5)"],[1,"rgba(140,220,255,0)"]]); }
-    ctx.restore();
+    // the channel: plain and quiet
+    capsule(ctx, x0, x1, y, 5); ctx.fillStyle = "#DEDCD3"; ctx.fill();
     // scale
     ctx.font = "10px "+FONT; ctx.textAlign = "center";
-    STEPS.forEach(function(v, j){ var tx = x0 + (x1-x0)*j/LAST, near = Math.abs(WV.f-j) < 0.5;
+    var nNow = nOfF(WV.f);
+    [0,10,20,30,40,50,60,70,80,90,100].forEach(function(v){ var tx = x0 + (x1-x0)*v/100, near = Math.abs(nNow-v) < 5;
       ctx.fillStyle = near ? BLUE : MUTED; ctx.globalAlpha = near ? 1 : .8; ctx.fillRect(Math.round(tx)-.5, y+11, 1, 4); ctx.fillText(v, tx, y+27); });
     ctx.globalAlpha = 1;
-    if(!reduce){
-      // embers drift up and trail behind the orb
-      for(i=0;i<2;i++) if(embers.length < 46) embers.push({x:x+(Math.random()-.5)*10, y:y-2, vx:(Math.random()-.5)*10 - vx*0.12, vy:-(14+Math.random()*26), r:2+Math.random()*3.2, a:1, d:.9+Math.random()*1.1});
-      for(i=embers.length-1;i>=0;i--){ var e = embers[i]; e.a -= dt*e.d; if(e.a <= 0){ embers.splice(i, 1); continue; }
-        e.x += (e.vx + Math.sin(t*5+i)*7)*dt; e.y += e.vy*dt; e.vy *= (1-dt*0.9);
-        glow(ctx, e.x, e.y, e.r*(0.6+e.a*0.7), [[0,"rgba(120,205,255,"+(0.55*e.a)+")"],[.5,"rgba(47,96,255,"+(0.28*e.a)+")"],[1,"rgba(47,84,216,0)"]]); }
-    }
     // flame tongues, leaning away from the direction of travel
     for(k=0;k<6;k++){ var u = k/5, fl = reduce ? 0 : Math.sin(t*3.1+k*1.9)*2.6*(0.4+u) + Math.sin(t*7.3+k)*1.1*u;
       glow(ctx, x + fl + lean*u*u*2.2, y - 3 - u*19 - (reduce ? 0 : (Math.sin(t*4.4+k*.8)+1)*1.6*u), 11.5 - u*7.5,
