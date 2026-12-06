@@ -59,9 +59,34 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 
 /* first attempts */
 .bound{margin-top:54px;display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:34px;align-items:center}
+.bound>*{min-width:0}
 .big{font-size:clamp(54px,9vw,104px);font-weight:500;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .big small{font-size:.36em;letter-spacing:0;margin-left:4px}
 .from{margin-top:14px;font-size:13px;opacity:.7}
+.tl-detail{min-height:176px}
+.tl-when{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tl-detail h3{font-weight:500;font-size:20px;margin:6px 0 8px;line-height:1.3}
+.tl-detail p{margin:0;font-size:14px;max-width:62ch}
+.tl-link{display:inline-block;margin-top:12px;font-size:13px;text-underline-offset:3px}
+.tl-link[hidden]{display:none}
+.tl{margin-top:26px;background:var(--card);border-radius:8px;padding:16px 0 6px}
+.tl-head{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:0 20px 8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.tl-keys{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.tl-keys i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:-6px;margin-left:4px}
+.k-q{background:var(--ink)}.k-z{background:var(--blue)}.k-c{background:var(--gold)}.k-a{background:#9A6FB8}.k-n{background:var(--g4)}
+.tl-btns button{font:inherit;border:1px solid var(--rule);background:var(--paper);border-radius:6px;width:34px;height:30px;cursor:pointer;margin-left:6px;color:var(--ink)}
+.tl-btns button:hover{background:#fff}
+.tl-scroll{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;outline-offset:-2px;-webkit-overflow-scrolling:touch}
+.tl-scroll.drag{cursor:grabbing;user-select:none}
+.tl-track{position:relative;height:262px;display:flex}
+.tl-track svg{position:absolute;left:0;top:0;height:100%;pointer-events:none}
+.ev{flex:0 0 148px;position:relative;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;padding:0;text-align:center}
+.ev .dot{position:absolute;left:50%;top:150px;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--c);transition:transform .2s,box-shadow .2s}
+.ev .yr{position:absolute;left:0;right:0;top:168px;font-size:13px;font-weight:500}
+.ev .ti{position:absolute;left:8px;right:8px;top:190px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.ev:hover .dot,.ev:focus-visible .dot,.ev.on .dot{transform:scale(1.5);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
+.ev.on .ti{color:var(--ink)}
+.ev:focus-visible{outline:2px solid var(--blue);outline-offset:-4px;border-radius:6px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
 .stat{background:var(--card);border-radius:8px;padding:18px 18px 20px}
 .stat b{display:block;font-weight:500;font-size:28px;letter-spacing:-.01em}
@@ -81,6 +106,12 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .video{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0d1117;margin-top:18px;
   box-shadow:0 30px 60px -30px rgba(31,34,30,.45)}
 .video iframe,.video>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.duo p.after{margin-top:14px}
+.duo .card{min-width:0}
+.eq{overflow-x:auto;margin:10px 0 2px;font-size:15px;color:var(--ink)}
+.eq math{margin:6px 0}
+.note a{color:var(--ink)}
+.credit a{text-underline-offset:3px}
 .note{display:grid;grid-template-columns:auto 1fr;gap:16px;margin-top:22px;font-size:13px;color:var(--muted);max-width:76ch}
 .note i{font-style:normal;color:var(--gold)}
 
@@ -92,13 +123,19 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .pill .thumb{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.6,.1,.2,1),width .35s cubic-bezier(.6,.1,.2,1)}
 .stack .layer{position:absolute;inset:0;transition:opacity .35s}
 .stack .layer.off{opacity:0;pointer-events:none}
+.poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0d1117 url(./poster.jpg) center/cover no-repeat;z-index:2;transition:opacity .4s}
+.poster.gone{opacity:0;pointer-events:none}
+.poster .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(242,241,234,.94);transition:transform .2s}
+.poster .play::after{content:"";position:absolute;left:31px;top:24px;border-left:22px solid #1F221E;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.poster:hover .play{transform:scale(1.07)}
+.poster .p0{position:absolute;left:18px;bottom:14px;color:#DAD7CC;font:12px/1 "IBM Plex Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
 #scope{height:110px;margin-top:26px}
 .credit{font-size:13px;margin-top:6px;min-height:3.2em;max-width:70ch}
 .clock{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.1em;opacity:.65;margin-top:16px}
 
 /* footer */
 footer{background:var(--deep);color:#DAD7CC;padding:64px 0 54px;font-size:13px}
-footer .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px}
+footer .cols{display:grid;grid-template-columns:minmax(0,60ch);gap:34px}
 footer h4{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8F8C82;margin:0 0 12px}
 footer p{margin:0 0 8px}
 footer a{color:#F2F1EA;text-underline-offset:3px}
@@ -121,6 +158,7 @@ footer .fine b{color:#E9B955;font-weight:500}
   section.band,#overview{padding:76px 0 84px}.pill button{padding:10px 16px}
   #flower{max-width:320px}
 }
+@media(max-width:560px){.brand .bt{display:none}.nav nav{white-space:nowrap}.tl-keys{margin-left:0}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero .cue span{animation:none}
 }
@@ -131,46 +169,78 @@ footer .fine b{color:#E9B955;font-weight:500}
 <div class="nav"><div class="nav-in">
   <a class="brand" href="#top" aria-label="Riemann with music, top of page">
     <svg viewBox="0 0 30 18" aria-hidden="true"><path d="M0 17 L6 7 L10 12 L16 1 L21 10 L25 6 L30 17Z" fill="#3F6B4F"/><path d="M0 17.5H30" stroke="#1F221E"/></svg>
-    Riemann with music
+    <span class="bt">Riemann with music</span>
   </a>
   <nav>
-    <a href="#attempts" data-s="attempts">First attempts</a>
-    <a href="#overview" data-s="overview">Overview</a>
     <a href="#music" data-s="music">With music</a>
+    <a href="#attempts" data-s="attempts">First attempts</a>
+    <a href="#overview" data-s="overview">History</a>
   </nav>
 </div></div>
 
 <div class="rail" aria-hidden="true">
   <a href="#top" data-s="top"><i></i><span>Start</span></a>
-  <a href="#attempts" data-s="attempts"><i></i><span>01 First attempts</span></a>
-  <a href="#overview" data-s="overview"><i></i><span>02 Overview</span></a>
-  <a href="#music" data-s="music"><i></i><span>03 With music</span></a>
+  <a href="#music" data-s="music"><i></i><span>01 With music</span></a>
+  <a href="#attempts" data-s="attempts"><i></i><span>02 First attempts</span></a>
+  <a href="#overview" data-s="overview"><i></i><span>03 History</span></a>
 </div>
 
 <header class="hero" id="top">
   <div class="wrap">
     <h1>The oldest riddle of the primes, set to music.</h1>
     <p>A short journey into the Riemann hypothesis. Watch, listen, scroll.</p>
-    <div class="cue"><span>&darr;</span>&nbsp; this ridge is the zeta function. Each valley floor is a zero.</div>
   </div>
   <canvas id="ridge" role="img" aria-label="A mountain range whose outline is the size of the Riemann zeta function along the critical line. Each valley that touches the ground marks a zero."></canvas>
 </header>
 
+<section class="band sky" id="music">
+  <div class="wrap">
+    <p class="label reveal">/ 01 &nbsp; Riemann with music &middot; November 2026</p>
+    <p class="lede reveal" style="margin-top:0">Switch to toggle the music. Which do you prefer?</p>
+
+    <div class="pill reveal" role="group" aria-label="Choose a soundtrack">
+      <span class="thumb" aria-hidden="true"></span>
+      <button type="button" data-k="bach" aria-pressed="true">Riemann with music (Bach)</button>
+      <button type="button" data-k="hogwarts" aria-pressed="false">Riemann with music (Hogwarts)</button>
+    </div>
+
+    <div class="video stack reveal">
+      <div class="layer" data-k="bach"><div id="yt-bach"></div></div>
+      <div class="layer off" data-k="hogwarts"><div id="yt-hogwarts"></div></div>
+      <button type="button" class="poster" id="poster" aria-label="Play from the beginning"><span class="play" aria-hidden="true"></span><span class="p0">0:00 &middot; play from the start</span></button>
+    </div>
+    <div class="clock" id="clock">0:00 / 8:46</div>
+    <canvas id="scope" aria-hidden="true"></canvas>
+    <p class="credit" id="credit"></p>
+  </div>
+</section>
+
 <section class="band sage" id="attempts">
   <div class="wrap">
-    <p class="label reveal">/ 01 &nbsp; First attempts &middot; August 2026</p>
-    <h2 class="reveal">It began with a near miss.</h2>
-    <p class="lede reveal">Anthropic asked Claude to attempt the Riemann hypothesis itself. It did not prove it. On the way, it moved a record that had stood for decades.</p>
+    <p class="label reveal">/ 02 &nbsp; First attempts with Claude &middot; August 2026</p>
+    <h2 class="reveal">FAIL (or First Attempts In Learning?)</h2>
+    <p class="lede reveal">A staff member at Anthropic was playing around and asked Claude to try and solve the Riemann hypothesis. It failed, but remarkably, it improved a bound that had stood for decades.</p>
 
     <div class="bound reveal">
       <div>
         <div class="big"><span id="pct">41.6</span><small>%</small></div>
         <div class="from">of zeros proven to sit on the line<br>previous record: 41.6%</div>
       </div>
-      <div class="card">
-        <canvas id="line" style="height:110px" role="img" aria-label="Zeros of the zeta function drawn as dots along the critical line. The filled share grows from 41.6 percent to 67.2 percent."></canvas>
-        <div class="cap">The critical line, with its first hundred zeros. Filled dots show the proven share (illustrative).</div>
+      <div class="card tl-detail" id="tl-detail" aria-live="polite">
+        <div class="tl-when"></div>
+        <h3></h3>
+        <p></p>
+        <a class="tl-link" target="_blank" rel="noopener" hidden>Source &rarr;</a>
       </div>
+    </div>
+
+    <div class="tl reveal">
+      <div class="tl-head">
+        <span>167 years in one line &middot; drag, scroll or tap</span>
+        <span class="tl-keys"><i class="k-q"></i>the question <i class="k-z"></i>zeros on the line <i class="k-c"></i>computation <i class="k-a"></i>cousins <i class="k-n"></i>2026</span>
+        <span class="tl-btns"><button type="button" data-d="-1" aria-label="Scroll timeline left">&larr;</button><button type="button" data-d="1" aria-label="Scroll timeline right">&rarr;</button></span>
+      </div>
+      <div class="tl-scroll" id="tl-scroll" tabindex="0" aria-label="Timeline of the Riemann hypothesis. Scroll sideways."><div class="tl-track" id="tl-track"></div></div>
     </div>
 
     <div class="stats">
@@ -187,58 +257,46 @@ footer .fine b{color:#E9B955;font-weight:500}
 
     <div class="row reveal">
       <a class="btn" href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">Read the Anthropic post &rarr;</a>
-      <span class="tag">Source for everything in this section</span>
     </div>
   </div>
 </section>
 
 <section id="overview">
   <div class="wrap">
-    <p class="label reveal">/ 02 &nbsp; Overview</p>
-    <h2 class="reveal">What is the question?</h2>
-    <p class="lede reveal">Primes look scattered. Riemann guessed that hidden waves keep them in line.</p>
+    <p class="label reveal">/ 03 &nbsp; History of the Riemann Hypothesis (probably now the Riemann Theorem)</p>
+    <h2 class="reveal">What is the Riemann Hypothesis?</h2>
+    <p class="lede reveal">Primes look highly unpredictable. Riemann guessed that hidden wave-like patterns keep their growth relatively predictable and the shadows of their occurrence in a predictable line.</p>
 
     <div class="duo">
       <div class="card reveal">
-        <h3>Primes, planted like seeds</h3>
-        <p>Count outward along a sunflower spiral. Gold seeds are prime.</p>
+        <h3>Finding order in chaos</h3>
+        <p>This is a Sunflower Spiral (also known as a Vogel spiral or phyllotactic spiral), similar to a polar version of the Ulam spiral, though it is usually a human-made colouring pattern rather than naturally highlighted. (1) If you plot points outwards from a center using the golden angle (&asymp;&nbsp;137.5&deg;), the dots form interlocking clockwise and counterclockwise spirals that mimic how seeds pack into a sunflower head. (2) If you number each seed sequentially (1, 2, 3, 4&nbsp;&hellip;) starting from the very center and moving outward by radius, and color only the prime-numbered seeds gold (such as 2, 3, 5, 7, 11&nbsp;&hellip;), those gold dots align along distinct spiral arms instead of looking completely random.</p>
         <canvas id="flower" role="img" aria-label="The whole numbers arranged in a sunflower spiral, with primes highlighted in gold."></canvas>
+        <p class="after">When the prime numbers&mdash;the fundamental, indivisible integers of discrete mathematics&mdash;are mapped onto a phyllotactic spiral governed by the golden angle, apparent irregularity resolves into coherent, sweeping trajectories. There is no a priori necessity for the distribution of primes to correspond so visibly with the spatial optimization of botanical growth; yet, under this geometric projection, an unmistakable order emerges. The resulting lattice is a testament to the deep structural confluence of pure number theory and physical organic form, where the same harmonic constraints that govern how a sunflower packs its seeds also reveal the latent architecture of arithmetic. What a strange and bizarre world we live in.</p>
       </div>
       <div class="card reveal">
         <h3>Zeros, played like notes</h3>
         <p>Each zero adds a wave. Together they bend a straight line into the staircase of the primes.</p>
+        <p class="after">Mathematically speaking, each wave occurs at a solution of the zeta function:</p>
+        <div class="eq"><math display="block" aria-label="rho in C such that zeta of rho equals one over one minus two to the one minus rho, times the sum over n from one to infinity of minus one to the n minus one over n to the rho, equals zero, with real part of rho between zero and one">
+          <mi>&zeta;</mi><mo>(</mo><mi>&rho;</mi><mo>)</mo><mo>=</mo>
+          <mfrac><mn>1</mn><mrow><mn>1</mn><mo>&minus;</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>&minus;</mo><mi>&rho;</mi></mrow></msup></mrow></mfrac>
+          <munderover><mo>&sum;</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">&infin;</mi></munderover>
+          <mfrac><msup><mrow><mo>(</mo><mo>&minus;</mo><mn>1</mn><mo>)</mo></mrow><mrow><mi>n</mi><mo>&minus;</mo><mn>1</mn></mrow></msup><msup><mi>n</mi><mi>&rho;</mi></msup></mfrac>
+          <mo>=</mo><mn>0</mn>
+        </math>
+        <math display="block"><mi>&rho;</mi><mo>&isin;</mo><mi mathvariant="double-struck">C</mi><mo>,</mo><mspace width="0.6em"/><mn>0</mn><mo>&lt;</mo><mi mathvariant="normal">Re</mi><mo>(</mo><mi>&rho;</mi><mo>)</mo><mo>&lt;</mo><mn>1</mn></math></div>
         <canvas id="waves" role="img" aria-label="A smooth curve built from waves, one per zeta zero, converging onto the staircase that counts the primes."></canvas>
         <div class="cap" id="wavecap">&nbsp;</div>
+        <p class="after">These waves create deviations in the line that resembles a staircase of the prime number distributions. These deviations in the prime staircase are hugely significant, and are literally what the Riemann Hypothesis is trying to measure and control. How far that staircase bends away from the smooth line is called the error term, and the entire hypothesis is a bet on how far the staircase is allowed to bend. The hypothesis is that all the zeta zeros sit neatly on the <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> line, the staircase stays tightly hugged against the smooth curve, bending only slightly (proportional to <math><msqrt><mi>x</mi></msqrt></math>). If even one zero sits off that line, its wave gets too loud, bending the staircase wildly out of control.</p>
       </div>
     </div>
 
     <div class="video reveal"><div id="yt-overview"></div></div>
     <div class="note reveal">
       <i>&#9670;</i>
-      <span>In November 2026, Levent Alp&ouml;ge and Claude released a proof written in Lean. The film tours Jimmie Adriazola&rsquo;s readable reconstruction of it, which is still conditional on steps being checked. This is an informal explainer, not a verification.</span>
+      <span>In November 2026, <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Levent Alp&ouml;ge and Claude</a> released a proof written in Lean. Overview courtesy of <a href="https://x.com/dhinchcliffe/status/2124190612421550592" target="_blank" rel="noopener">users on social media</a>.</span>
     </div>
-  </div>
-</section>
-
-<section class="band sky" id="music">
-  <div class="wrap">
-    <p class="label reveal">/ 03 &nbsp; Riemann with music</p>
-    <h2 class="reveal">Same journey, two scores.</h2>
-    <p class="lede reveal">Switch whenever you like. The other picks up exactly where you are.</p>
-
-    <div class="pill reveal" role="group" aria-label="Choose a soundtrack">
-      <span class="thumb" aria-hidden="true"></span>
-      <button type="button" data-k="bach" aria-pressed="true">Riemann with music (Bach)</button>
-      <button type="button" data-k="hogwarts" aria-pressed="false">Riemann with music (Hogwarts)</button>
-    </div>
-
-    <div class="video stack reveal">
-      <div class="layer" data-k="bach"><div id="yt-bach"></div></div>
-      <div class="layer off" data-k="hogwarts"><div id="yt-hogwarts"></div></div>
-    </div>
-    <div class="clock" id="clock">0:00 / 8:46</div>
-    <canvas id="scope" aria-hidden="true"></canvas>
-    <p class="credit" id="credit"></p>
   </div>
 </section>
 
@@ -247,23 +305,12 @@ footer .fine b{color:#E9B955;font-weight:500}
     <div class="cols">
       <div>
         <h4>The mathematics</h4>
-        <p>Proof: Levent Alp&ouml;ge and Claude.</p>
+        <p>Proof: <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Levent Alp&ouml;ge and Claude</a>.</p>
         <p>Readable reconstruction: Jimmie Adriazola, <a href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction" target="_blank" rel="noopener">On Alp&ouml;ge&rsquo;s Proof of the Riemann Hypothesis</a> (CC BY 4.0).</p>
         <p>First attempts: <a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">Anthropic, August 2026</a>.</p>
       </div>
-      <div>
-        <h4>The music</h4>
-        <p>J.S. Bach, Brandenburg Concerto No. 3, performed by <a href="https://www.youtube.com/watch?v=pdsyNwUoON0" target="_blank" rel="noopener">Voices of Music</a>.</p>
-        <p>Harry Potter Ambient Music (Hogwarts), from <a href="https://www.youtube.com/watch?v=slxPFAJN9UM" target="_blank" rel="noopener">Moving Soundcloud</a>.</p>
-      </div>
-      <div>
-        <h4>The film</h4>
-        <p>Animation: Manim Community Edition.</p>
-        <p>Narration: synthetic voice.</p>
-        <p>Graphics on this page are drawn live from the first hundred zeta zeros.</p>
-      </div>
     </div>
-    <p class="fine"><b>An informal explainer, not a verification of the proof.</b> Made for friends.</p>
+    <p class="fine"><b>May contain mistakes.</b> Made for friends.</p>
   </div>
 </footer>
 
@@ -357,26 +404,84 @@ stage("ridge", function(ctx, w, h, t){
   ctx.globalAlpha = 1;
 });
 
-/* ---------- first attempts: the proven share of zeros on the line ---------- */
-var order = ZEROS.map(function(_, i){ return i; }), seed = 7;
-for(var i=order.length-1;i>0;i--){ seed = (seed*16807)%2147483647; var j = seed%(i+1), tmp = order[i]; order[i]=order[j]; order[j]=tmp; }
-var rank = []; order.forEach(function(idx, r){ rank[idx] = r; });
+/* ---------- first attempts: counter and timeline ---------- */
 var pctEl = document.getElementById("pct");
-stage("line", function(ctx, w, h, t, seen){
-  var p = 41.6 + (67.2-41.6)*ease((seen-0.9)/2.6);
-  pctEl.textContent = p.toFixed(1);
-  var y = h*0.5, x0 = 18, x1 = w-18, zmax = ZEROS[ZEROS.length-1], zmin = 10;
-  ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y+.5); ctx.lineTo(x1, y+.5); ctx.stroke();
-  ctx.font = "11px "+FONT; ctx.fillStyle = MUTED; ctx.textAlign = "left"; ctx.fillText("Re(s) = 1/2", x0, y-26);
-  ctx.textAlign = "right"; ctx.fillText("height t →", x1, y+36);
-  var lit = Math.round(p);
-  ZEROS.forEach(function(z, i){
-    var x = x0 + (z-zmin)/(zmax-zmin)*(x1-x0), on = rank[i] < lit, r = w < 520 ? 2.4 : 3.4;
-    var lift = 0; r = w < 520 ? 2 : 2.9;
-    ctx.beginPath(); ctx.arc(x, y-lift, r, 0, 6.3);
-    if(on){ ctx.fillStyle = BLUE; ctx.fill(); } else { ctx.fillStyle = "#FBFAF5"; ctx.fill(); ctx.strokeStyle = MUTED; ctx.stroke(); }
+new IntersectionObserver(function(es, o){ if(!es[0].isIntersecting) return; o.disconnect();
+  if(reduce){ pctEl.textContent = "67.2"; return; }
+  var t0 = performance.now(); (function tick(now){ var f = ease((now-t0-700)/2600); pctEl.textContent = (41.6+25.6*f).toFixed(1); if(f<1) requestAnimationFrame(tick); })(t0);
+}, {threshold: 0.6}).observe(pctEl);
+
+var EVENTS = [
+  {y:"1859", c:"q", t:"Riemann asks the question", d:"In a short paper on counting primes, Bernhard Riemann ties them to the zeros of the zeta function, and guesses that every interesting zero lies on a single line."},
+  {y:"1884", c:"a", t:"The generalized version", d:"Adolf Piltz extends the guess to a whole family of related functions. This is the generalized Riemann hypothesis, a wider question than the one on this page."},
+  {y:"1896", c:"q", t:"Prime number theorem", d:"Hadamard and de la Vallée Poussin show that no zero sits on the edge of the critical strip. That is enough to prove the primes thin out at the predicted rate."},
+  {y:"1900", c:"q", t:"Hilbert's eighth problem", d:"David Hilbert puts the hypothesis on his list of 23 problems for the new century."},
+  {y:"1914", c:"z", t:"Infinitely many on the line", d:"G. H. Hardy proves that infinitely many zeros lie on the critical line. Infinitely many is still not a measurable share of them."},
+  {y:"1942", c:"z", p:2, lab:"> 0%", t:"A positive share", d:"Atle Selberg proves that a positive proportion of all the zeros lie on the line. The share is tiny, but it is no longer zero."},
+  {y:"1948", c:"a", t:"True for curves", d:"André Weil proves the analogue of the hypothesis for curves over finite fields: the first world in which a Riemann hypothesis is a theorem."},
+  {y:"1953", c:"c", t:"Turing's machine", d:"Alan Turing checks 1,104 zeros on the Manchester Mark 1, one of the first uses of an electronic computer in pure mathematics."},
+  {y:"1969", c:"a", t:"Stepanov's method", d:"Sergei Stepanov finds an elementary route to Weil's result by building a polynomial that vanishes heavily at the points being counted. The 2026 proof adapts this idea."},
+  {y:"1973", c:"z", t:"Zeros and random matrices", d:"Hugh Montgomery studies how the zeros are spaced along the line. The pattern matches the statistics of random matrices from nuclear physics."},
+  {y:"1974", c:"z", p:34, lab:"34%", t:"More than a third", d:"Norman Levinson proves that more than a third of the zeros lie on the line."},
+  {y:"1974", c:"a", t:"Deligne and the Weil conjectures", d:"Pierre Deligne proves the analogue of the hypothesis for higher-dimensional shapes over finite fields."},
+  {y:"1989", c:"z", p:40, lab:"40%", t:"More than two fifths", d:"Brian Conrey pushes the proven share past 40 percent."},
+  {y:"2000", c:"q", t:"A million-dollar problem", d:"The Clay Mathematics Institute names it one of seven Millennium Prize Problems, each with a one-million-dollar prize."},
+  {y:"2004", c:"c", t:"Ten trillion zeros", d:"Xavier Gourdon's computation checks the first ten trillion zeros. Every one is on the line. Evidence, not proof."},
+  {y:"2020", c:"z", p:41.6, lab:"41.6%", t:"Five twelfths", d:"Pratt, Robles, Zaharescu and Zeindler reach about five twelfths: the 41.6 percent record that stood until 2026."},
+  {y:"Aug 2026", c:"n", p:67.2, lab:"67.2%", t:"Claude's first attempt", d:"Asked to prove the hypothesis, a research version of Claude fails, but lifts the proven share from 41.6 to 67.2 percent. Anthropic mathematicians validate the result.", u:"https://www.anthropic.com/research/riemann-zeta"},
+  {y:"Nov 2026", c:"n", p:100, lab:"all of them?", t:"A proof in Lean", d:"Levent Alpöge and Claude release a proof written as millions of lines of Lean. A human-readable account by Jimmie Adriazola is still being checked step by step.", u:"https://github.com/jimjamzola/RH-Alpoge-Reconstruction"}
+];
+(function(){
+  var COL = {q:INK, z:BLUE, c:GOLD, a:"#9A6FB8", n:C("--g4")}, W = 148, AX = 150, TOP = 26;
+  var track = document.getElementById("tl-track"), scroller = document.getElementById("tl-scroll"), det = document.getElementById("tl-detail");
+  var dW = det.querySelector(".tl-when"), dH = det.querySelector("h3"), dP = det.querySelector("p"), dA = det.querySelector("a"), btns = [];
+  function Y(p){ return AX - 14 - p/100*(AX - 14 - TOP); }
+  // step curve: proven share of zeros on the line
+  var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), total = EVENTS.length*W;
+  svg.setAttribute("width", total); svg.setAttribute("viewBox", "0 0 "+total+" 262");
+  function el(n, a, txt){ var e = document.createElementNS(NS, n); for(var k in a) e.setAttribute(k, a[k]); if(txt) e.textContent = txt; svg.appendChild(e); return e; }
+  el("line", {x1:0, x2:total, y1:AX, y2:AX, stroke:INK, "stroke-width":1});
+  el("line", {x1:0, x2:total, y1:Y(100), y2:Y(100), stroke:RULE, "stroke-dasharray":"3 5"});
+  el("text", {x:14, y:Y(100)-7, "font-size":11, fill:MUTED}, "100% of zeros proven on the line");
+  var d = "", last = null, area = "";
+  EVENTS.forEach(function(e, i){ if(e.p == null) return; var x = i*W + W/2;
+    if(last === null){ d = "M"+x+" "+AX+" L"+x+" "+Y(e.p); area = "M"+x+" "+AX+" L"+x+" "+Y(e.p); }
+    else { d += " L"+x+" "+Y(last)+" L"+x+" "+Y(e.p); area += " L"+x+" "+Y(last)+" L"+x+" "+Y(e.p); }
+    last = e.p; e.x = x; });
+  area += " L"+(total-W/2)+" "+AX+" Z";
+  el("path", {d:area, fill:BLUE, opacity:.08});
+  el("path", {d:d, fill:"none", stroke:BLUE, "stroke-width":1.6, "stroke-linejoin":"round"});
+  EVENTS.forEach(function(e){ if(e.p == null) return;
+    el("circle", {cx:e.x, cy:Y(e.p), r:3, fill:BLUE});
+    el("text", {x:e.x-8, y:Y(e.p)+ (e.p > 90 ? 16 : -8), "font-size":11, fill:BLUE, "text-anchor":"end"}, e.lab); });
+  track.appendChild(svg);
+  function pick(i, viaKey){
+    var e = EVENTS[i]; btns.forEach(function(b, j){ b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); });
+    dW.textContent = e.y; dH.textContent = e.t; dP.textContent = e.d;
+    if(e.u){ dA.hidden = false; dA.href = e.u; } else dA.hidden = true;
+    if(viaKey){ var x = i*W + W/2 - scroller.clientWidth/2; scroller.scrollTo({left:x, behavior: reduce ? "auto" : "smooth"}); }
+  }
+  var moved = 0;
+  EVENTS.forEach(function(e, i){
+    var b = document.createElement("button"); b.type = "button"; b.className = "ev"; b.style.setProperty("--c", COL[e.c]);
+    b.innerHTML = '<span class="dot"></span><span class="yr"></span><span class="ti"></span>';
+    b.querySelector(".yr").textContent = e.y; b.querySelector(".ti").textContent = e.t;
+    b.addEventListener("mouseenter", function(){ if(!scroller.classList.contains("drag")) pick(i); });
+    b.addEventListener("focus", function(){ pick(i); });
+    b.addEventListener("click", function(){ if(moved < 6) pick(i); });
+    b.addEventListener("keydown", function(k){ var j = k.key === "ArrowRight" ? i+1 : k.key === "ArrowLeft" ? i-1 : -1;
+      if(j >= 0 && j < EVENTS.length){ k.preventDefault(); btns[j].focus({preventScroll:true}); pick(j, true); } });
+    track.appendChild(b); btns.push(b);
   });
-});
+  pick(0);
+  // mouse drag to scroll; touch and trackpads scroll natively
+  var down = false, sx = 0, sl = 0;
+  scroller.addEventListener("pointerdown", function(e){ if(e.pointerType !== "mouse") return; down = true; moved = 0; sx = e.clientX; sl = scroller.scrollLeft; });
+  addEventListener("pointermove", function(e){ if(!down) return; moved = Math.abs(e.clientX - sx); if(moved > 5) scroller.classList.add("drag"); scroller.scrollLeft = sl - (e.clientX - sx); });
+  addEventListener("pointerup", function(){ down = false; setTimeout(function(){ scroller.classList.remove("drag"); }, 0); });
+  document.querySelectorAll(".tl-btns button").forEach(function(b){ b.addEventListener("click", function(){
+    scroller.scrollBy({left: +b.dataset.d * Math.max(W*2, scroller.clientWidth*0.7), behavior: reduce ? "auto" : "smooth"}); }); });
+})();
 
 /* ---------- overview: sunflower of primes ---------- */
 var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<=NF;p2++) if(isP[p2]) for(var q=p2*p2;q<=NF;q+=p2) isP[q]=false;
@@ -450,16 +555,16 @@ var so = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isI
 /* ---------- videos ---------- */
 var IDS = {overview:"5V-S91Va1jc", bach:"fudvUXWnp64", hogwarts:"5iCo6V_-F1Q"};
 var CREDITS = {
-  bach: "J.S. Bach, Brandenburg Concerto No. 3 in G major. Performed on period instruments by Voices of Music.",
-  hogwarts: "Harry Potter Ambient Music (Hogwarts), from Moving Soundcloud. Slow, wide and a little haunted."
+  bach: 'J.S. Bach, Brandenburg Concerto No. 3 in G major. Performed on period instruments by <a href="https://youtu.be/pdsyNwUoON0" target="_blank" rel="noopener">Voices of Music</a>. Visuals created with claude code using Manim-Video skill by NousResearch.',
+  hogwarts: "Lumos! (Hedwig's Theme) by John Williams from Harry Potter and the Prisoner of Azkaban. Visuals created with claude code using Manim-Video skill by NousResearch."
 };
-var P = {}, ready = {}, active = "bach", pending = {bach:0, hogwarts:0}, started = {bach:false, hogwarts:false};
+var P = {}, ready = {}, active = "bach", pending = {bach:0, hogwarts:0, overview:0}, started = {bach:false, hogwarts:false};
 var pill = document.querySelector(".pill"), thumb = pill.querySelector(".thumb"), credit = document.getElementById("credit"), clock = document.getElementById("clock");
 function paint(){
   pill.querySelectorAll("button").forEach(function(b){ var on = b.dataset.k === active; b.setAttribute("aria-pressed", on);
     if(on){ thumb.style.width = b.offsetWidth+"px"; thumb.style.transform = "translateX("+(b.offsetLeft-5)+"px)"; } });
   document.querySelectorAll(".stack .layer").forEach(function(l){ l.classList.toggle("off", l.dataset.k !== active); });
-  credit.textContent = CREDITS[active];
+  credit.innerHTML = CREDITS[active];
 }
 addEventListener("resize", paint); paint(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
 
@@ -485,6 +590,8 @@ function switchTo(k){
 }
 pill.addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) switchTo(b.dataset.k); });
 
+var poster = document.getElementById("poster");
+poster.addEventListener("click", function(){ poster.classList.add("gone"); if(P[active] && ready[active]) P[active].playVideo(); });
 function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60)+":"+("0"+s%60).slice(-2); }
 setInterval(function(){
   var d = (P[active] && ready[active] && P[active].getDuration()) || 526;
@@ -500,7 +607,8 @@ window.onYouTubeIframeAPIReady = function(){
         onReady: function(){ ready[k] = true; if(k !== "overview" && pending[k] > 0) P[k].cueVideoById({videoId: IDS[k], startSeconds: pending[k]}); },
         onStateChange: function(e){
           if(e.data === 1){   // one voice at a time
-            started[k] = true;
+            if(!started[k] && !(pending[k] > 0) && P[k].getCurrentTime() > 1.5) P[k].seekTo(0, true);   // ignore any remembered position: begin at 0:00
+            started[k] = true; if(k !== "overview") poster.classList.add("gone");
             Object.keys(P).forEach(function(o){ if(o !== k && ready[o] && P[o].getPlayerState() === 1) P[o].pauseVideo(); });
             if(k !== "overview" && k !== active){ active = k; paint(); }
           }
