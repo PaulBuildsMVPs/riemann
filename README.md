@@ -2,7 +2,7 @@
 
 A scroll-through journey into the Riemann hypothesis: narrated, animated and set to music.
 
-**Live page:** https://paulmvpbuild.github.io/riemann-with-music/
+**Live page:** https://paulmvpbuild.github.io/riemann/
 
 - **Solution**: a narrated film with two scores (Hedwig's Theme, Bach). Switching keeps your place.
 - **First attempts with Claude**: Anthropic's [August 2026 post](https://www.anthropic.com/research/riemann-zeta), plus an interactive timeline from 1859 to 2026.
