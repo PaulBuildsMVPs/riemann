@@ -36,7 +36,7 @@ canvas{display:block;width:100%}
 .nav nav a:hover,.nav nav a.on{color:var(--ink)}
 
 /* hero */
-.hero{padding:96px 0 0}
+.hero{padding:72px 0 0}
 .hero h1{font-weight:500;font-size:clamp(30px,5vw,54px);line-height:1.18;letter-spacing:-.01em;margin:0;max-width:16ch}
 .hero p{color:var(--muted);max-width:44ch;margin:22px 0 0}
 .hero .cue{margin-top:34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -63,11 +63,12 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .big small{font-size:.36em;letter-spacing:0;margin-left:4px}
 .from{font-size:13px;opacity:.7;padding-bottom:8px}
 .tlwrap{margin-top:30px;background:var(--card);border-radius:8px;overflow:hidden}
-.tl-detail{position:relative;min-height:196px;padding:26px 84px;display:flex;align-items:center;overflow:hidden;touch-action:pan-y}
+.tl-detail{position:relative;min-height:196px;padding:26px 82px;display:flex;align-items:center;overflow:hidden;touch-action:pan-y}
 .car-body{width:100%}
-.car-b{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(31,34,30,.22);background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:background .2s,opacity .2s;z-index:1}
-.car-b.prev{left:18px}.car-b.next{right:18px}
-.car-b:hover{background:rgba(31,34,30,.07)}
+.car-b{position:absolute;top:0;bottom:0;width:54px;border:0;background:rgba(31,34,30,.045);color:var(--ink);font:inherit;font-size:18px;cursor:pointer;transition:background .2s,opacity .2s;z-index:1}
+.car-b.prev{left:0}.car-b.next{right:0}
+.car-b:not(:disabled):hover{background:rgba(31,34,30,.1)}
+.tl-hint{border-top:1px solid var(--rule);text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:10px 0 0;user-select:none}
 .car-b:disabled,.tl-btns button:disabled{opacity:.28;cursor:default}
 .tl-when{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .tl-detail h3{font-weight:500;font-size:20px;margin:6px 0 8px;line-height:1.3}
@@ -104,47 +105,47 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .duo{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;margin-top:48px;align-items:start}
 .duo h3{font-weight:500;font-size:15px;margin:0 0 4px}
 .duo p{margin:0;font-size:13px;color:var(--muted)}
-#flower{aspect-ratio:1/1;margin-top:8px}
-.sf{display:flex;flex-direction:column}
-.sf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+#flower{aspect-ratio:1/1;margin-top:4px}
+.sf{position:relative;padding:22px 0 14px;overflow:hidden}
+.sf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 52px 8px}
 .sf-top h3{margin:0}
-.sf-dots{display:flex;gap:2px}
-.sf-dots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;position:relative}
-.sf-dots button::after{content:"";position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--rule);transition:background .25s,transform .25s}
-.sf-dots button.done::after{background:var(--g2)}
-.sf-dots button.on::after{background:var(--gold);transform:scale(1.35)}
-.sf-step{animation:sfin .5s cubic-bezier(.2,.7,.2,1)}
-.sf-step[hidden]{display:none}
-@keyframes sfin{from{opacity:0;transform:translateY(10px)}}
-.sf-vid{position:relative;border-radius:8px;overflow:hidden;background:#000;max-width:340px;margin:8px auto 0}
+.sf-dots{display:flex;gap:7px}
+.sf-dots i{width:7px;height:7px;border-radius:50%;background:var(--rule);transition:background .25s,transform .25s}
+.sf-dots i.on{background:var(--gold);transform:scale(1.3)}
+.sf-deck{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;outline:none}
+.sf-deck::-webkit-scrollbar{display:none}
+.sf-deck.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.sf-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:0 52px}
+.sf-slide p{font-size:13px;color:var(--muted);margin:0}
+.sf-nav{position:absolute;top:0;bottom:0;width:40px;border:0;padding:0;background:rgba(31,34,30,.05);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);color:var(--ink);
+  font:inherit;font-size:24px;cursor:pointer;z-index:2;transition:background .2s,opacity .2s}
+.sf-nav.prev{left:0}.sf-nav.next{right:0}
+.sf-nav:not(:disabled):hover{background:rgba(31,34,30,.11)}
+.sf-nav:disabled{opacity:.3;cursor:default}
+.sf-hint{text-align:center;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);opacity:.75;margin-top:14px;user-select:none}
+.sf-vid{position:relative;border-radius:8px;overflow:hidden;background:#000;max-width:340px;margin:4px auto 0}
 .sf-vid video{display:block;width:100%;aspect-ratio:360/528}
 .sf-vid.v2 video{aspect-ratio:360/504}
 .sf-mute{position:absolute;right:10px;bottom:10px;font:inherit;font-size:12px;border:0;border-radius:999px;padding:5px 12px;background:rgba(242,241,234,.9);color:var(--ink);cursor:pointer}
 .sf-mute:hover{background:#fff}
-.sf-src{display:block;max-width:340px;margin:6px auto 0;text-align:right;font-size:10.5px;color:#C9C6BB;text-decoration:none}
-.sf-src.photo{max-width:none;margin:8px 0 -8px;text-align:left}
+.sf-src,.vsrc{display:block;max-width:340px;margin:6px auto 0;text-align:right;font-size:10.5px;color:#C9C6BB;text-decoration:none}
 .sf-src:hover,.sf-src:focus-visible{color:var(--muted);text-decoration:underline}
-#sf-range{display:block;width:100%;margin:10px 0 0;height:22px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.vsrc{max-width:none;margin:10px 0 0;color:#B4B1A6}
+.vsrc a{color:inherit;text-decoration:none}
+.vsrc a:hover,.vsrc a:focus-visible{color:var(--muted);text-decoration:underline}
+.sf-ctl{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+#sf-range{flex:1;min-width:0;margin:0;height:22px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
 #sf-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#DEDCD3}
 #sf-range::-moz-range-track{height:4px;border-radius:2px;background:#DEDCD3}
 #sf-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--card);box-shadow:0 0 0 1px var(--gold);margin-top:-6px}
 #sf-range::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--gold);border:3px solid var(--card);box-shadow:0 0 0 1px var(--gold)}
-.sf-foot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px}
-.sf-face{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;transform-origin:50% 85%;animation:jig 7s ease-in-out infinite}
-@keyframes jig{0%,78%,100%{transform:none}81%{transform:rotate(-13deg) translateY(-2px)}84%{transform:rotate(11deg)}87%{transform:rotate(-8deg) translateY(-3px)}90%{transform:rotate(6deg)}93%{transform:rotate(-3deg)}96%{transform:rotate(1deg)}}
-.sf-go{position:relative;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;font:inherit;font-size:14px;border:0;border-radius:6px;
-  background:var(--ink);color:var(--paper);padding:11px 16px;cursor:pointer;transition:transform .15s}
-.sf-go:hover{transform:translateY(-1px)}
-.sf-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(217,154,43,.42);transition:width .3s linear}
-.sf-lab,.sf-sec{position:relative}
-.sf-lab{white-space:nowrap}
-.sf-sec{font-variant-numeric:tabular-nums;font-size:12px;opacity:.8}
-.sf-pp{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#E7E5DC;cursor:pointer;position:relative;transition:background .2s}
+.sf-pp{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:#E7E5DC;cursor:pointer;position:relative;transition:background .2s}
 .sf-pp:hover{background:#DAD7CC}
-.sf-pp::before,.sf-pp::after{content:"";position:absolute;top:13px;width:3px;height:12px;background:var(--muted);border-radius:1px}
-.sf-pp::before{left:14px}.sf-pp::after{left:21px}
-.sf-pp[aria-pressed="true"]::before{left:15px;top:12px;width:0;height:0;background:none;border-radius:0;border-left:11px solid var(--muted);border-top:7px solid transparent;border-bottom:7px solid transparent}
-.sf-pp[aria-pressed="true"]::after{display:none}
+.sf-pp::before{content:"";position:absolute;left:12px;top:9px;border-left:11px solid var(--muted);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sf-pp[aria-pressed="true"]::before{left:11px;top:10px;width:3px;height:12px;border:0;background:var(--muted);border-radius:1px;box-shadow:7px 0 0 var(--muted)}
+.sf-snd{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:none;color:var(--muted);font-size:15px;line-height:1;cursor:pointer;position:relative;padding:0}
+.sf-snd[aria-pressed="false"]{opacity:.45}
+.sf-snd[aria-pressed="false"]::after{content:"";position:absolute;left:4px;right:4px;top:12px;height:1.5px;background:var(--muted);transform:rotate(-40deg)}
 #waves{height:300px;margin-top:12px}
 #orb{height:66px;margin-top:2px;cursor:grab;touch-action:pan-y;border-radius:8px}
 #orb.drag{cursor:grabbing}
@@ -162,22 +163,20 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .note i{font-style:normal;color:var(--gold)}
 
 /* music */
-#music{padding-top:64px}
-#music .video{margin-top:0}
-.video>.pill{inset:auto auto 2px 50%;width:auto;height:auto}
-.pill{display:flex;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:3;background:rgba(18,20,18,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  border-radius:999px;padding:4px;box-shadow:0 0 0 1px rgba(242,241,234,.16)}
-.pill button{font:inherit;font-size:20px;line-height:1.3;border:0;background:none;color:#F2F1EA;padding:5px 24px;border-radius:999px;cursor:pointer;position:relative;z-index:1;
+.video>.pill{inset:auto auto 6px 50%;width:auto;height:auto}
+.pill{display:flex;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3;background:rgba(18,20,18,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border-radius:999px;padding:3px;box-shadow:0 0 0 1px rgba(242,241,234,.16);opacity:.4;transition:opacity .9s ease}
+.pill.hot{opacity:1;transition-duration:.15s}
+.pill button{font:inherit;font-size:13px;line-height:1.3;border:0;background:none;color:#F2F1EA;padding:4px 14px;border-radius:999px;cursor:pointer;position:relative;z-index:1;
   transition:color .25s;white-space:nowrap}
 .pill button[aria-pressed="true"]{color:var(--ink)}
 .pill button:focus-visible{outline:2px solid #fff;outline-offset:1px}
-.pill .thumb{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#F2F1EA;transition:transform .35s cubic-bezier(.6,.1,.2,1),width .35s cubic-bezier(.6,.1,.2,1)}
+.pill .thumb{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:#F2F1EA;transition:transform .35s cubic-bezier(.6,.1,.2,1),width .35s cubic-bezier(.6,.1,.2,1)}
 /* phones: the player's own controls sit along the bottom edge, so the switch hangs just below the picture */
 @media(max-width:700px),(pointer:coarse){
-  .stack{overflow:visible!important;margin-bottom:68px}
+  .stack{overflow:visible!important;margin-bottom:52px}
   .stack .layer,.stack .poster{border-radius:10px;overflow:hidden}
-  .video>.pill{bottom:-58px;background:rgba(31,34,30,.86)}
-  .pill button{font-size:17px;padding:5px 20px}
+  .video>.pill{bottom:-42px;background:rgba(31,34,30,.86)}
 }
 .stack .layer{position:absolute;inset:0;transition:opacity .35s}
 .stack .layer.off{opacity:0;pointer-events:none}
@@ -187,9 +186,10 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .poster .play::after{content:"";position:absolute;left:31px;top:24px;border-left:22px solid #1F221E;border-top:14px solid transparent;border-bottom:14px solid transparent}
 .poster:hover .play{transform:scale(1.07)}
 .poster .p0{position:absolute;left:18px;bottom:14px;color:#DAD7CC;font:12px/1 "IBM Plex Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
-#scope{height:110px;margin-top:26px}
+.scopewrap{position:relative;margin-top:26px}
+#scope{height:110px}
 .credit{font-size:13px;margin-top:6px;min-height:3.2em;max-width:70ch}
-.clock{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.1em;opacity:.65;margin-top:16px}
+.clock{position:absolute;left:0;top:31px;line-height:1;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.1em;opacity:.65;pointer-events:none}
 
 /* footer */
 footer{background:var(--deep);color:#DAD7CC;padding:64px 0 54px;font-size:13px}
@@ -214,18 +214,18 @@ footer .fine b{color:#E9B955;font-weight:500}
   .duo{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
   footer .cols{grid-template-columns:1fr}.nav nav{gap:14px;font-size:12px}.nav nav a.opt{display:none}
   section.band,#overview{padding:76px 0 84px}
-  #flower{max-width:360px;margin-left:auto;margin-right:auto}
+  #flower{max-width:340px;margin-left:auto;margin-right:auto}
 }
-@media(max-width:560px){.tl-detail{padding:22px 56px;min-height:250px}.car-b{width:36px;height:36px;margin-top:-18px}.car-b.prev{left:10px}.car-b.next{right:10px}.brand .bt{display:none}.nav nav{white-space:nowrap}.tl-keys{margin-left:0}}
+@media(max-width:560px){.tl-detail{padding:22px 54px;min-height:250px}.car-b{width:40px}.brand .bt{display:none}.nav nav{white-space:nowrap}.tl-keys{margin-left:0}}
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero .cue span,.sf-face,.sf-step{animation:none}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero .cue span{animation:none}
 }
 </style>
 </head>
 <body>
 
 <div class="nav"><div class="nav-in">
-  <a class="brand" href="#music" aria-label="Riemann Hypothesis solution, top of page">
+  <a class="brand" href="#top" aria-label="Riemann Hypothesis solution, top of page">
     <svg viewBox="0 0 30 18" aria-hidden="true"><path d="M0 17 L6 7 L10 12 L16 1 L21 10 L25 6 L30 17Z" fill="#3F6B4F"/><path d="M0 17.5H30" stroke="#1F221E"/></svg>
     <span class="bt">Riemann Hypothesis solution</span>
   </a>
@@ -242,8 +242,17 @@ footer .fine b{color:#E9B955;font-weight:500}
   <a href="#overview" data-s="overview"><i></i><span>03 History</span></a>
 </div>
 
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>The oldest riddle of the primes</h1>
+    <p>A short journey into the Riemann hypothesis.</p>
+  </div>
+  <canvas id="ridge" role="img" aria-label="A mountain range whose outline is the size of the Riemann zeta function along the critical line. Each valley that touches the ground marks a zero."></canvas>
+</header>
+
 <section class="band sky" id="music">
   <div class="wrap">
+    <p class="label reveal">/ 01 &nbsp; Riemann Hypothesis solution &middot; November 2026</p>
     <div class="video stack reveal">
       <div class="layer" data-k="hogwarts"><div id="yt-hogwarts"></div></div>
       <div class="layer off" data-k="bach"><div id="yt-bach"></div></div>
@@ -254,19 +263,13 @@ footer .fine b{color:#E9B955;font-weight:500}
         <button type="button" data-k="bach" aria-pressed="false">Brandenburg</button>
       </div>
     </div>
-    <div class="clock" id="clock">0:00 / 8:53</div>
-    <canvas id="scope" aria-hidden="true"></canvas>
+    <div class="scopewrap">
+      <div class="clock" id="clock">0:00 / 8:53</div>
+      <canvas id="scope" aria-hidden="true"></canvas>
+    </div>
     <p class="credit" id="credit"></p>
   </div>
 </section>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <h1>The oldest unsolved riddle of the primes.</h1>
-    <p>A short journey into the Riemann hypothesis.</p>
-  </div>
-  <canvas id="ridge" role="img" aria-label="A mountain range whose outline is the size of the Riemann zeta function along the critical line. Each valley that touches the ground marks a zero."></canvas>
-</header>
 
 <section class="band sage" id="attempts">
   <div class="wrap">
@@ -292,7 +295,7 @@ footer .fine b{color:#E9B955;font-weight:500}
         <button type="button" class="car-b next" aria-label="Next event">&rarr;</button>
       </div>
       <div class="tl">
-        <div class="tl-btns"><button type="button" data-d="-1" aria-label="Previous event">&larr;</button><button type="button" data-d="1" aria-label="Next event">&rarr;</button></div>
+        <div class="tl-hint" aria-hidden="true">&larr;&mdash; drag timeline &mdash;&rarr;</div>
         <div class="tl-scroll" id="tl-scroll" tabindex="0" aria-label="Timeline of the Riemann hypothesis. Scroll sideways."><div class="tl-track" id="tl-track"></div></div>
       </div>
     </div>
@@ -324,32 +327,34 @@ footer .fine b{color:#E9B955;font-weight:500}
     <div class="duo">
       <div class="card reveal sf" id="sf">
         <div class="sf-top">
-          <h3>Finding order in chaos</h3>
-          <div class="sf-dots" role="group" aria-label="Steps">
-            <button type="button" aria-label="Step 1: the idea"></button><button type="button" aria-label="Step 2: the golden angle"></button><button type="button" aria-label="Step 3: Vogel spirals"></button><button type="button" aria-label="Step 4: primes on the sunflower"></button>
+          <h3>Order in chaos</h3>
+          <div class="sf-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="sf-deck" id="sf-deck" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Order in chaos: four cards. Drag sideways or use the arrows.">
+          <div class="sf-slide">
+            <canvas id="flower" role="img" aria-label="The whole numbers arranged in a sunflower spiral. The primes turn gold one by one, and line up along spiral arms."></canvas>
+            <div class="sf-ctl">
+              <button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button>
+              <input type="range" id="sf-range" min="0" max="620" step="1" value="0" aria-label="Seeds counted so far">
+              <button type="button" class="sf-snd" aria-label="Sound" aria-pressed="true">&#9834;</button>
+            </div>
+            <p>This is a Sunflower Spiral (also known as a Vogel spiral or phyllotactic spiral), similar to a polar version of the Ulam spiral, though it is usually a human-made colouring pattern rather than naturally highlighted.</p>
+          </div>
+          <div class="sf-slide">
+            <p>(1) As Helmut Vogel discovered in 1979, if you take a dot from the centre and turn it by the golden angle (&asymp;&nbsp;138&deg;) and step out by the square root of the count, the dots form interlocking clockwise and counterclockwise spirals that mimic how seeds pack into a sunflower head. (2) If you number each seed sequentially (1, 2, 3, 4&nbsp;&hellip;) starting from the very center and moving outward by radius, and color only the prime-numbered seeds gold (such as 2, 3, 5, 7, 11&nbsp;&hellip;), those gold dots align along distinct spiral arms instead of looking completely random. These unexpected lattice patterns suggest deep structural confluences of pure number theory and physical organic form, where the same harmonic constraints that govern how a sunflower packs its seeds also reveal the latent architecture of arithmetic.</p>
+          </div>
+          <div class="sf-slide">
+            <div class="sf-vid"><video src="./goldenangles.mp4" loop playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute">Mute</button></div>
+            <a class="sf-src" href="https://www.youtube.com/shorts/owgcfeHQvtU" target="_blank" rel="noopener">Original video</a>
+          </div>
+          <div class="sf-slide">
+            <div class="sf-vid v2"><video src="./vogelspirals.mp4" loop playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute">Mute</button></div>
+            <a class="sf-src" href="https://www.youtube.com/shorts/__MG64BS8j0" target="_blank" rel="noopener">Original video</a>
           </div>
         </div>
-        <div class="sf-step">
-          <p>This is a Sunflower Spiral (also known as a Vogel spiral or phyllotactic spiral), similar to a polar version of the Ulam spiral, though it is usually a human-made colouring pattern rather than naturally highlighted. (1) As Helmut Vogel discovered in 1979, if you take a dot from the centre and turn it by the golden angle (&asymp;&nbsp;138&deg;) and step out by the square root of the count, the dots form interlocking clockwise and counterclockwise spirals that mimic how seeds pack into a sunflower head. (2) If you number each seed sequentially (1, 2, 3, 4&nbsp;&hellip;) starting from the very center and moving outward by radius, and color only the prime-numbered seeds gold (such as 2, 3, 5, 7, 11&nbsp;&hellip;), those gold dots align along distinct spiral arms instead of looking completely random. These unexpected lattice patterns suggest deep structural confluences of pure number theory and physical organic form, where the same harmonic constraints that govern how a sunflower packs its seeds also reveal the latent architecture of arithmetic.</p>
-        </div>
-        <div class="sf-step" hidden>
-          <div class="sf-vid"><video src="./goldenangles.mp4" muted loop playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-pressed="false">Unmute</button></div>
-          <a class="sf-src" href="https://www.youtube.com/shorts/owgcfeHQvtU" target="_blank" rel="noopener">Original video</a>
-        </div>
-        <div class="sf-step" hidden>
-          <div class="sf-vid v2"><video src="./vogelspirals.mp4" muted loop playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-pressed="false">Unmute</button></div>
-          <a class="sf-src" href="https://www.youtube.com/shorts/__MG64BS8j0" target="_blank" rel="noopener">Original video</a>
-        </div>
-        <div class="sf-step" hidden>
-          <canvas id="flower" role="img" aria-label="The whole numbers arranged in a sunflower spiral. The primes turn gold one by one, and line up along spiral arms."></canvas>
-          <input type="range" id="sf-range" min="0" max="620" step="1" value="0" aria-label="Seeds counted so far">
-        </div>
-        <div class="sf-foot">
-          <img class="sf-face" src="./sunflower.jpg" alt="" width="46" height="46">
-          <button type="button" class="sf-go"><i class="sf-fill" aria-hidden="true"></i><span class="sf-lab">Take a look</span><span class="sf-sec" aria-hidden="true">60</span></button>
-          <button type="button" class="sf-pp" aria-label="Pause the countdown" aria-pressed="false"></button>
-        </div>
-        <a class="sf-src photo" href="https://www.gardenersworld.com/how-to/grow-plants/how-to-grow-sunflowers/" target="_blank" rel="noopener">Sunflower photo source</a>
+        <button type="button" class="sf-nav prev" aria-label="Previous card">&lsaquo;</button>
+        <button type="button" class="sf-nav next" aria-label="Next card">&rsaquo;</button>
+        <div class="sf-hint" aria-hidden="true">&larr;&mdash; drag &mdash;&rarr;</div>
       </div>
       <div class="card reveal">
         <h3>Zeros, played like notes</h3>
@@ -371,10 +376,7 @@ footer .fine b{color:#E9B955;font-weight:500}
     </div>
 
     <div class="video reveal"><div id="yt-overview"></div></div>
-    <div class="note reveal">
-      <i>&#9670;</i>
-      <span>Summary shared by other creators <a href="https://x.com/imjustnewatai/status/2124414175007166892" target="_blank" rel="noopener">[1]</a><a href="https://x.com/dhinchcliffe/status/2124190612421550592" target="_blank" rel="noopener">[2]</a><a href="https://rubinpillay.substack.com/p/the-riemann-hypothesis-superintelligence" target="_blank" rel="noopener">[3]</a></span>
-    </div>
+    <p class="vsrc reveal">Original video <a href="https://x.com/imjustnewatai/status/2124414175007166892" target="_blank" rel="noopener">[1]</a> <a href="https://x.com/dhinchcliffe/status/2124190612421550592" target="_blank" rel="noopener">[2]</a> <a href="https://rubinpillay.substack.com/p/the-riemann-hypothesis-superintelligence" target="_blank" rel="noopener">[3]</a></p>
   </div>
 </section>
 
@@ -383,9 +385,9 @@ footer .fine b{color:#E9B955;font-weight:500}
     <div class="cols">
       <div>
         <h4>The mathematics</h4>
-        <p>Reflection on proof: <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Levent Alp&ouml;ge and Claude</a>.</p>
-        <p>Readable reconstruction: Jimmie Adriazola, <a href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction" target="_blank" rel="noopener">On Alp&ouml;ge&rsquo;s Proof of the Riemann Hypothesis</a> (CC BY 4.0).</p>
-        <p>First attempts: <a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">Anthropic, August 2026</a>.</p>
+        <p><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Reflection on proof</a></p>
+        <p><a href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction" target="_blank" rel="noopener">Readable reconstruction</a></p>
+        <p><a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">First attempts</a></p>
       </div>
     </div>
     <p class="fine"><b>May contain mistakes.</b> Made for friends.</p>
@@ -581,46 +583,80 @@ var EVENTS = [
   addEventListener("pointerup", function(){ down = false; setTimeout(function(){ scroller.classList.remove("drag"); }, 0); });
 })();
 
-/* ---------- overview: sunflower of primes, a four-step guide ---------- */
+/* ---------- overview: sunflower of primes, a four-card carousel ---------- */
 var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<=NF;p2++) if(isP[p2]) for(var q=p2*p2;q<=NF;q+=p2) isP[q]=false;
 (function(){
-  var card = document.getElementById("sf"), steps = card.querySelectorAll(".sf-step"), dots = card.querySelectorAll(".sf-dots button");
-  var go = card.querySelector(".sf-go"), lab = go.querySelector(".sf-lab"), sec = go.querySelector(".sf-sec"), fill = go.querySelector(".sf-fill"), pp = card.querySelector(".sf-pp");
-  var range = document.getElementById("sf-range");
-  var LABELS = ["Take a look", "Continue", "Continue", "Start again"], SECS = [60, 60, 60, 120];
-  var step = 0, left = SECS[0], paused = reduce, inView = false, lastTick = performance.now();
+  var card = document.getElementById("sf"), deck = document.getElementById("sf-deck"), slides = deck.querySelectorAll(".sf-slide"), dots = card.querySelectorAll(".sf-dots i");
+  var prev = card.querySelector(".sf-nav.prev"), next = card.querySelector(".sf-nav.next"), pp = card.querySelector(".sf-pp"), snd = card.querySelector(".sf-snd");
+  var range = document.getElementById("sf-range"), idx = 0, inView = false, gesture = false, soundOn = true, autoplayed = false;
   function gcd(a, b){ return b ? gcd(b, a%b) : a; }
 
-  // step 4: count the seeds, light the primes, then show the arms they keep to
-  var COUNT = 26, HOLD = 3.2, GLOW = 7, BACK = 1.4;
-  var FL = {n: reduce ? NF : 0, ph: "count", t: 0, last: 0, drag: false, resume: 0, prime: 0, flash: -9};
-  function reset(){ FL.n = reduce ? NF : 0; FL.ph = "count"; FL.t = 0; FL.prime = 0; FL.flash = -9; }
+  /* --- sound: a vibraphone note for each prime, a soft chord when the arms glow --- */
+  var AC = null, master = null;
+  function audio(){
+    if(!gesture || !soundOn) return null;
+    if(!AC){ var A = window.AudioContext || window.webkitAudioContext; if(!A) return null; AC = new A(); master = AC.createGain(); master.gain.value = 0.55; master.connect(AC.destination); }
+    if(AC.state === "suspended") AC.resume();
+    return AC;
+  }
+  function audible(){ return idx === 0 && inView && !document.hidden && !(window.RWM && RWM.busy()); }
+  var SCALE = [0,2,4,7,9,12,14,16,19,21,24];
+  function ping(p){
+    if(!audible()) return; var ac = audio(); if(!ac) return;
+    var f = 392*Math.pow(2, SCALE[(p*7 + (p>>3)) % SCALE.length]/12), t = ac.currentTime, g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.13, t+0.006); g.gain.exponentialRampToValueAtTime(0.0001, t+1.1); g.connect(master);
+    [[1, 1], [4, 0.22], [10, 0.05]].forEach(function(h){ var o = ac.createOscillator(), og = ac.createGain(); o.type = "sine"; o.frequency.value = f*h[0];
+      og.gain.setValueAtTime(h[1], t); og.gain.exponentialRampToValueAtTime(h[1]*0.02, t + 1.1/h[0] + 0.1); o.connect(og); og.connect(g); o.start(t); o.stop(t+1.15); });
+  }
+  function chord(freqs, dur){
+    if(!audible()) return; var ac = audio(); if(!ac) return;
+    var t = ac.currentTime, lp = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+    lp.type = "lowpass"; lp.frequency.setValueAtTime(700, t); lp.frequency.linearRampToValueAtTime(1900, t+dur*0.5); lp.frequency.linearRampToValueAtTime(800, t+dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5, t+dur*0.35); g.gain.setValueAtTime(0.5, t+dur*0.6); g.gain.linearRampToValueAtTime(0.0001, t+dur+1.2);
+    lfo.frequency.value = 5.1; lg.gain.value = 3.5; lfo.connect(lg); lfo.start(t); lfo.stop(t+dur+1.3);
+    lp.connect(g); g.connect(master);
+    freqs.forEach(function(f, i){ [-5, 5].forEach(function(c){ var o = ac.createOscillator(), og = ac.createGain(); o.type = i < 2 ? "triangle" : "sawtooth"; o.frequency.value = f; o.detune.value = c;
+      lg.connect(o.detune); og.gain.value = (i < 2 ? 0.09 : 0.028); o.connect(og); og.connect(lp); o.start(t); o.stop(t+dur+1.3); }); });
+  }
+  var CH1 = [130.81, 196.00, 329.63, 392.00, 587.33], CH2 = [98.00, 196.00, 293.66, 392.00, 493.88, 587.33];
+  ["pointerdown","keydown"].forEach(function(n){ addEventListener(n, function(){ gesture = true; }, {capture:true, passive:true}); });
+
+  /* --- card 1: count the seeds, light the primes, then show the arms they keep to. It plays once and rests. --- */
+  var COUNT = 26, HOLD = 3, GLOW = 9;
+  var FL = {n: reduce ? NF : 0, ph: reduce ? "done" : "count", t: 0, last: 0, playing: false, dur: GLOW, half: 0, flashAt: 0, prime: 0, flash: -9};
   function lastPrime(n){ for(var k=Math.floor(n); k>1; k--) if(isP[k]) return k; return 0; }
+  function setPlaying(v){ FL.playing = v; pp.setAttribute("aria-pressed", v); pp.setAttribute("aria-label", v ? "Pause" : "Play"); }
+  function startGlow(d){ FL.ph = "glow"; FL.t = 0; FL.dur = d; FL.half = 0; chord(CH1, d/2 - 0.3); }
+  function play(){ if(FL.ph !== "count" || FL.n >= NF){ FL.n = 0; FL.prime = 0; FL.ph = "count"; FL.t = 0; } FL.flashAt = 0; setPlaying(true); }
+  var FAM = [{step:21, from:42, say:"clockwise: the primes keep to 12 of these 21 arms"}, {step:34, from:68, say:"anticlockwise: they keep to 16 of these 34 arms"}];
   var flower = stage("flower", function(ctx, w, h, t){
     if(!w) return;
     var dt = Math.min(0.1, Math.max(0, t-FL.last)); FL.last = t;
-    if(!FL.drag && !reduce && performance.now() > FL.resume){
-      FL.t += dt;
-      if(FL.ph === "count"){ var before = Math.floor(FL.n); FL.n = Math.min(NF, FL.n + dt*NF/COUNT);
-        for(var k=Math.floor(FL.n); k>before; k--) if(isP[k]){ FL.prime = k; FL.flash = t; break; }
-        if(FL.n >= NF){ FL.ph = "hold"; FL.t = 0; } }
-      else if(FL.ph === "hold"){ if(FL.t > HOLD){ FL.ph = "glow"; FL.t = 0; } }
-      else if(FL.ph === "glow"){ if(FL.t > GLOW){ FL.ph = "back"; FL.t = 0; } }
-      else if(FL.ph === "back"){ FL.n = NF*(1-ease(FL.t/BACK)); if(FL.t > BACK){ reset(); } }
-      if(document.activeElement !== range || !FL.drag) range.value = Math.round(FL.n);
+    if(!reduce){
+      if(FL.playing && FL.ph === "count"){ var before = Math.floor(FL.n); FL.n = Math.min(NF, FL.n + dt*NF/COUNT);
+        for(var k=Math.floor(FL.n); k>before; k--) if(isP[k]){ FL.prime = k; FL.flash = t; ping(k); break; }
+        if(FL.n >= NF){ FL.ph = "hold"; FL.t = 0; } range.value = Math.round(FL.n); }
+      else if(FL.playing && FL.ph === "hold"){ FL.t += dt; if(FL.t > HOLD) startGlow(GLOW); }
+      else if(FL.ph === "glow"){ FL.t += dt;
+        if(!FL.half && FL.t > FL.dur/2){ FL.half = 1; chord(CH2, FL.dur/2 - 0.3); }
+        if(FL.t > FL.dur){ FL.ph = "done"; setPlaying(false); } }
+      else if(FL.flashAt && performance.now() > FL.flashAt){ FL.flashAt = 0; startGlow(3.6); }   // scrubbed to the end by hand: a short reminder
     }
     var cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 10, cur = Math.floor(FL.n), n, u;
     function pos(m){ var r = R*Math.sqrt(m/NF), th = m*2.39996323 - 1.2; return [cx + r*Math.cos(th), cy + r*Math.sin(th)]; }
-    var g = FL.ph === "glow" ? Math.sin(Math.PI*Math.min(1, FL.t/GLOW)) : 0; g = Math.min(1, g*1.5);
-    // the arms: seeds whose numbers differ by 21 lie along one curve. Arms whose numbers share a factor with 21 hold no primes.
-    if(g > 0){
-      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.shadowColor = "rgba(217,154,43,.9)"; ctx.shadowBlur = 14*g;
-      for(var r0=1; r0<=21; r0++){ if(gcd(r0, 21) !== 1) continue;
+    // the arms: seeds whose numbers differ by 21 lie along a curve turning one way, by 34 the other way.
+    // An arm whose numbers share a factor with its step cannot hold primes, so the primes crowd onto the rest.
+    var gs = [0, 0], g = 0;
+    if(FL.ph === "glow"){ var hd = FL.dur/2, which = FL.t < hd ? 0 : 1; gs[which] = Math.min(1, 1.5*Math.sin(Math.PI*Math.min(1, (FL.t - which*hd)/hd))); g = gs[which]; }
+    FAM.forEach(function(F, fi){ if(gs[fi] <= 0) return; var a = gs[fi];
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.shadowColor = fi ? "rgba(47,84,216,.9)" : "rgba(217,154,43,.9)"; ctx.shadowBlur = 14*a;
+      ctx.strokeStyle = fi ? "rgba(47,84,216,"+(0.26*a)+")" : "rgba(217,154,43,"+(0.34*a)+")"; ctx.lineWidth = fi ? 4 : 5;
+      for(var r0=1; r0<=F.step; r0++){ if(gcd(r0, F.step) !== 1) continue;
         ctx.beginPath(); var first = true;
-        for(n = r0+42; n<=NF; n+=21){ var q = pos(n); if(first){ ctx.moveTo(q[0], q[1]); first = false; } else ctx.lineTo(q[0], q[1]); }
-        ctx.strokeStyle = "rgba(217,154,43,"+(0.34*g)+")"; ctx.lineWidth = 5; ctx.stroke(); }
+        for(n = r0 + F.from; n<=NF; n+=F.step){ var q = pos(n); if(first){ ctx.moveTo(q[0], q[1]); first = false; } else ctx.lineTo(q[0], q[1]); }
+        ctx.stroke(); }
       ctx.restore();
-    }
+    });
     for(n=1; n<=NF; n++){
       var p = pos(n); u = n/NF; ctx.beginPath();
       if(isP[n] && n <= cur){ ctx.fillStyle = GOLD; ctx.arc(p[0], p[1], 2.3 + 1.7*u + 0.9*g, 0, 6.3); }
@@ -632,44 +668,52 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     if(fl > 0 && FL.prime){ var fp = pos(FL.prime), gr = ctx.createRadialGradient(fp[0], fp[1], 0, fp[0], fp[1], 16);
       gr.addColorStop(0, "rgba(255,214,120,"+(0.95*fl)+")"); gr.addColorStop(.4, "rgba(217,154,43,"+(0.5*fl)+")"); gr.addColorStop(1, "rgba(217,154,43,0)");
       ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(fp[0], fp[1], 16, 0, 6.3); ctx.fill(); }
-    if(cur >= 1 && cur < NF && FL.ph !== "back"){ var c = pos(cur); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(c[0], c[1], 5.5, 0, 6.3); ctx.stroke(); }
-    // counter, top right
-    var shownP = FL.ph === "count" && !FL.drag ? FL.prime : lastPrime(FL.n);
+    if(cur >= 1 && cur < NF){ var c = pos(cur); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(c[0], c[1], 5.5, 0, 6.3); ctx.stroke(); }
+    // counters
+    var shownP = FL.playing && FL.ph === "count" ? FL.prime : lastPrime(FL.n);
     ctx.textAlign = "right"; ctx.font = "10px "+FONT; ctx.fillStyle = MUTED; ctx.fillText("LAST PRIME", w-2, 12);
     ctx.save(); ctx.font = "500 "+(24 + 5*fl)+"px "+FONT; ctx.fillStyle = GOLD; ctx.shadowColor = "rgba(255,190,70,.95)"; ctx.shadowBlur = 16*fl;
     ctx.fillText(shownP ? shownP : "–", w-2, 40); ctx.restore();
     ctx.textAlign = "left"; ctx.font = "10px "+FONT; ctx.fillStyle = MUTED; ctx.fillText("SEED", 2, 12);
     ctx.font = "500 15px "+FONT; ctx.fillStyle = INK; ctx.fillText(cur, 2, 30);
-    if(g > 0.05){ ctx.globalAlpha = Math.min(1, g*1.4); ctx.textAlign = "center"; ctx.font = "11px "+FONT; ctx.fillStyle = INK; ctx.fillText("the primes keep to 12 of these 21 arms", cx, h-2); ctx.globalAlpha = 1; }
+    if(g > 0.05){ ctx.globalAlpha = Math.min(1, g*1.4); ctx.textAlign = "center"; ctx.font = "10.5px "+FONT; ctx.fillStyle = INK; ctx.fillText(FAM[FL.t < FL.dur/2 ? 0 : 1].say, cx, h-1); ctx.globalAlpha = 1; }
   });
-  range.addEventListener("input", function(){ FL.drag = true; FL.n = +range.value; FL.ph = "count"; FL.t = 0; FL.prime = lastPrime(FL.n); if(reduce) flower.redraw(); });
-  function letGo(){ if(!FL.drag) return; FL.drag = false; FL.resume = performance.now() + 900; }
-  ["change","pointerup","touchend","blur"].forEach(function(n){ range.addEventListener(n, letGo); });
+  pp.addEventListener("click", function(){ if(FL.playing) setPlaying(false); else { if(FL.ph === "glow") FL.ph = "done"; play(); } });
+  snd.addEventListener("click", function(){ soundOn = !soundOn; snd.setAttribute("aria-pressed", soundOn); if(!soundOn && AC) AC.suspend(); });
+  range.addEventListener("input", function(){ setPlaying(false); FL.n = +range.value; FL.ph = "count"; FL.t = 0; FL.prime = lastPrime(FL.n);
+    FL.flashAt = FL.n >= NF ? performance.now() + 1300 : 0; if(reduce) flower.redraw(); });
 
-  function vids(play){ steps.forEach(function(el, i){ var v = el.querySelector("video"); if(!v) return;
-    if(play && i === step && inView){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else v.pause(); }); }
-  function paintCount(){ sec.textContent = Math.ceil(left) + "s"; fill.style.width = (100*(1-left/SECS[step])).toFixed(1) + "%"; }
-  function show(i){
-    step = (i + steps.length) % steps.length; left = SECS[step];
-    steps.forEach(function(el, j){ el.hidden = j !== step; var v = el.querySelector("video"); if(v){ v.muted = true; if(j === step) v.currentTime = 0; }
-      var m = el.querySelector(".sf-mute"); if(m){ m.textContent = "Unmute"; m.setAttribute("aria-pressed", "false"); } });
-    dots.forEach(function(d, j){ d.classList.toggle("on", j === step); d.classList.toggle("done", j < step); d.setAttribute("aria-current", j === step ? "step" : "false"); });
-    lab.textContent = LABELS[step]; fill.style.transition = "none"; paintCount(); fill.offsetWidth; fill.style.transition = "";
-    if(step === 3){ reset(); flower.size(); }
-    vids(true);
-  }
-  go.addEventListener("click", function(){ show(step+1); });
-  dots.forEach(function(d, j){ d.addEventListener("click", function(){ show(j); }); });
-  function setPaused(v){ paused = v; pp.setAttribute("aria-pressed", v); pp.setAttribute("aria-label", v ? "Resume the countdown" : "Pause the countdown"); }
-  pp.addEventListener("click", function(){ setPaused(!paused); });
-  card.querySelectorAll(".sf-mute").forEach(function(m){ m.addEventListener("click", function(){ var v = m.parentNode.querySelector("video"); v.muted = !v.muted;
-    m.textContent = v.muted ? "Unmute" : "Mute"; m.setAttribute("aria-pressed", !v.muted); if(!v.muted){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } }); });
-  new IntersectionObserver(function(e){ inView = e[0].isIntersecting; lastTick = performance.now(); vids(inView); }, {threshold: 0.35}).observe(card);
-  setInterval(function(){ var now = performance.now(), dt = (now-lastTick)/1000; lastTick = now;
-    if(paused || !inView || document.hidden || dt > 2) return;
-    left -= dt; if(left <= 0) show(step+1); else paintCount(); }, 250);
-  setPaused(paused); show(0);
-  window.SF = {show: show, get step(){ return step; }, get left(){ return left; }, FL: FL};
+  /* --- the deck: arrows, drag, swipe --- */
+  function vids(){ slides.forEach(function(el, i){ var v = el.querySelector("video"); if(!v) return; var m = el.querySelector(".sf-mute");
+    if(i === idx && inView){ if(!v.paused) return;
+      if(!v.dataset.user) v.muted = false;                     // start with sound; fall back to silent if the browser refuses
+      var pr = v.play(); if(pr && pr.catch) pr.catch(function(){ v.muted = true; m.textContent = "Unmute"; var p2 = v.play(); if(p2 && p2.catch) p2.catch(function(){}); });
+      m.textContent = v.muted ? "Unmute" : "Mute";
+    } else if(!v.paused) v.pause(); }); }
+  function setIdx(i){ i = Math.max(0, Math.min(slides.length-1, i)); if(i === idx && dots[i].classList.contains("on")) return; idx = i;
+    dots.forEach(function(d, j){ d.classList.toggle("on", j === idx); }); prev.disabled = idx === 0; next.disabled = idx === slides.length-1;
+    slides.forEach(function(el, j){ el.setAttribute("aria-hidden", j !== idx); });
+    if(idx !== 0 && FL.playing && FL.ph === "count") setPlaying(false);
+    vids(); }
+  function go(i){ i = Math.max(0, Math.min(slides.length-1, i)); deck.scrollTo({left: i*deck.clientWidth, behavior: reduce ? "auto" : "smooth"}); if(reduce) setIdx(i); }
+  prev.addEventListener("click", function(){ go(idx-1); }); next.addEventListener("click", function(){ go(idx+1); });
+  deck.addEventListener("scroll", function(){ if(deck.clientWidth) setIdx(Math.round(deck.scrollLeft/deck.clientWidth)); }, {passive:true});
+  deck.addEventListener("keydown", function(e){ if(e.target !== deck) return; if(e.key === "ArrowRight"){ e.preventDefault(); go(idx+1); } else if(e.key === "ArrowLeft"){ e.preventDefault(); go(idx-1); } });
+  addEventListener("resize", function(){ deck.scrollLeft = idx*deck.clientWidth; });
+  // mouse drag; touch and trackpads scroll natively
+  var dn = null;
+  deck.addEventListener("pointerdown", function(e){ if(e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("input,button,a")) return; dn = {x:e.clientX, l:deck.scrollLeft, moved:false}; });
+  addEventListener("pointermove", function(e){ if(!dn) return; var dx = e.clientX - dn.x; if(!dn.moved && Math.abs(dx) > 5){ dn.moved = true; deck.classList.add("drag"); } if(dn.moved) deck.scrollLeft = dn.l - dx; });
+  addEventListener("pointerup", function(e){ if(!dn) return; var d = dn; dn = null; if(!d.moved) return;
+    var dx = e.clientX - d.x, tgt = Math.abs(dx) > 50 ? Math.round(d.l/deck.clientWidth) + (dx < 0 ? 1 : -1) : Math.round(deck.scrollLeft/deck.clientWidth);
+    tgt = Math.max(0, Math.min(slides.length-1, tgt));
+    deck.scrollTo({left: tgt*deck.clientWidth, behavior: reduce ? "auto" : "smooth"}); setTimeout(function(){ deck.classList.remove("drag"); }, 420); });
+  card.querySelectorAll(".sf-mute").forEach(function(m){ m.addEventListener("click", function(){ var v = m.parentNode.querySelector("video"); v.dataset.user = 1; v.muted = !v.muted;
+    m.textContent = v.muted ? "Unmute" : "Mute"; if(v.paused){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } }); });
+  new IntersectionObserver(function(e){ inView = e[0].isIntersecting; vids();
+    if(inView && !autoplayed && !reduce && idx === 0){ autoplayed = true; play(); } }, {threshold: 0.4}).observe(card);
+  setIdx(0);
+  window.SF = {go: go, FL: FL, play: play, hush: function(){ slides.forEach(function(el){ var v = el.querySelector("video"); if(v && !v.paused) v.pause(); }); }, get idx(){ return idx; }};
 })();
 
 /* ---------- overview: zero waves rebuild the prime staircase ---------- */
@@ -797,7 +841,7 @@ var P = {}, ready = {}, active = "hogwarts", pending = {bach:0, hogwarts:0, over
 var pill = document.querySelector(".pill"), thumb = pill.querySelector(".thumb"), credit = document.getElementById("credit"), clock = document.getElementById("clock");
 function paint(){
   pill.querySelectorAll("button").forEach(function(b){ var on = b.dataset.k === active; b.setAttribute("aria-pressed", on);
-    if(on){ thumb.style.width = b.offsetWidth+"px"; thumb.style.transform = "translateX("+(b.offsetLeft-4)+"px)"; } });
+    if(on){ thumb.style.width = b.offsetWidth+"px"; thumb.style.transform = "translateX("+(b.offsetLeft-3)+"px)"; } });
   document.querySelectorAll(".stack .layer").forEach(function(l){ l.classList.toggle("off", l.dataset.k !== active); });
   credit.innerHTML = CREDITS[active];
 }
@@ -824,11 +868,22 @@ function switchTo(k){
   }
 }
 pill.addEventListener("click", function(e){ var b = e.target.closest("button"); if(b) switchTo(b.dataset.k); });
+// the switch rests half-faded and turns solid only briefly when touched
+var hotT = 0; function hot(){ pill.classList.add("hot"); clearTimeout(hotT); hotT = setTimeout(function(){ pill.classList.remove("hot"); }, 1500); }
+["pointerdown","pointerenter","focusin","click"].forEach(function(n){ pill.addEventListener(n, hot); });
 
 var poster = document.getElementById("poster");
 poster.addEventListener("click", function(){ poster.classList.add("gone"); if(P[active] && ready[active]) P[active].playVideo(); });
 function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60)+":"+("0"+s%60).slice(-2); }
+// captions: off by default, on while the sound is muted
+var capOn = {}, capForce = {};
+function capSync(k){
+  var p = P[k]; if(!p || !ready[k] || p.getPlayerState() !== 1) return;
+  var m = p.isMuted() || p.getVolume() === 0; if(capOn[k] === m && performance.now() > (capForce[k] || 0)) return; capOn[k] = m;
+  try{ if(m){ p.loadModule("captions"); p.setOption("captions", "track", {languageCode: "en"}); } else { p.setOption("captions", "track", {}); p.unloadModule("captions"); } }catch(e){}
+}
 setInterval(function(){
+  Object.keys(P).forEach(capSync);
   var d = (P[active] && ready[active] && P[active].getDuration()) || 533;
   clock.textContent = fmt(Math.min(now(active), d))+" / "+fmt(d);
 }, 500);
@@ -837,13 +892,14 @@ window.onYouTubeIframeAPIReady = function(){
   Object.keys(IDS).forEach(function(k){
     P[k] = new YT.Player("yt-"+k, {
       videoId: IDS[k], host: "https://www.youtube-nocookie.com",
-      playerVars: {rel: 0, modestbranding: 1, playsinline: 1},
+      playerVars: {rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0, cc_lang_pref: "en"},
       events: {
         onReady: function(){ ready[k] = true; if(k !== "overview" && pending[k] > 0) P[k].cueVideoById({videoId: IDS[k], startSeconds: pending[k]}); },
         onStateChange: function(e){
           if(e.data === 1){   // one voice at a time
             if(!started[k] && !(pending[k] > 0) && P[k].getCurrentTime() > 1.5) P[k].seekTo(0, true);   // ignore any remembered position: begin at 0:00
             started[k] = true; if(k !== "overview") poster.classList.add("gone");
+            if(!capForce[k]) capForce[k] = performance.now() + 4000; if(window.SF) SF.hush();
             Object.keys(P).forEach(function(o){ if(o !== k && ready[o] && P[o].getPlayerState() === 1) P[o].pauseVideo(); });
             if(k !== "overview" && k !== active){ active = k; paint(); }
           }
@@ -853,7 +909,7 @@ window.onYouTubeIframeAPIReady = function(){
     });
   });
 };
-window.RWM = {players: P, now: now, switchTo: switchTo, get active(){ return active; }};
+window.RWM = {players: P, now: now, switchTo: switchTo, get active(){ return active; }, busy: function(){ return Object.keys(P).some(function(k){ return ready[k] && P[k].getPlayerState() === 1; }); }};
 var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
 })();
 </script>
