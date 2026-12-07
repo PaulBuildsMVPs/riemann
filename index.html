@@ -121,6 +121,8 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .sf-vid.v2 video{aspect-ratio:360/504}
 .sf-mute{position:absolute;right:10px;bottom:10px;font:inherit;font-size:12px;border:0;border-radius:999px;padding:5px 12px;background:rgba(242,241,234,.9);color:var(--ink);cursor:pointer}
 .sf-mute:hover{background:#fff}
+.sf-src{display:block;max-width:340px;margin:6px auto 0;text-align:right;font-size:10.5px;color:#C9C6BB;text-decoration:none}
+.sf-src:hover,.sf-src:focus-visible{color:var(--muted);text-decoration:underline}
 #sf-range{display:block;width:100%;margin:10px 0 0;height:22px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
 #sf-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#DEDCD3}
 #sf-range::-moz-range-track{height:4px;border-radius:2px;background:#DEDCD3}
@@ -331,9 +333,11 @@ footer .fine b{color:#E9B955;font-weight:500}
         </div>
         <div class="sf-step" hidden>
           <div class="sf-vid"><video src="./goldenangles.mp4" muted loop playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-pressed="false">Unmute</button></div>
+          <a class="sf-src" href="https://www.youtube.com/shorts/owgcfeHQvtU" target="_blank" rel="noopener">Original video</a>
         </div>
         <div class="sf-step" hidden>
           <div class="sf-vid v2"><video src="./vogelspirals.mp4" muted loop playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-pressed="false">Unmute</button></div>
+          <a class="sf-src" href="https://www.youtube.com/shorts/__MG64BS8j0" target="_blank" rel="noopener">Original video</a>
         </div>
         <div class="sf-step" hidden>
           <canvas id="flower" role="img" aria-label="The whole numbers arranged in a sunflower spiral. The primes turn gold one by one, and line up along spiral arms."></canvas>
