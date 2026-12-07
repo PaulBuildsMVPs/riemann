@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Riemann with music</title>
+<title>Riemann Hypothesis solution</title>
 <meta name="description" content="A scroll-through journey into the Riemann hypothesis: narrated, animated and set to music.">
-<meta property="og:title" content="Riemann with music">
+<meta property="og:title" content="Riemann Hypothesis solution">
 <meta property="og:description" content="A scroll-through journey into the Riemann hypothesis: narrated, animated and set to music.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2F1EA'/%3E%3Cpath d='M3 24 L9 12 L13 19 L19 7 L24 17 L29 24Z' fill='%233F6B4F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@ canvas{display:block;width:100%}
 .nav nav a:hover,.nav nav a.on{color:var(--ink)}
 
 /* hero */
-.hero{padding:72px 0 0}
+.hero{padding:96px 0 0}
 .hero h1{font-weight:500;font-size:clamp(30px,5vw,54px);line-height:1.18;letter-spacing:-.01em;margin:0;max-width:16ch}
 .hero p{color:var(--muted);max-width:44ch;margin:22px 0 0}
 .hero .cue{margin-top:34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
@@ -101,10 +101,47 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 
 /* overview */
 #overview{padding:110px 0 120px}
-.duo{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;margin-top:48px}
+.duo{display:grid;grid-template-columns:1fr 1.5fr;gap:18px;margin-top:48px;align-items:start}
 .duo h3{font-weight:500;font-size:15px;margin:0 0 4px}
 .duo p{margin:0;font-size:13px;color:var(--muted)}
-#flower{aspect-ratio:1/1;margin-top:12px}
+#flower{aspect-ratio:1/1;margin-top:8px}
+.sf{display:flex;flex-direction:column}
+.sf-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sf-top h3{margin:0}
+.sf-dots{display:flex;gap:2px}
+.sf-dots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.sf-dots button::after{content:"";position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--rule);transition:background .25s,transform .25s}
+.sf-dots button.done::after{background:var(--g2)}
+.sf-dots button.on::after{background:var(--gold);transform:scale(1.35)}
+.sf-step{animation:sfin .5s cubic-bezier(.2,.7,.2,1)}
+.sf-step[hidden]{display:none}
+@keyframes sfin{from{opacity:0;transform:translateY(10px)}}
+.sf-vid{position:relative;border-radius:8px;overflow:hidden;background:#000;max-width:340px;margin:8px auto 0}
+.sf-vid video{display:block;width:100%;aspect-ratio:360/528}
+.sf-vid.v2 video{aspect-ratio:360/504}
+.sf-mute{position:absolute;right:10px;bottom:10px;font:inherit;font-size:12px;border:0;border-radius:999px;padding:5px 12px;background:rgba(242,241,234,.9);color:var(--ink);cursor:pointer}
+.sf-mute:hover{background:#fff}
+#sf-range{display:block;width:100%;margin:10px 0 0;height:22px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+#sf-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#DEDCD3}
+#sf-range::-moz-range-track{height:4px;border-radius:2px;background:#DEDCD3}
+#sf-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--card);box-shadow:0 0 0 1px var(--gold);margin-top:-6px}
+#sf-range::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--gold);border:3px solid var(--card);box-shadow:0 0 0 1px var(--gold)}
+.sf-foot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px}
+.sf-face{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;transform-origin:50% 85%;animation:jig 7s ease-in-out infinite}
+@keyframes jig{0%,78%,100%{transform:none}81%{transform:rotate(-13deg) translateY(-2px)}84%{transform:rotate(11deg)}87%{transform:rotate(-8deg) translateY(-3px)}90%{transform:rotate(6deg)}93%{transform:rotate(-3deg)}96%{transform:rotate(1deg)}}
+.sf-go{position:relative;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:space-between;gap:12px;font:inherit;font-size:14px;border:0;border-radius:6px;
+  background:var(--ink);color:var(--paper);padding:11px 16px;cursor:pointer;transition:transform .15s}
+.sf-go:hover{transform:translateY(-1px)}
+.sf-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(217,154,43,.42);transition:width .3s linear}
+.sf-lab,.sf-sec{position:relative}
+.sf-lab{white-space:nowrap}
+.sf-sec{font-variant-numeric:tabular-nums;font-size:12px;opacity:.8}
+.sf-pp{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#E7E5DC;cursor:pointer;position:relative;transition:background .2s}
+.sf-pp:hover{background:#DAD7CC}
+.sf-pp::before,.sf-pp::after{content:"";position:absolute;top:13px;width:3px;height:12px;background:var(--muted);border-radius:1px}
+.sf-pp::before{left:14px}.sf-pp::after{left:21px}
+.sf-pp[aria-pressed="true"]::before{left:15px;top:12px;width:0;height:0;background:none;border-radius:0;border-left:11px solid var(--muted);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.sf-pp[aria-pressed="true"]::after{display:none}
 #waves{height:300px;margin-top:12px}
 #orb{height:66px;margin-top:2px;cursor:grab;touch-action:pan-y;border-radius:8px}
 #orb.drag{cursor:grabbing}
@@ -122,11 +159,23 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .note i{font-style:normal;color:var(--gold)}
 
 /* music */
-.pill{display:inline-flex;background:rgba(251,250,245,.55);border-radius:999px;padding:3px;margin-top:22px;position:relative}
-.pill button{font:inherit;font-size:13px;line-height:1.3;border:0;background:none;color:var(--ink);padding:4px 14px;border-radius:999px;cursor:pointer;position:relative;z-index:1;
-  transition:color .25s}
-.pill button[aria-pressed="true"]{color:var(--paper)}
-.pill .thumb{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.6,.1,.2,1),width .35s cubic-bezier(.6,.1,.2,1)}
+#music{padding-top:64px}
+#music .video{margin-top:0}
+.video>.pill{inset:auto auto 2px 50%;width:auto;height:auto}
+.pill{display:flex;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:3;background:rgba(18,20,18,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border-radius:999px;padding:4px;box-shadow:0 0 0 1px rgba(242,241,234,.16)}
+.pill button{font:inherit;font-size:20px;line-height:1.3;border:0;background:none;color:#F2F1EA;padding:5px 24px;border-radius:999px;cursor:pointer;position:relative;z-index:1;
+  transition:color .25s;white-space:nowrap}
+.pill button[aria-pressed="true"]{color:var(--ink)}
+.pill button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.pill .thumb{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:#F2F1EA;transition:transform .35s cubic-bezier(.6,.1,.2,1),width .35s cubic-bezier(.6,.1,.2,1)}
+/* phones: the player's own controls sit along the bottom edge, so the switch hangs just below the picture */
+@media(max-width:700px),(pointer:coarse){
+  .stack{overflow:visible!important;margin-bottom:68px}
+  .stack .layer,.stack .poster{border-radius:10px;overflow:hidden}
+  .video>.pill{bottom:-58px;background:rgba(31,34,30,.86)}
+  .pill button{font-size:17px;padding:5px 20px}
+}
 .stack .layer{position:absolute;inset:0;transition:opacity .35s}
 .stack .layer.off{opacity:0;pointer-events:none}
 .poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0d1117 url(./poster.jpg) center/cover no-repeat;z-index:2;transition:opacity .4s}
@@ -162,69 +211,63 @@ footer .fine b{color:#E9B955;font-weight:500}
   .duo{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
   footer .cols{grid-template-columns:1fr}.nav nav{gap:14px;font-size:12px}.nav nav a.opt{display:none}
   section.band,#overview{padding:76px 0 84px}
-  #flower{max-width:320px}
+  #flower{max-width:360px;margin-left:auto;margin-right:auto}
 }
 @media(max-width:560px){.tl-detail{padding:22px 56px;min-height:250px}.car-b{width:36px;height:36px;margin-top:-18px}.car-b.prev{left:10px}.car-b.next{right:10px}.brand .bt{display:none}.nav nav{white-space:nowrap}.tl-keys{margin-left:0}}
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero .cue span{animation:none}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero .cue span,.sf-face,.sf-step{animation:none}
 }
 </style>
 </head>
 <body>
 
 <div class="nav"><div class="nav-in">
-  <a class="brand" href="#top" aria-label="Riemann with music, top of page">
+  <a class="brand" href="#music" aria-label="Riemann Hypothesis solution, top of page">
     <svg viewBox="0 0 30 18" aria-hidden="true"><path d="M0 17 L6 7 L10 12 L16 1 L21 10 L25 6 L30 17Z" fill="#3F6B4F"/><path d="M0 17.5H30" stroke="#1F221E"/></svg>
-    <span class="bt">Riemann with music</span>
+    <span class="bt">Riemann Hypothesis solution</span>
   </a>
   <nav>
-    <a href="#music" data-s="music">With music</a>
+    <a href="#music" data-s="music">Solution</a>
     <a href="#attempts" data-s="attempts">First attempts</a>
     <a href="#overview" data-s="overview">History</a>
   </nav>
 </div></div>
 
 <div class="rail" aria-hidden="true">
-  <a href="#top" data-s="top"><i></i><span>Start</span></a>
-  <a href="#music" data-s="music"><i></i><span>01 With music</span></a>
+  <a href="#music" data-s="music"><i></i><span>01 Solution</span></a>
   <a href="#attempts" data-s="attempts"><i></i><span>02 First attempts</span></a>
   <a href="#overview" data-s="overview"><i></i><span>03 History</span></a>
 </div>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <h1>The oldest riddle of the primes, set to music.</h1>
-    <p>A short journey into the Riemann hypothesis. Watch, listen, scroll.</p>
-  </div>
-  <canvas id="ridge" role="img" aria-label="A mountain range whose outline is the size of the Riemann zeta function along the critical line. Each valley that touches the ground marks a zero."></canvas>
-</header>
-
 <section class="band sky" id="music">
   <div class="wrap">
-    <p class="label reveal">/ 01 &nbsp; Riemann with music &middot; November 2026</p>
-    <p class="lede reveal" style="margin-top:0">Switch to toggle the music.</p>
-
-    <div class="pill reveal" role="group" aria-label="Choose a soundtrack">
-      <span class="thumb" aria-hidden="true"></span>
-      <button type="button" data-k="bach" aria-pressed="true">Brandenburg</button>
-      <button type="button" data-k="hogwarts" aria-pressed="false">Hogwarts</button>
-    </div>
-
     <div class="video stack reveal">
-      <div class="layer" data-k="bach"><div id="yt-bach"></div></div>
-      <div class="layer off" data-k="hogwarts"><div id="yt-hogwarts"></div></div>
+      <div class="layer" data-k="hogwarts"><div id="yt-hogwarts"></div></div>
+      <div class="layer off" data-k="bach"><div id="yt-bach"></div></div>
       <button type="button" class="poster" id="poster" aria-label="Play from the beginning"><span class="play" aria-hidden="true"></span><span class="p0">0:00 &middot; play from the start</span></button>
+      <div class="pill" role="group" aria-label="Choose a soundtrack">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-k="hogwarts" aria-pressed="true">Hogwarts</button>
+        <button type="button" data-k="bach" aria-pressed="false">Brandenburg</button>
+      </div>
     </div>
-    <div class="clock" id="clock">0:00 / 8:46</div>
+    <div class="clock" id="clock">0:00 / 8:53</div>
     <canvas id="scope" aria-hidden="true"></canvas>
     <p class="credit" id="credit"></p>
   </div>
 </section>
 
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>The oldest unsolved riddle of the primes.</h1>
+    <p>A short journey into the Riemann hypothesis.</p>
+  </div>
+  <canvas id="ridge" role="img" aria-label="A mountain range whose outline is the size of the Riemann zeta function along the critical line. Each valley that touches the ground marks a zero."></canvas>
+</header>
+
 <section class="band sage" id="attempts">
   <div class="wrap">
     <p class="label reveal">/ 02 &nbsp; First attempts with Claude &middot; August 2026</p>
-    <h2 class="reveal">FAIL (or First Attempts In Learning?)</h2>
     <p class="lede reveal">A staff member at Anthropic was playing around and asked Claude to try and solve the Riemann hypothesis. It failed, but remarkably, it improved a bound that had stood for decades.</p>
 
     <div class="bound reveal">
@@ -276,11 +319,31 @@ footer .fine b{color:#E9B955;font-weight:500}
     <p class="lede reveal">Primes look highly unpredictable. Riemann guessed that hidden wave-like patterns keep their growth relatively predictable and the shadows of their occurrence in a predictable line.</p>
 
     <div class="duo">
-      <div class="card reveal">
-        <h3>Finding order in chaos</h3>
-        <p>This is a Sunflower Spiral (also known as a Vogel spiral or phyllotactic spiral), similar to a polar version of the Ulam spiral, though it is usually a human-made colouring pattern rather than naturally highlighted. (1) If you plot points outwards from a center using the golden angle (&asymp;&nbsp;137.5&deg;), the dots form interlocking clockwise and counterclockwise spirals that mimic how seeds pack into a sunflower head. (2) If you number each seed sequentially (1, 2, 3, 4&nbsp;&hellip;) starting from the very center and moving outward by radius, and color only the prime-numbered seeds gold (such as 2, 3, 5, 7, 11&nbsp;&hellip;), those gold dots align along distinct spiral arms instead of looking completely random.</p>
-        <canvas id="flower" role="img" aria-label="The whole numbers arranged in a sunflower spiral, with primes highlighted in gold."></canvas>
-        <p class="after">When the prime numbers&mdash;the fundamental, indivisible integers of discrete mathematics&mdash;are mapped onto a phyllotactic spiral governed by the golden angle, apparent irregularity resolves into coherent, sweeping trajectories. There is no a priori necessity for the distribution of primes to correspond so visibly with the spatial optimization of botanical growth; yet, under this geometric projection, an unmistakable order emerges. The resulting lattice is a testament to the deep structural confluence of pure number theory and physical organic form, where the same harmonic constraints that govern how a sunflower packs its seeds also reveal the latent architecture of arithmetic. What a strange and bizarre world we live in.</p>
+      <div class="card reveal sf" id="sf">
+        <div class="sf-top">
+          <h3>Finding order in chaos</h3>
+          <div class="sf-dots" role="group" aria-label="Steps">
+            <button type="button" aria-label="Step 1: the idea"></button><button type="button" aria-label="Step 2: the golden angle"></button><button type="button" aria-label="Step 3: Vogel spirals"></button><button type="button" aria-label="Step 4: primes on the sunflower"></button>
+          </div>
+        </div>
+        <div class="sf-step">
+          <p>This is a Sunflower Spiral (also known as a Vogel spiral or phyllotactic spiral), similar to a polar version of the Ulam spiral, though it is usually a human-made colouring pattern rather than naturally highlighted. (1) As Helmut Vogel discovered in 1979, if you take a dot from the centre and turn it by the golden angle (&asymp;&nbsp;138&deg;) and step out by the square root of the count, the dots form interlocking clockwise and counterclockwise spirals that mimic how seeds pack into a sunflower head. (2) If you number each seed sequentially (1, 2, 3, 4&nbsp;&hellip;) starting from the very center and moving outward by radius, and color only the prime-numbered seeds gold (such as 2, 3, 5, 7, 11&nbsp;&hellip;), those gold dots align along distinct spiral arms instead of looking completely random. These unexpected lattice patterns suggest deep structural confluences of pure number theory and physical organic form, where the same harmonic constraints that govern how a sunflower packs its seeds also reveal the latent architecture of arithmetic.</p>
+        </div>
+        <div class="sf-step" hidden>
+          <div class="sf-vid"><video src="./goldenangles.mp4" muted loop playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-pressed="false">Unmute</button></div>
+        </div>
+        <div class="sf-step" hidden>
+          <div class="sf-vid v2"><video src="./vogelspirals.mp4" muted loop playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-pressed="false">Unmute</button></div>
+        </div>
+        <div class="sf-step" hidden>
+          <canvas id="flower" role="img" aria-label="The whole numbers arranged in a sunflower spiral. The primes turn gold one by one, and line up along spiral arms."></canvas>
+          <input type="range" id="sf-range" min="0" max="620" step="1" value="0" aria-label="Seeds counted so far">
+        </div>
+        <div class="sf-foot">
+          <img class="sf-face" src="./sunflower.jpg" alt="" width="46" height="46">
+          <button type="button" class="sf-go"><i class="sf-fill" aria-hidden="true"></i><span class="sf-lab">Take a look</span><span class="sf-sec" aria-hidden="true">60</span></button>
+          <button type="button" class="sf-pp" aria-label="Pause the countdown" aria-pressed="false"></button>
+        </div>
       </div>
       <div class="card reveal">
         <h3>Zeros, played like notes</h3>
@@ -304,7 +367,7 @@ footer .fine b{color:#E9B955;font-weight:500}
     <div class="video reveal"><div id="yt-overview"></div></div>
     <div class="note reveal">
       <i>&#9670;</i>
-      <span>In November 2026, <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Levent Alp&ouml;ge and Claude</a> released a proof written in Lean. Overview courtesy of <a href="https://x.com/dhinchcliffe/status/2124190612421550592" target="_blank" rel="noopener">users on social media</a>.</span>
+      <span>Summary shared by other creators <a href="https://x.com/imjustnewatai/status/2124414175007166892" target="_blank" rel="noopener">[1]</a><a href="https://x.com/dhinchcliffe/status/2124190612421550592" target="_blank" rel="noopener">[2]</a><a href="https://rubinpillay.substack.com/p/the-riemann-hypothesis-superintelligence" target="_blank" rel="noopener">[3]</a></span>
     </div>
   </div>
 </section>
@@ -314,7 +377,7 @@ footer .fine b{color:#E9B955;font-weight:500}
     <div class="cols">
       <div>
         <h4>The mathematics</h4>
-        <p>Proof: <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Levent Alp&ouml;ge and Claude</a>.</p>
+        <p>Reflection on proof: <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Levent Alp&ouml;ge and Claude</a>.</p>
         <p>Readable reconstruction: Jimmie Adriazola, <a href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction" target="_blank" rel="noopener">On Alp&ouml;ge&rsquo;s Proof of the Riemann Hypothesis</a> (CC BY 4.0).</p>
         <p>First attempts: <a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">Anthropic, August 2026</a>.</p>
       </div>
@@ -354,7 +417,7 @@ function stage(id, draw){
   }, {threshold: 0.05}).observe(cv);
   addEventListener("resize", size); size();
   if(reduce){ st.seen = performance.now() - 60000; frame(performance.now()); }
-  return {redraw:function(){ frame(performance.now()); }};
+  return {redraw:function(){ frame(performance.now()); }, size:size};
 }
 function ease(x){ x = Math.max(0, Math.min(1, x)); return x*x*(3-2*x); }
 function zabsAt(t){ var i = t/DT, a = Math.floor(i), f = i-a; a = Math.max(0, Math.min(ZABS.length-2, a)); return ZABS[a]*(1-f)+ZABS[a+1]*f; }
@@ -512,18 +575,96 @@ var EVENTS = [
   addEventListener("pointerup", function(){ down = false; setTimeout(function(){ scroller.classList.remove("drag"); }, 0); });
 })();
 
-/* ---------- overview: sunflower of primes ---------- */
+/* ---------- overview: sunflower of primes, a four-step guide ---------- */
 var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<=NF;p2++) if(isP[p2]) for(var q=p2*p2;q<=NF;q+=p2) isP[q]=false;
-stage("flower", function(ctx, w, h, t, seen){
-  var cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 8, shown = Math.floor(NF*ease(seen/3.2)), rot = t*0.03;
-  for(var n=1;n<=shown;n++){
-    var r = R*Math.sqrt(n/NF), th = n*2.39996323 + rot, x = cx + r*Math.cos(th), y = cy + r*Math.sin(th);
-    ctx.beginPath();
-    if(isP[n]){ ctx.fillStyle = GOLD; ctx.arc(x, y, 2.2 + 1.6*(n/NF), 0, 6.3); }
-    else { ctx.fillStyle = "#A3BD8C"; ctx.globalAlpha = .75; ctx.arc(x, y, 1.1 + 0.9*(n/NF), 0, 6.3); }
-    ctx.fill(); ctx.globalAlpha = 1;
+(function(){
+  var card = document.getElementById("sf"), steps = card.querySelectorAll(".sf-step"), dots = card.querySelectorAll(".sf-dots button");
+  var go = card.querySelector(".sf-go"), lab = go.querySelector(".sf-lab"), sec = go.querySelector(".sf-sec"), fill = go.querySelector(".sf-fill"), pp = card.querySelector(".sf-pp");
+  var range = document.getElementById("sf-range");
+  var LABELS = ["Take a look", "Continue", "Continue", "Start again"], SECS = [60, 60, 60, 120];
+  var step = 0, left = SECS[0], paused = reduce, inView = false, lastTick = performance.now();
+  function gcd(a, b){ return b ? gcd(b, a%b) : a; }
+
+  // step 4: count the seeds, light the primes, then show the arms they keep to
+  var COUNT = 26, HOLD = 3.2, GLOW = 7, BACK = 1.4;
+  var FL = {n: reduce ? NF : 0, ph: "count", t: 0, last: 0, drag: false, resume: 0, prime: 0, flash: -9};
+  function reset(){ FL.n = reduce ? NF : 0; FL.ph = "count"; FL.t = 0; FL.prime = 0; FL.flash = -9; }
+  function lastPrime(n){ for(var k=Math.floor(n); k>1; k--) if(isP[k]) return k; return 0; }
+  var flower = stage("flower", function(ctx, w, h, t){
+    if(!w) return;
+    var dt = Math.min(0.1, Math.max(0, t-FL.last)); FL.last = t;
+    if(!FL.drag && !reduce && performance.now() > FL.resume){
+      FL.t += dt;
+      if(FL.ph === "count"){ var before = Math.floor(FL.n); FL.n = Math.min(NF, FL.n + dt*NF/COUNT);
+        for(var k=Math.floor(FL.n); k>before; k--) if(isP[k]){ FL.prime = k; FL.flash = t; break; }
+        if(FL.n >= NF){ FL.ph = "hold"; FL.t = 0; } }
+      else if(FL.ph === "hold"){ if(FL.t > HOLD){ FL.ph = "glow"; FL.t = 0; } }
+      else if(FL.ph === "glow"){ if(FL.t > GLOW){ FL.ph = "back"; FL.t = 0; } }
+      else if(FL.ph === "back"){ FL.n = NF*(1-ease(FL.t/BACK)); if(FL.t > BACK){ reset(); } }
+      if(document.activeElement !== range || !FL.drag) range.value = Math.round(FL.n);
+    }
+    var cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 10, cur = Math.floor(FL.n), n, u;
+    function pos(m){ var r = R*Math.sqrt(m/NF), th = m*2.39996323 - 1.2; return [cx + r*Math.cos(th), cy + r*Math.sin(th)]; }
+    var g = FL.ph === "glow" ? Math.sin(Math.PI*Math.min(1, FL.t/GLOW)) : 0; g = Math.min(1, g*1.5);
+    // the arms: seeds whose numbers differ by 21 lie along one curve. Arms whose numbers share a factor with 21 hold no primes.
+    if(g > 0){
+      ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.shadowColor = "rgba(217,154,43,.9)"; ctx.shadowBlur = 14*g;
+      for(var r0=1; r0<=21; r0++){ if(gcd(r0, 21) !== 1) continue;
+        ctx.beginPath(); var first = true;
+        for(n = r0+42; n<=NF; n+=21){ var q = pos(n); if(first){ ctx.moveTo(q[0], q[1]); first = false; } else ctx.lineTo(q[0], q[1]); }
+        ctx.strokeStyle = "rgba(217,154,43,"+(0.34*g)+")"; ctx.lineWidth = 5; ctx.stroke(); }
+      ctx.restore();
+    }
+    for(n=1; n<=NF; n++){
+      var p = pos(n); u = n/NF; ctx.beginPath();
+      if(isP[n] && n <= cur){ ctx.fillStyle = GOLD; ctx.arc(p[0], p[1], 2.3 + 1.7*u + 0.9*g, 0, 6.3); }
+      else { ctx.fillStyle = "#A3BD8C"; ctx.globalAlpha = .75 - .4*g; ctx.arc(p[0], p[1], 1.3 + 1.0*u, 0, 6.3); }
+      ctx.fill(); ctx.globalAlpha = 1;
+    }
+    // the seed being counted, and the flash of the newest prime
+    var fl = Math.max(0, 1 - (t - FL.flash)/0.5);
+    if(fl > 0 && FL.prime){ var fp = pos(FL.prime), gr = ctx.createRadialGradient(fp[0], fp[1], 0, fp[0], fp[1], 16);
+      gr.addColorStop(0, "rgba(255,214,120,"+(0.95*fl)+")"); gr.addColorStop(.4, "rgba(217,154,43,"+(0.5*fl)+")"); gr.addColorStop(1, "rgba(217,154,43,0)");
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(fp[0], fp[1], 16, 0, 6.3); ctx.fill(); }
+    if(cur >= 1 && cur < NF && FL.ph !== "back"){ var c = pos(cur); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(c[0], c[1], 5.5, 0, 6.3); ctx.stroke(); }
+    // counter, top right
+    var shownP = FL.ph === "count" && !FL.drag ? FL.prime : lastPrime(FL.n);
+    ctx.textAlign = "right"; ctx.font = "10px "+FONT; ctx.fillStyle = MUTED; ctx.fillText("LAST PRIME", w-2, 12);
+    ctx.save(); ctx.font = "500 "+(24 + 5*fl)+"px "+FONT; ctx.fillStyle = GOLD; ctx.shadowColor = "rgba(255,190,70,.95)"; ctx.shadowBlur = 16*fl;
+    ctx.fillText(shownP ? shownP : "–", w-2, 40); ctx.restore();
+    ctx.textAlign = "left"; ctx.font = "10px "+FONT; ctx.fillStyle = MUTED; ctx.fillText("SEED", 2, 12);
+    ctx.font = "500 15px "+FONT; ctx.fillStyle = INK; ctx.fillText(cur, 2, 30);
+    if(g > 0.05){ ctx.globalAlpha = Math.min(1, g*1.4); ctx.textAlign = "center"; ctx.font = "11px "+FONT; ctx.fillStyle = INK; ctx.fillText("the primes keep to 12 of these 21 arms", cx, h-2); ctx.globalAlpha = 1; }
+  });
+  range.addEventListener("input", function(){ FL.drag = true; FL.n = +range.value; FL.ph = "count"; FL.t = 0; FL.prime = lastPrime(FL.n); if(reduce) flower.redraw(); });
+  function letGo(){ if(!FL.drag) return; FL.drag = false; FL.resume = performance.now() + 900; }
+  ["change","pointerup","touchend","blur"].forEach(function(n){ range.addEventListener(n, letGo); });
+
+  function vids(play){ steps.forEach(function(el, i){ var v = el.querySelector("video"); if(!v) return;
+    if(play && i === step && inView){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } else v.pause(); }); }
+  function paintCount(){ sec.textContent = Math.ceil(left) + "s"; fill.style.width = (100*(1-left/SECS[step])).toFixed(1) + "%"; }
+  function show(i){
+    step = (i + steps.length) % steps.length; left = SECS[step];
+    steps.forEach(function(el, j){ el.hidden = j !== step; var v = el.querySelector("video"); if(v){ v.muted = true; if(j === step) v.currentTime = 0; }
+      var m = el.querySelector(".sf-mute"); if(m){ m.textContent = "Unmute"; m.setAttribute("aria-pressed", "false"); } });
+    dots.forEach(function(d, j){ d.classList.toggle("on", j === step); d.classList.toggle("done", j < step); d.setAttribute("aria-current", j === step ? "step" : "false"); });
+    lab.textContent = LABELS[step]; fill.style.transition = "none"; paintCount(); fill.offsetWidth; fill.style.transition = "";
+    if(step === 3){ reset(); flower.size(); }
+    vids(true);
   }
-});
+  go.addEventListener("click", function(){ show(step+1); });
+  dots.forEach(function(d, j){ d.addEventListener("click", function(){ show(j); }); });
+  function setPaused(v){ paused = v; pp.setAttribute("aria-pressed", v); pp.setAttribute("aria-label", v ? "Resume the countdown" : "Pause the countdown"); }
+  pp.addEventListener("click", function(){ setPaused(!paused); });
+  card.querySelectorAll(".sf-mute").forEach(function(m){ m.addEventListener("click", function(){ var v = m.parentNode.querySelector("video"); v.muted = !v.muted;
+    m.textContent = v.muted ? "Unmute" : "Mute"; m.setAttribute("aria-pressed", !v.muted); if(!v.muted){ var pr = v.play(); if(pr && pr.catch) pr.catch(function(){}); } }); });
+  new IntersectionObserver(function(e){ inView = e[0].isIntersecting; lastTick = performance.now(); vids(inView); }, {threshold: 0.35}).observe(card);
+  setInterval(function(){ var now = performance.now(), dt = (now-lastTick)/1000; lastTick = now;
+    if(paused || !inView || document.hidden || dt > 2) return;
+    left -= dt; if(left <= 0) show(step+1); else paintCount(); }, 250);
+  setPaused(paused); show(0);
+  window.SF = {show: show, get step(){ return step; }, get left(){ return left; }, FL: FL};
+})();
 
 /* ---------- overview: zero waves rebuild the prime staircase ---------- */
 var XM = 52, lam = []; (function(){ for(var n=2;n<=XM;n++){ var m=n, pp=0; for(var d=2;d<=m;d++){ if(m%d===0){ pp=d; while(m%d===0) m/=d; break; } } lam[n] = (m===1) ? Math.log(pp) : 0; } })();
@@ -638,19 +779,19 @@ function count(el){ var n = +el.dataset.n, t0 = performance.now(); if(reduce){ r
   (function tick(now){ var f = ease((now-t0)/1400); el.textContent = Math.round(n*f).toLocaleString("en-US"); if(f<1) requestAnimationFrame(tick); })(t0); }
 var marks = document.querySelectorAll("[data-s]");
 var so = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ marks.forEach(function(m){ m.classList.toggle("on", m.dataset.s === e.target.id); }); } }); }, {rootMargin: "-45% 0px -50% 0px"});
-["top","attempts","overview","music"].forEach(function(id){ so.observe(document.getElementById(id)); });
+["attempts","overview","music"].forEach(function(id){ so.observe(document.getElementById(id)); });
 
 /* ---------- videos ---------- */
-var IDS = {overview:"5V-S91Va1jc", bach:"fudvUXWnp64", hogwarts:"5iCo6V_-F1Q"};
+var IDS = {overview:"5V-S91Va1jc", bach:"GB2JscOJSmM", hogwarts:"Fq-TZduAr_4"};
 var CREDITS = {
   bach: 'J.S. Bach, Brandenburg Concerto No. 3 in G major. Performed on period instruments by <a href="https://youtu.be/pdsyNwUoON0" target="_blank" rel="noopener">Voices of Music</a>. Visuals created with claude code using Manim-Video skill by NousResearch.',
   hogwarts: "Lumos! (Hedwig's Theme) by John Williams from Harry Potter and the Prisoner of Azkaban. Visuals created with claude code using Manim-Video skill by NousResearch."
 };
-var P = {}, ready = {}, active = "bach", pending = {bach:0, hogwarts:0, overview:0}, started = {bach:false, hogwarts:false};
+var P = {}, ready = {}, active = "hogwarts", pending = {bach:0, hogwarts:0, overview:0}, started = {bach:false, hogwarts:false};
 var pill = document.querySelector(".pill"), thumb = pill.querySelector(".thumb"), credit = document.getElementById("credit"), clock = document.getElementById("clock");
 function paint(){
   pill.querySelectorAll("button").forEach(function(b){ var on = b.dataset.k === active; b.setAttribute("aria-pressed", on);
-    if(on){ thumb.style.width = b.offsetWidth+"px"; thumb.style.transform = "translateX("+(b.offsetLeft-3)+"px)"; } });
+    if(on){ thumb.style.width = b.offsetWidth+"px"; thumb.style.transform = "translateX("+(b.offsetLeft-4)+"px)"; } });
   document.querySelectorAll(".stack .layer").forEach(function(l){ l.classList.toggle("off", l.dataset.k !== active); });
   credit.innerHTML = CREDITS[active];
 }
@@ -666,7 +807,7 @@ function switchTo(k){
   var from = active, A = P[from], B = P[k], t = now(from), s = (A && ready[from]) ? A.getPlayerState() : -1;
   active = k; paint();
   if(!B || !ready[k]){ pending[k] = t; return; }
-  var dur = B.getDuration() || 526, ended = s === 0 || t >= dur - 1.5;
+  var dur = B.getDuration() || 533, ended = s === 0 || t >= dur - 1.5;
   if(A && ready[from] && (s === 1 || s === 3)) A.pauseVideo();
   if(ended){               // never wrap around to the beginning
     pending[k] = Math.max(0, dur - 1); started[k] = false; B.cueVideoById({videoId: IDS[k], startSeconds: pending[k]});
@@ -682,7 +823,7 @@ var poster = document.getElementById("poster");
 poster.addEventListener("click", function(){ poster.classList.add("gone"); if(P[active] && ready[active]) P[active].playVideo(); });
 function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60)+":"+("0"+s%60).slice(-2); }
 setInterval(function(){
-  var d = (P[active] && ready[active] && P[active].getDuration()) || 526;
+  var d = (P[active] && ready[active] && P[active].getDuration()) || 533;
   clock.textContent = fmt(Math.min(now(active), d))+" / "+fmt(d);
 }, 500);
 

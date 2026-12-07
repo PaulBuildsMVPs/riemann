@@ -1,10 +1,10 @@
-# Riemann with music
+# Riemann Hypothesis solution
 
 A scroll-through journey into the Riemann hypothesis: narrated, animated and set to music.
 
 **Live page:** https://paulmvpbuild.github.io/riemann-with-music/
 
-- **Riemann with music**: a narrated film with two scores (Bach, Hedwig's Theme). Switching keeps your place.
+- **Solution**: a narrated film with two scores (Hedwig's Theme, Bach). Switching keeps your place.
 - **First attempts with Claude**: Anthropic's [August 2026 post](https://www.anthropic.com/research/riemann-zeta), plus an interactive timeline from 1859 to 2026.
 - **History of the Riemann Hypothesis**: what the question is, with live graphics and an overview video.
 
