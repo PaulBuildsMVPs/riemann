@@ -10,6 +10,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2F1EA'/%3E%3Cpath d='M3 24 L9 12 L13 19 L19 7 L24 17 L29 24Z' fill='%233F6B4F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -29,9 +32,9 @@ canvas{display:block;width:100%}
 .nav{position:fixed;top:14px;left:0;right:0;z-index:20;margin:0 auto;max-width:1120px;padding:0 28px}
 .nav-in{background:rgba(251,250,245,.86);backdrop-filter:blur(8px);border-radius:8px;padding:12px 18px;
   display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
 .brand svg{width:30px;height:18px}
-.nav nav{display:flex;gap:22px;font-size:13px}
+.nav nav{display:flex;gap:22px;font-size:13px;white-space:nowrap}
 .nav nav a{text-decoration:none;color:var(--muted);transition:color .2s}
 .nav nav a:hover,.nav nav a.on{color:var(--ink)}
 
@@ -184,6 +187,7 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .stack .layer{position:absolute;inset:0;transition:opacity .35s}
 .stack .layer.off{opacity:0;pointer-events:none}
 .poster{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0d1117 url(./poster.jpg) center/cover no-repeat;z-index:2;transition:opacity .4s}
+.poster.ov{background-image:none}
 .poster.gone{opacity:0;pointer-events:none}
 .poster .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(242,241,234,.94);transition:transform .2s}
 .poster .play::after{content:"";position:absolute;left:31px;top:24px;border-left:22px solid #1F221E;border-top:14px solid transparent;border-bottom:14px solid transparent}
@@ -220,7 +224,8 @@ footer .fine b{color:#E9B955;font-weight:500}
   section.band,#overview{padding:76px 0 84px}
   #flower{max-width:340px;margin-left:auto;margin-right:auto}
 }
-@media(max-width:560px){.tl-detail{padding:22px 54px;min-height:250px}.car-b{width:40px}.brand .bt{display:none}.nav nav{white-space:nowrap}.tl-keys{margin-left:0}}
+@media(max-width:700px){.brand .bt{display:none}}
+@media(max-width:560px){.tl-detail{padding:22px 54px;min-height:250px}.car-b{width:40px}.nav nav{white-space:nowrap}.tl-keys{margin-left:0}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.acc-b{animation:none}
 }
@@ -331,7 +336,7 @@ footer .fine b{color:#E9B955;font-weight:500}
     <div class="duo">
       <div class="sfcol reveal" id="sf">
         <div class="card acc open">
-          <h3><button type="button" class="acc-t" aria-expanded="true" aria-disabled="true" aria-controls="acc0">A detour - order in chaos</button></h3>
+          <h3><button type="button" class="acc-t" aria-expanded="true" aria-disabled="true" aria-controls="acc0">A little detour - order in chaos</button></h3>
           <div class="acc-b" id="acc0">
             <canvas id="flower" role="img" aria-label="The whole numbers arranged in a sunflower spiral. The primes turn gold one by one, and line up along spiral arms."></canvas>
             <div class="sf-ctl">
@@ -345,7 +350,7 @@ footer .fine b{color:#E9B955;font-weight:500}
           </div>
         </div>
         <div class="card acc">
-          <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc1">About golden angles</button></h3>
+          <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc1">Golden ratio - golden angle</button></h3>
           <div class="acc-b sf-clip" id="acc1" hidden>
             <div class="sf-vid"><video src="./goldenangles.mp4" loop playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
             <div class="sf-ctl"><button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button><input type="range" class="sf-rng" min="0" max="1000" step="1" value="0" aria-label="Position in the clip"></div>
@@ -353,7 +358,7 @@ footer .fine b{color:#E9B955;font-weight:500}
           </div>
         </div>
         <div class="card acc">
-          <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc2">About Vogel spirals</button></h3>
+          <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc2">Watch a Vogel spiral</button></h3>
           <div class="acc-b sf-clip" id="acc2" hidden>
             <div class="sf-vid v2"><video src="./vogelspirals.mp4" loop playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
             <div class="sf-ctl"><button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button><input type="range" class="sf-rng" min="0" max="1000" step="1" value="0" aria-label="Position in the clip"></div>
@@ -380,7 +385,7 @@ footer .fine b{color:#E9B955;font-weight:500}
       </div>
     </div>
 
-    <div class="video reveal"><div id="yt-overview"></div></div>
+    <div class="video reveal" id="ov"><div id="yt-overview"></div><button type="button" class="poster ov" id="poster2" aria-label="Play the overview video"><span class="play" aria-hidden="true"></span></button></div>
     <p class="vsrc reveal">Original video <a href="https://x.com/imjustnewatai/status/2124414175007166892" target="_blank" rel="noopener">[1]</a> <a href="https://x.com/dhinchcliffe/status/2124190612421550592" target="_blank" rel="noopener">[2]</a> <a href="https://rubinpillay.substack.com/p/the-riemann-hypothesis-superintelligence" target="_blank" rel="noopener">[3]</a></p>
   </div>
 </section>
@@ -390,9 +395,9 @@ footer .fine b{color:#E9B955;font-weight:500}
     <div class="cols">
       <div>
         <h4>The mathematics</h4>
-        <p><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Reflection on proof</a></p>
-        <p><a href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction" target="_blank" rel="noopener">Readable reconstruction</a></p>
-        <p><a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">First attempts</a></p>
+        <p><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Reflection on the proof</a></p>
+        <p><a href="https://github.com/jimjamzola/RH-Alpoge-Reconstruction" target="_blank" rel="noopener">Human readable reconstruction attempt</a></p>
+        <p><a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">First attempts by Claude</a></p>
       </div>
     </div>
     <p class="fine"><b>May contain mistakes.</b> Made for friends.</p>
@@ -829,7 +834,7 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
   function hush(except){ clips.forEach(function(c){ if(c !== except && !c.v.paused) c.v.pause(); }); }
   accs.forEach(function(box){
     var v = box.querySelector("video"); if(!v) return;
-    var bp = box.querySelector(".sf-pp"), seek = box.querySelector(".sf-rng"), mute = box.querySelector(".sf-mute"), c = {v: v}, scrub = false; clips.push(c); box.clip = c;
+    var bp = box.querySelector(".sf-pp"), seek = box.querySelector(".sf-rng"), mute = box.querySelector(".sf-mute"), c = {v: v, box: box}, scrub = false; clips.push(c); box.clip = c;
     function paintMute(){ mute.setAttribute("aria-pressed", v.muted); mute.setAttribute("aria-label", v.muted ? "Unmute" : "Mute"); }
     c.start = function(){ hush(c); if(window.RWM) Object.keys(RWM.players).forEach(function(k){ try{ if(RWM.players[k].getPlayerState() === 1) RWM.players[k].pauseVideo(); }catch(e){} });
       var pr = v.play(); if(pr && pr.catch) pr.catch(function(){ v.muted = true; paintMute(); var p2 = v.play(); if(p2 && p2.catch) p2.catch(function(){}); }); };
@@ -840,7 +845,8 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     seek.addEventListener("input", function(){ scrub = true; if(v.duration) v.currentTime = seek.value/1000*v.duration; });
     ["change","pointerup","touchend"].forEach(function(n){ seek.addEventListener(n, function(){ scrub = false; }); });
     mute.addEventListener("click", function(e){ e.stopPropagation(); v.muted = !v.muted; paintMute(); });
-    new IntersectionObserver(function(e){ if(!e[0].isIntersecting && !v.paused) v.pause(); }, {threshold: 0.15}).observe(box);
+    // pause a clip that has been scrolled away from, but not one that is merely still gliding into view after its card was opened
+    new IntersectionObserver(function(e){ c.away = !e[0].isIntersecting; if(c.away) setTimeout(function(){ if(c.away && !v.paused) v.pause(); }, 1400); }, {threshold: 0.15}).observe(box);
   });
   function openCard(i){
     if(i === openIdx) return;
@@ -849,14 +855,25 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     accs.forEach(function(box, j){ var on = j === i, b = box.querySelector(".acc-t"); box.classList.toggle("open", on); box.querySelector(".acc-b").hidden = !on;
       b.setAttribute("aria-expanded", on); if(on) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); });
     openIdx = i; hush(accs[i].clip || null);
-    if(i === 0){ flower.size(); if(resume) setPlaying(true); } else accs[i].clip.start();
-    // keep the card that was just pressed under the finger while the one above it folds away
-    var dy = head.getBoundingClientRect().top - y0; if(Math.abs(dy) > 1) window.scrollBy({top: dy, left: 0, behavior: "instant"});
+    if(i === 0){ flower.size(); if(resume) setPlaying(true); } else { try{ accs[i].clip.v.currentTime = 0; }catch(e){} accs[i].clip.start(); }
+    // no jump while the card above folds away, then glide the opened card up to just under the menu bar.
+    // Absolute positions throughout: a relative scroll issued while an earlier glide is still running would add to that glide's target.
+    var dy = head.getBoundingClientRect().top - y0; if(Math.abs(dy) > 1) window.scrollTo({top: window.scrollY + dy, left: 0, behavior: "instant"});
+    var bar = document.querySelector(".nav-in").getBoundingClientRect().bottom;
+    window.scrollTo({top: Math.max(0, window.scrollY + accs[i].getBoundingClientRect().top - bar - 12), left: 0, behavior: reduce ? "instant" : "smooth"});
   }
   accs.forEach(function(box, j){ box.querySelector(".acc-t").addEventListener("click", function(){ openCard(j); }); });
   new IntersectionObserver(function(e){ inView = e[0].isIntersecting;
     if(inView && !autoplayed && !reduce){ autoplayed = true; play(); } }, {threshold: 0.4}).observe(document.getElementById("flower"));
-  window.SF = {FL: FL, play: play, open: openCard, hush: function(){ hush(null); }, get openIdx(){ return openIdx; }};
+  // fetch a whole clip in the background, so that it later plays from memory with no waiting
+  function preload(i, cb){ var c = clips[i], v = c && c.v;
+    if(!c || c.pre || !window.fetch || !window.URL || !URL.createObjectURL){ if(cb) cb(); return; }
+    c.pre = true;
+    fetch(v.getAttribute("src")).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
+      if(v.paused && !v.currentTime && !c.box.classList.contains("open")){ v.src = URL.createObjectURL(b); v.load(); c.mem = true; }
+    }).catch(function(){ v.preload = "auto"; }).then(function(){ if(cb) cb(); });
+  }
+  window.SF = {FL: FL, play: play, open: openCard, preload: preload, clips: clips, hush: function(){ hush(null); }, get openIdx(){ return openIdx; }};
 })();
 
 /* ---------- overview: zero waves rebuild the prime staircase ---------- */
@@ -970,19 +987,24 @@ var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isI
 document.querySelectorAll(".reveal").forEach(function(el, i){ el.style.transitionDelay = (i%4)*70+"ms"; io.observe(el); });
 function count(el){ var n = +el.dataset.n, t0 = performance.now(); if(reduce){ return; }
   (function tick(now){ var f = ease((now-t0)/1400); el.textContent = Math.round(n*f).toLocaleString("en-US"); if(f<1) requestAnimationFrame(tick); })(t0); }
-var marks = document.querySelectorAll("[data-s]");
-var so = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ marks.forEach(function(m){ m.classList.toggle("on", m.dataset.s === e.target.id); }); } }); }, {rootMargin: "-45% 0px -50% 0px"});
+var marks = document.querySelectorAll("[data-s]"), secOn = {};
+// the section under the middle of the screen is the current one; when two touch the middle at once, the later one wins
+var so = new IntersectionObserver(function(es){ es.forEach(function(e){ secOn[e.target.id] = e.isIntersecting; });
+  var cur = ["music","attempts","overview"].filter(function(id){ return secOn[id]; }).pop();
+  if(cur) marks.forEach(function(m){ m.classList.toggle("on", m.dataset.s === cur); }); }, {rootMargin: "-45% 0px -50% 0px"});
 ["attempts","overview","music"].forEach(function(id){ so.observe(document.getElementById(id)); });
 var railEl = document.querySelector(".rail"); new IntersectionObserver(function(e){ railEl.classList.toggle("lite", e[0].isIntersecting); }, {rootMargin: "-45% 0px -50% 0px"}).observe(document.getElementById("top"));
 
 /* ---------- videos ---------- */
-var IDS = {overview:"5V-S91Va1jc", bach:"GB2JscOJSmM", hogwarts:"Fq-TZduAr_4"};
+var IDS = {hogwarts:"Fq-TZduAr_4", bach:"GB2JscOJSmM", overview:"5V-S91Va1jc"};      // in the order a visitor meets them
 var CREDITS = {
   bach: 'J.S. Bach, Brandenburg Concerto No. 3 in G major. Performed on period instruments by <a href="https://youtu.be/pdsyNwUoON0" target="_blank" rel="noopener">Voices of Music</a>. Visuals created with claude code using Manim-Video skill by NousResearch.',
   hogwarts: "Lumos! (Hedwig's Theme) by John Williams from Harry Potter and the Prisoner of Azkaban. Visuals created with claude code using Manim-Video skill by NousResearch."
 };
-var P = {}, ready = {}, active = "hogwarts", pending = {bach:0, hogwarts:0, overview:0}, started = {bach:false, hogwarts:false};
+var P = {}, ready = {}, active = "hogwarts", pending = {bach:0, hogwarts:0, overview:0}, started = {bach:false, hogwarts:false, overview:false};
+var warming = {}, warmed = {}, took = {}, wasMuted = {};       // a warm-up silently starts a player and pauses it at once, so that its opening seconds are already buffered
 var pill = document.querySelector(".pill"), thumb = pill.querySelector(".thumb"), credit = document.getElementById("credit"), clock = document.getElementById("clock");
+var POSTER = {hogwarts: document.getElementById("poster"), bach: document.getElementById("poster"), overview: document.getElementById("poster2")};
 function paint(){
   pill.querySelectorAll("button").forEach(function(b){ var on = b.dataset.k === active; b.setAttribute("aria-pressed", on);
     if(on){ thumb.style.width = b.offsetWidth+"px"; thumb.style.transform = "translateX("+(b.offsetLeft-3)+"px)"; } });
@@ -996,9 +1018,10 @@ function now(k){            // where is player k, in seconds?
   var s = p.getPlayerState(); if(s === -1 || s === 5 || !started[k]) return pending[k];
   return p.getCurrentTime() || 0;
 }
+function live(k){ return !!(P[k] && ready[k] && !warming[k] && P[k].getPlayerState() === 1); }      // really playing, not just warming up
 function switchTo(k){
   if(k === active) return;
-  var from = active, A = P[from], B = P[k], t = now(from), s = (A && ready[from]) ? A.getPlayerState() : -1;
+  var from = active, A = P[from], B = P[k], t = now(from), s = (A && ready[from] && !warming[from]) ? A.getPlayerState() : -1;
   active = k; paint();
   if(!B || !ready[k]){ pending[k] = t; return; }
   var dur = B.getDuration() || 533, ended = s === 0 || t >= dur - 1.5;
@@ -1007,7 +1030,9 @@ function switchTo(k){
     pending[k] = Math.max(0, dur - 1); started[k] = false; B.cueVideoById({videoId: IDS[k], startSeconds: pending[k]});
   } else if(s === 1 || s === 3){
     pending[k] = t; started[k] = true; B.loadVideoById({videoId: IDS[k], startSeconds: t});
-  } else {
+  } else if(warmed[k] && !started[k] && !warming[k] && t < 0.5 && B.getPlayerState() === 2 && B.getCurrentTime() < 0.5){
+    pending[k] = 0;        // already waiting at the start with its opening buffered: leave it be
+  } else if(!warming[k]){
     pending[k] = t; started[k] = false; B.cueVideoById({videoId: IDS[k], startSeconds: t});
   }
 }
@@ -1016,13 +1041,11 @@ pill.addEventListener("click", function(e){ var b = e.target.closest("button"); 
 var hotT = 0; function hot(){ pill.classList.add("hot"); clearTimeout(hotT); hotT = setTimeout(function(){ pill.classList.remove("hot"); }, 1500); }
 ["pointerdown","pointerenter","focusin","click"].forEach(function(n){ pill.addEventListener(n, hot); });
 
-var poster = document.getElementById("poster");
-poster.addEventListener("click", function(){ poster.classList.add("gone"); if(P[active] && ready[active]) P[active].playVideo(); });
 function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60)+":"+("0"+s%60).slice(-2); }
 // captions: off by default, on while the sound is muted
 var capOn = {}, capForce = {};
 function capSync(k){
-  var p = P[k]; if(!p || !ready[k] || p.getPlayerState() !== 1) return;
+  var p = P[k]; if(!p || !ready[k] || warming[k] || p.getPlayerState() !== 1) return;
   var m = p.isMuted() || p.getVolume() === 0; if(capOn[k] === m && performance.now() > (capForce[k] || 0)) return; capOn[k] = m;
   try{ if(m){ p.loadModule("captions"); p.setOption("captions", "track", {languageCode: "en"}); } else { p.setOption("captions", "track", {}); p.unloadModule("captions"); } }catch(e){}
 }
@@ -1032,28 +1055,84 @@ setInterval(function(){
   clock.textContent = fmt(Math.min(now(active), d))+" / "+fmt(d);
 }, 500);
 
-window.onYouTubeIframeAPIReady = function(){
-  Object.keys(IDS).forEach(function(k){
-    P[k] = new YT.Player("yt-"+k, {
-      videoId: IDS[k], host: "https://www.youtube-nocookie.com",
-      playerVars: {rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0, cc_lang_pref: "en"},
-      events: {
-        onReady: function(){ ready[k] = true; if(k !== "overview" && pending[k] > 0) P[k].cueVideoById({videoId: IDS[k], startSeconds: pending[k]}); },
-        onStateChange: function(e){
-          if(e.data === 1){   // one voice at a time
-            if(!started[k] && !(pending[k] > 0) && P[k].getCurrentTime() > 1.5) P[k].seekTo(0, true);   // ignore any remembered position: begin at 0:00
-            started[k] = true; if(k !== "overview") poster.classList.add("gone");
-            if(!capForce[k]) capForce[k] = performance.now() + 4000; if(window.SF) SF.hush();
-            Object.keys(P).forEach(function(o){ if(o !== k && ready[o] && P[o].getPlayerState() === 1) P[o].pauseVideo(); });
-            if(k !== "overview" && k !== active){ active = k; paint(); }
-          }
-          playing = ["bach","hogwarts"].some(function(o){ return ready[o] && P[o].getPlayerState() === 1; });
-        }
+// a player has really begun to play: one voice at a time
+function began(k){
+  if(!started[k] && !(pending[k] > 0) && P[k].getCurrentTime() > 1.5) P[k].seekTo(0, true);   // ignore any remembered position: begin at 0:00
+  started[k] = true; POSTER[k].classList.add("gone");
+  if(!capForce[k]) capForce[k] = performance.now() + 4000; if(window.SF) SF.hush();
+  Object.keys(P).forEach(function(o){ if(o !== k && live(o)) P[o].pauseVideo(); });
+  if(k !== "overview" && k !== active){ active = k; paint(); }
+}
+// pressing a poster: play, and if a warm-up is still under way take the player over from it
+function press(k){
+  var p = P[k]; POSTER[k].classList.add("gone"); if(!p || !ready[k]) return;
+  if(warming[k]){ took[k] = true; warming[k] = false; if(!wasMuted[k]) p.unMute(); flag(0); p.seekTo(0, true); p.playVideo(); began(k); playing = live("bach") || live("hogwarts"); }
+  else p.playVideo();
+}
+POSTER.hogwarts.addEventListener("click", function(){ press(active); });
+POSTER.overview.addEventListener("click", function(){ press("overview"); });
+
+var stale = false; try{ stale = localStorage.getItem("rwm-warm") === "1"; }catch(e){}      // a warm-up that was cut short last time may have left a player muted
+function flag(on){ try{ if(on) localStorage.setItem("rwm-warm", "1"); else localStorage.removeItem("rwm-warm"); }catch(e){} }
+function make(k){
+  if(P[k] || !window.YT || !YT.Player) return;
+  P[k] = new YT.Player("yt-"+k, {
+    videoId: IDS[k], host: "https://www.youtube-nocookie.com",
+    playerVars: {rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0, cc_lang_pref: "en"},
+    events: {
+      onReady: function(){ ready[k] = true; if(stale){ P[k].unMute(); flag(0); }
+        if(k !== "overview" && pending[k] > 0) P[k].cueVideoById({videoId: IDS[k], startSeconds: pending[k]});
+        if(k === "hogwarts") make("bach"); else if(k === "bach") make("overview"); },      // one after another, in reading order
+      onStateChange: function(e){
+        if(warming[k]) return;
+        if(e.data === 1) began(k);
+        playing = live("bach") || live("hogwarts");
       }
-    });
+    }
   });
-};
-window.RWM = {players: P, now: now, switchTo: switchTo, get active(){ return active; }, busy: function(){ return Object.keys(P).some(function(k){ return ready[k] && P[k].getPlayerState() === 1; }); }};
+}
+window.onYouTubeIframeAPIReady = function(){ make("hogwarts"); setTimeout(function(){ make("bach"); make("overview"); }, 2500); };
+
+/* ---------- getting ready in reading order: the film, the two clips, then the overview ---------- */
+var net = navigator.connection || {}, thrifty = !!net.saveData || /2g/.test(net.effectiveType || "");
+var canWarm = !thrifty && matchMedia("(hover:hover) and (pointer:fine)").matches;      // phones restrict scripted playback, and their data is dearer
+function whenReady(k, ms, cb){ var t0 = performance.now(); (function poll(){ if(ready[k] || performance.now() - t0 > ms) cb(); else setTimeout(poll, 200); })(); }
+function whenSeen(cb){ if(!document.hidden) return cb(); document.addEventListener("visibilitychange", function f(){ if(!document.hidden){ document.removeEventListener("visibilitychange", f); cb(); } }); }
+function endWarm(k, ok, cb){
+  var p = P[k], s = p.getPlayerState(), tries = 0;
+  if(s === 1 || s === 2 || s === 3){ p.pauseVideo(); p.seekTo(0, true); }
+  setTimeout(function settle(){
+    if(took[k]) return cb();                                   // the visitor pressed play meanwhile
+    var s2 = p.getPlayerState(); if((s2 === 1 || s2 === 3) && tries++ < 12){ p.pauseVideo(); return setTimeout(settle, 200); }
+    if(!wasMuted[k]) p.unMute(); flag(0); warming[k] = false; warmed[k] = ok && s2 === 2; cb();
+  }, 250);
+}
+function warm(k, cb){
+  var p = P[k];
+  if(!canWarm || !p || !ready[k] || started[k] || warmed[k] || warming[k] || POSTER[k].classList.contains("gone")) return cb();
+  var s0 = p.getPlayerState(); if(s0 !== 5 && s0 !== -1) return cb();        // only a player nobody has touched
+  whenSeen(function(){
+    if(started[k] || POSTER[k].classList.contains("gone")) return cb();
+    warming[k] = true; took[k] = false; wasMuted[k] = stale ? false : p.isMuted(); flag(1); p.mute(); p.playVideo();
+    var t0 = performance.now(), moved = false, iv = setInterval(function(){
+      if(took[k]){ clearInterval(iv); return cb(); }
+      var s = p.getPlayerState(), el = performance.now() - t0, late = el > 9000 || (!moved && el > 3000); if(s === 1 || s === 3) moved = true;
+      if((s === 1 && p.getCurrentTime() > 0.6) || late){ clearInterval(iv); endWarm(k, s === 1, cb); }
+    }, 150);
+  });
+}
+function dressOverview(){ if(!POSTER.overview.style.backgroundImage) POSTER.overview.style.backgroundImage = "url(https://i.ytimg.com/vi/"+IDS.overview+"/maxresdefault.jpg)"; }
+new IntersectionObserver(function(e, o){ if(e[0].isIntersecting){ dressOverview(); o.disconnect(); } }, {rootMargin: "1400px 0px"}).observe(document.getElementById("ov"));
+function prepare(){
+  if(thrifty) return;
+  whenReady("hogwarts", 8000, function(){ warm("hogwarts", function(){
+    SF.preload(0, function(){ SF.preload(1, function(){ dressOverview();
+      whenReady("overview", 8000, function(){ warm("overview", function(){}); }); }); }); }); });
+}
+if(document.readyState === "complete") setTimeout(prepare, 500); else addEventListener("load", function(){ setTimeout(prepare, 500); });
+
+window.RWM = {players: P, now: now, switchTo: switchTo, get active(){ return active; }, busy: function(){ return Object.keys(P).some(live); },
+  state: function(){ var o = {}; Object.keys(IDS).forEach(function(k){ o[k] = {ready: !!ready[k], started: !!started[k], warming: !!warming[k], warmed: !!warmed[k]}; }); return o; }};
 var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
 })();
 </script>
