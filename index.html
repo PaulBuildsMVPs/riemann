@@ -115,16 +115,30 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .acc{padding:0;overflow:hidden}
 .acc h3{margin:0}
 .acc-t{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:none;font:inherit;font-weight:500;font-size:15px;color:var(--ink);text-align:left;
-  padding:16px 26px;cursor:pointer;transition:background .2s}
+  padding:16px 26px;cursor:pointer;transition:background .2s,padding .56s cubic-bezier(.3,.72,.2,1)}
 .acc-t::after{content:"";flex:none;width:7px;height:7px;margin-right:3px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
 .acc:not(.open) .acc-t:hover{background:#fff}
 .acc:not(.open) .acc-t:hover::after{transform:translateX(3px) rotate(-45deg)}
 .acc.open .acc-t{cursor:default;padding:24px 26px 8px}
 .acc.open .acc-t::after{display:none}
 .acc-t:focus-visible{outline:2px solid var(--blue);outline-offset:-3px;border-radius:8px}
-.acc-b{padding:0 26px 24px;animation:accin .45s cubic-bezier(.2,.7,.2,1)}
-.acc-b[hidden]{display:none}
-@keyframes accin{from{opacity:0;transform:translateY(8px)}}
+/* One card folds while another unfolds. The row that holds a card's body grows from nothing to the body's own height. */
+.acc-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .56s cubic-bezier(.3,.72,.2,1)}
+.acc.open .acc-w{grid-template-rows:1fr}
+.acc-b{min-height:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .28s ease,visibility 0s linear .56s}
+.acc.open .acc-b{visibility:visible;opacity:1;transition:opacity .45s ease .1s,visibility 0s}
+.acc-s{padding:0 26px 24px}
+.sfcol.still .acc-w,.sfcol.still .acc-b,.sfcol.still .acc-t{transition:none!important}      /* for measuring where things will end up */
+/* On a wide and reasonably tall screen the three cards stay pinned under the menu bar while the taller pane beside them scrolls,
+   so opening one never needs the page to move. The pictures give up a little size on a short window so the whole column fits;
+   anything that still does not fit (the long text behind "Read more") scrolls inside its card. */
+@media(min-width:821px) and (min-height:700px){
+  .sfcol{position:sticky;top:74px}
+  .acc-s{max-height:calc(100vh - 284px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  #flower{width:min(100%,calc(100vh - 480px));margin-left:auto;margin-right:auto}
+  .sfcol .sf-vid,.sfcol .sf-clip .sf-ctl,.sfcol .sf-src{max-width:min(340px,calc((100vh - 380px)*.6818))}
+  .sfcol .sf-vid.v2,.sfcol .sf-vid.v2~.sf-ctl,.sfcol .sf-vid.v2~.sf-src{max-width:min(340px,calc((100vh - 380px)*.7143))}
+}
 .sf-read{display:inline-block;margin:8px 0 0;padding:0;border:0;background:none;font:inherit;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #sf-long{margin-top:10px}
 #sf-long[hidden]{display:none}
@@ -292,7 +306,7 @@ footer .sub{margin:20px 0 0}
 @media(max-width:700px){.brand .bt{display:none}}
 @media(max-width:560px){.tl-detail{padding:22px 54px;min-height:250px}.car-b{width:40px}.nav nav{white-space:nowrap}.tl-keys{margin-left:0}}
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.acc-b{animation:none}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.acc-w,.acc-b,.acc-t{transition:none}
 }
 </style>
 </head>
@@ -403,7 +417,7 @@ footer .sub{margin:20px 0 0}
       <div class="sfcol reveal" id="sf">
         <div class="card acc open">
           <h3><button type="button" class="acc-t" aria-expanded="true" aria-disabled="true" aria-controls="acc0">A little detour - order in chaos</button></h3>
-          <div class="acc-b" id="acc0">
+          <div class="acc-w"><div class="acc-b" id="acc0"><div class="acc-s">
             <canvas id="flower" role="img" aria-label="The whole numbers arranged in a sunflower spiral. The primes turn gold one by one, and line up along spiral arms."></canvas>
             <div class="sf-ctl">
             <button type="button" class="sf-pp" id="sf-pp" aria-label="Play" aria-pressed="false"></button>
@@ -413,23 +427,23 @@ footer .sub{margin:20px 0 0}
             <p>This is a Sunflower Spiral (also known as a Vogel spiral or phyllotactic spiral), similar to a polar version of the Ulam spiral.</p>
             <button type="button" class="sf-read" aria-expanded="false" aria-controls="sf-long">Read more</button>
             <p id="sf-long" hidden>(1) As Helmut Vogel discovered in 1979, if you take a dot from the centre and turn it by the golden angle (&asymp;&nbsp;138&deg;) and step out by the square root of the count, the dots form interlocking clockwise and counterclockwise spirals that mimic how seeds pack into a sunflower head. (2) If you number each seed sequentially (1, 2, 3, 4&nbsp;&hellip;) starting from the very center and moving outward by radius, and color only the prime-numbered seeds gold (such as 2, 3, 5, 7, 11&nbsp;&hellip;), those gold dots align along distinct spiral arms instead of looking completely random. These unexpected lattice patterns suggest deep structural confluences of pure number theory and physical organic form, where the same harmonic constraints that govern how a sunflower packs its seeds also reveal the latent architecture of arithmetic.</p>
-          </div>
+          </div></div></div>
         </div>
         <div class="card acc">
           <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc1">Golden ratio - golden angle</button></h3>
-          <div class="acc-b sf-clip" id="acc1" hidden>
+          <div class="acc-w"><div class="acc-b sf-clip" id="acc1" inert><div class="acc-s">
             <div class="sf-vid"><video src="./goldenangles.mp4" loop playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
             <div class="sf-ctl"><button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button><input type="range" class="sf-rng" min="0" max="1000" step="1" value="0" aria-label="Position in the clip"></div>
             <a class="sf-src" href="https://www.youtube.com/shorts/owgcfeHQvtU" target="_blank" rel="noopener">Original video</a>
-          </div>
+          </div></div></div>
         </div>
         <div class="card acc">
           <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc2">Watch a Vogel spiral</button></h3>
-          <div class="acc-b sf-clip" id="acc2" hidden>
+          <div class="acc-w"><div class="acc-b sf-clip" id="acc2" inert><div class="acc-s">
             <div class="sf-vid v2"><video src="./vogelspirals.mp4" loop playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
             <div class="sf-ctl"><button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button><input type="range" class="sf-rng" min="0" max="1000" step="1" value="0" aria-label="Position in the clip"></div>
             <a class="sf-src" href="https://www.youtube.com/shorts/__MG64BS8j0" target="_blank" rel="noopener">Original video</a>
-          </div>
+          </div></div></div>
         </div>
       </div>
       <div class="card reveal">
@@ -924,7 +938,7 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
   read.addEventListener("click", function(){ var open = longP.hidden; longP.hidden = !open; read.textContent = open ? "Show less" : "Read more"; read.setAttribute("aria-expanded", open); });
 
   /* --- three cards, one open at a time: the animation and the two clips --- */
-  var accs = card.querySelectorAll(".acc"), clips = [], openIdx = 0, resume = false;
+  var accs = card.querySelectorAll(".acc"), clips = [], openIdx = 0, resume = false, duo = card.parentNode, glide = 0, FOLD = 560;      // FOLD: the length of the fold and unfold, as in the stylesheet
   function clipPlaying(){ return clips.some(function(c){ return !c.v.paused; }); }
   function hush(except){ clips.forEach(function(c){ if(c !== except && !c.v.paused) c.v.pause(); }); }
   accs.forEach(function(box){
@@ -943,19 +957,37 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     // pause a clip that has been scrolled away from, but not one that is merely still gliding into view after its card was opened
     new IntersectionObserver(function(e){ c.away = !e[0].isIntersecting; if(c.away) setTimeout(function(){ if(c.away && !v.paused) v.pause(); }, 1400); }, {threshold: 0.15}).observe(box);
   });
+  function below(){ return document.querySelector(".nav-in").getBoundingClientRect().bottom + 12; }      // where an opened card belongs: just under the menu bar
+  function setOpen(i){ accs.forEach(function(b, j){ var on = j === i, t = b.querySelector(".acc-t"), body = b.querySelector(".acc-b"); b.classList.toggle("open", on);
+    if(on) body.removeAttribute("inert"); else body.setAttribute("inert", "");
+    t.setAttribute("aria-expanded", on); if(on) t.setAttribute("aria-disabled", "true"); else t.removeAttribute("aria-disabled"); }); }
   function openCard(i){
     if(i === openIdx) return;
-    var head = accs[i].querySelector(".acc-t"), y0 = head.getBoundingClientRect().top;
-    if(openIdx === 0){ resume = FL.playing && FL.ph === "count"; if(FL.playing) setPlaying(false); }
-    accs.forEach(function(box, j){ var on = j === i, b = box.querySelector(".acc-t"); box.classList.toggle("open", on); box.querySelector(".acc-b").hidden = !on;
-      b.setAttribute("aria-expanded", on); if(on) b.setAttribute("aria-disabled", "true"); else b.removeAttribute("aria-disabled"); });
-    openIdx = i; hush(accs[i].clip || null);
-    if(i === 0){ flower.size(); if(resume) setPlaying(true); } else { try{ accs[i].clip.v.currentTime = 0; }catch(e){} accs[i].clip.start(); }
-    // no jump while the card above folds away, then glide the opened card up to just under the menu bar.
-    // Absolute positions throughout: a relative scroll issued while an earlier glide is still running would add to that glide's target.
-    var dy = head.getBoundingClientRect().top - y0; if(Math.abs(dy) > 1) window.scrollTo({top: window.scrollY + dy, left: 0, behavior: "instant"});
-    var bar = document.querySelector(".nav-in").getBoundingClientRect().bottom;
-    window.scrollTo({top: Math.max(0, window.scrollY + accs[i].getBoundingClientRect().top - bar - 12), left: 0, behavior: reduce ? "instant" : "smooth"});
+    var box = accs[i], prev = openIdx, y0 = box.getBoundingClientRect().top, id = ++glide, t0 = performance.now(), D = reduce ? 0 : FOLD, s0 = window.scrollY;
+    var twoCols = getComputedStyle(duo).gridTemplateColumns.trim().split(/\s+/).length > 1;
+    if(prev === 0){ resume = FL.playing && FL.ph === "count"; if(FL.playing) setPlaying(false); }
+    // beside the tall pane, look ahead: lay the cards out as they will end up, note where the opened one lands, put everything back, and only then let it move
+    var end = y0; if(twoCols){ card.classList.add("still"); setOpen(i); end = box.getBoundingClientRect().top; setOpen(prev); void card.offsetHeight; card.classList.remove("still"); void card.offsetHeight; }
+    setOpen(i); openIdx = i; hush(box.clip || null);
+    if(i === 0){ if(resume) setPlaying(true); } else { try{ box.clip.v.currentTime = 0; }catch(e){} box.clip.start(); }
+    function quit(){ if(id === glide) glide++; }      // the reader took over the scrolling
+    addEventListener("wheel", quit, {passive: true, once: true}); addEventListener("touchstart", quit, {passive: true, once: true});
+    if(twoCols){
+      // Beside the tall pane the page stays exactly where it is and the cards fold and unfold in place. The one exception: if the
+      // opened card's title would land under the menu bar (the reader had scrolled past the cards), the page rises by just that much, in step with the fold.
+      var need = below() - end;
+      if(need > 10) (function rise(now){ if(id !== glide) return; var p = D ? Math.max(0, Math.min(1, (now - t0)/D)) : 1, e = 1 - Math.pow(1 - p, 3);
+        window.scrollTo({top: Math.max(0, s0 - need*e), left: 0, behavior: "instant"}); if(p < 1) requestAnimationFrame(rise); })(t0);
+      return;
+    }
+    // In a single column everything below moves anyway, so the opened card glides up to the menu bar while it unfolds.
+    // Each frame the page is nudged so that the card follows one smooth path, whatever the folding card above it is doing.
+    // The browser's own habit of re-anchoring the page when content above changes height is switched off meanwhile, or the two would fight.
+    var root = document.documentElement; root.style.overflowAnchor = "none";
+    (function step(now){ if(id !== glide){ root.style.overflowAnchor = ""; return; }
+      var p = D ? Math.max(0, Math.min(1, (now - t0)/D)) : 1, e = 1 - Math.pow(1 - p, 3), want = y0 + (below() - y0)*e, top = box.getBoundingClientRect().top;      // a frame can be stamped a hair before the press that started it
+      if(Math.abs(top - want) > 0.5) window.scrollTo({top: Math.max(0, window.scrollY + top - want), left: 0, behavior: "instant"});
+      if(now - t0 < D + 140) requestAnimationFrame(step); else root.style.overflowAnchor = ""; })(t0);
   }
   accs.forEach(function(box, j){ box.querySelector(".acc-t").addEventListener("click", function(){ openCard(j); }); });
   new IntersectionObserver(function(e){ inView = e[0].isIntersecting;
