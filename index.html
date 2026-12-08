@@ -228,6 +228,7 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gcard.show.bg{overflow:hidden}
 .gcard.show:not(.bg){clip-path:inset(-140px 0 -60px 0)}
 .groll{position:absolute;left:0;top:0;width:1em;height:1em;margin:-.5em 0 0 -.5em;pointer-events:none;z-index:1;will-change:transform}
+.gsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}      /* read aloud, not seen */
 .gch{position:relative}
 .gr{visibility:hidden}
 .gs{position:absolute;left:50%;top:0;transform:translateX(-50%);line-height:normal;white-space:pre;opacity:0;transition:opacity .16s ease-out}
@@ -1189,7 +1190,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     var card = document.getElementById("gcard"), p = document.getElementById("gmsg"), pic = card.querySelector("picture"), me = {}, cells = [], lines = [], raf = 0, io = null, dead = false, aes = "";
     // one cell per character: the real letter keeps its place in the line (so nothing ever reflows) while a stand-in is drawn over it
     var parts = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter(undefined, {granularity: "grapheme"}).segment(text), function(q){ return q.segment; }) : Array.from(text);
-    p.textContent = ""; p.setAttribute("aria-label", text);
+    p.textContent = ""; var plain = document.createElement("span"); plain.className = "gsr"; plain.textContent = text; p.appendChild(plain);
     parts.forEach(function(ch){
       if(ch === "\n"){ p.appendChild(document.createTextNode("\n")); return; }
       var c = document.createElement("span"), r = document.createElement("span"), st = document.createElement("span");
@@ -1216,7 +1217,8 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
       v = Math.max(220, Math.min(380, em*9.5)); g = em*26;
     }
     var ph = "wait", pt = 0, t = 0, last = 0, x = 0, y = 0, lift = 0, vy = 0, ang = 0, sx = 1, sy = 1, sq = 0, li = 0, bump = 0, spd = 0, x0 = 0, a0 = 0, a1 = 0, tb = 1, T3 = 0, TEND = 1e9;
-    function put(){ roller.style.transform = "translate(" + x.toFixed(1) + "px," + (y - lift).toFixed(1) + "px) rotate(" + ang.toFixed(3) + "rad) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")"; }
+    function put(){ var rattle = ph === "roll" && lift <= 0 ? em*0.022*(Math.sin(x/em*5.3) + 0.6*Math.sin(x/em*12.1 + 1.7)) : 0;      // the grain of a dirt road, felt only while it is on the ground
+      roller.style.transform = "translate(" + x.toFixed(1) + "px," + (y - lift - rattle).toFixed(1) + "px) rotate(" + ang.toFixed(3) + "rad) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")"; }
     function hop(u, h){ return u > 0 && u < 1 ? h*em*4*u*(1-u) : 0; }                                  // the arc of one hop, h ems high
     function arc(u){ return Math.sin(Math.max(0, Math.min(1, u))*Math.PI); }
     function thud(q, when){ var m = 0; when.forEach(function(w){ m = Math.max(m, 1 - Math.abs(q - w)/0.08); }); sy = 1 - 0.11*Math.max(0, m); sx = 1 + 0.07*Math.max(0, m); }      // a little squash on landing
@@ -1247,7 +1249,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
           if(pt >= 2.55){ measure(); ph = "roll"; pt = 0; li = 0; x = home.x; y = lines.length ? lines[0].y : home.y; lift = 0; vy = 0; ang = 0; sx = sy = 1; spd = 0; bump = x + em*1.6; }
         } else if(ph === "roll"){                              // along the line, a bit faster once the words are behind it
           var L = lines[li], dx; spd += (v*(x > L.end + em*1.4 ? 2.3 : 1) - spd)*Math.min(1, dt*5); dx = spd*dt; x += dx; ang += dx/R;
-          if(lift <= 0 && x >= bump && x < W - R){ vy = Math.sqrt(2*g*em*(0.035 + 0.16*Math.random()*Math.random())); bump = x + em*(1.3 + 3.4*Math.random()); }      // a stone in the road
+          if(lift <= 0 && x >= bump && x < W - R){ vy = Math.sqrt(2*g*em*(0.07 + 0.22*Math.random()*Math.random())); bump = x + em*(3.6 + 7*Math.random()); }      // a stone in the road: a hop of a tenth to a quarter of its own height
           if(vy || lift > 0){ lift += vy*dt; vy -= g*dt; if(lift <= 0){ lift = 0; vy = 0; sq = 0.09; } }
           sq = Math.max(0, sq - dt); sy = 1 - 0.9*sq; sx = 1 + 0.6*sq;
           lightUp(L, x);
@@ -1273,9 +1275,9 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     function begin(){ if(dead || ph !== "wait") return; measure(); if(!lines.length){ me.end(false); return; }
       card.classList.add("show"); pic.style.visibility = "hidden"; x = home.x; y = home.y; put(); roller.style.visibility = ""; ph = "hello"; pt = 0; t = 0; last = 0; raf = requestAnimationFrame(frame); }
     function skip(){ me.end(false); }
-    function resized(){ if(ph !== "wait") me.end(false); }
+    function resized(){ if(ph !== "wait" && card.clientWidth !== W) me.end(false); }      // only a change of width re-wraps the lines (a phone resizes whenever its address bar slides away)
     me.end = function(silent){ if(dead) return; dead = true; cancelAnimationFrame(raf); if(io) io.disconnect(); roller.remove(); pic.style.visibility = ""; card.classList.remove("show");
-      card.removeEventListener("click", skip); removeEventListener("resize", resized); if(!silent) p.textContent = text; p.removeAttribute("aria-label"); if(act === me) act = null; };
+      card.removeEventListener("click", skip); removeEventListener("resize", resized); if(!silent) p.textContent = text; if(act === me) act = null; };
     me.state = function(){ return {phase: ph, t: +t.toFixed(2), line: li, lines: lines.length, cells: cells.length, stages: [0,1,2,3].map(function(k){ return cells.filter(function(c){ return c.stage === k; }).length; })}; };
     card.addEventListener("click", skip); addEventListener("resize", resized);      // a press on the card, or a resized window, goes straight to the finished greeting
     io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); io = null; setTimeout(begin, 500); } }, {threshold: 0.9}); io.observe(pic);
@@ -1288,8 +1290,8 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
   }
 
   // on arrival, and whenever a card link is pasted into this same tab: show what the link says
-  var keep = false;
-  function arrive(){ var g = read(location); if(!g) return; if(act) act.end(true); show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; entrance(g.msg); }
+  var keep = false, shownKey = "";
+  function arrive(){ var g = read(location); if(!g) return; var key = g.msg + "|" + g.bg + "|" + g.fg; if(key === shownKey) return; shownKey = key; if(act) act.end(true); show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; entrance(g.msg); }
   arrive(); addEventListener("hashchange", arrive);
   // The card lives after the #, where section jumps also write. So while a card is there, the page's own jumps scroll without touching the address.
   document.addEventListener("click", function(e){
