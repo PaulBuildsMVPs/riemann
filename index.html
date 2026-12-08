@@ -134,7 +134,7 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
    anything that still does not fit (the long text behind "Read more") scrolls inside its card. */
 @media(min-width:821px) and (min-height:700px){
   .sfcol{position:sticky;top:74px}
-  .acc-s{max-height:calc(100vh - 284px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .acc-s{max-height:calc(100vh - 284px);overflow-y:auto;scrollbar-width:thin}
   #flower{width:min(100%,calc(100vh - 480px));margin-left:auto;margin-right:auto}
   .sfcol .sf-vid,.sfcol .sf-clip .sf-ctl,.sfcol .sf-src{max-width:min(340px,calc((100vh - 380px)*.6818))}
   .sfcol .sf-vid.v2,.sfcol .sf-vid.v2~.sf-ctl,.sfcol .sf-vid.v2~.sf-src{max-width:min(340px,calc((100vh - 380px)*.7143))}
@@ -970,7 +970,8 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     var end = y0; if(twoCols){ card.classList.add("still"); setOpen(i); end = box.getBoundingClientRect().top; setOpen(prev); void card.offsetHeight; card.classList.remove("still"); void card.offsetHeight; }
     setOpen(i); openIdx = i; hush(box.clip || null);
     if(i === 0){ if(resume) setPlaying(true); } else { try{ box.clip.v.currentTime = 0; }catch(e){} box.clip.start(); }
-    function quit(){ if(id === glide) glide++; }      // the reader took over the scrolling
+    var root = document.documentElement;
+    function quit(){ if(id === glide){ glide++; root.style.overflowAnchor = ""; } }      // the reader took over the scrolling
     addEventListener("wheel", quit, {passive: true, once: true}); addEventListener("touchstart", quit, {passive: true, once: true});
     if(twoCols){
       // Beside the tall pane the page stays exactly where it is and the cards fold and unfold in place. The one exception: if the
@@ -983,8 +984,8 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     // In a single column everything below moves anyway, so the opened card glides up to the menu bar while it unfolds.
     // Each frame the page is nudged so that the card follows one smooth path, whatever the folding card above it is doing.
     // The browser's own habit of re-anchoring the page when content above changes height is switched off meanwhile, or the two would fight.
-    var root = document.documentElement; root.style.overflowAnchor = "none";
-    (function step(now){ if(id !== glide){ root.style.overflowAnchor = ""; return; }
+    root.style.overflowAnchor = "none";
+    (function step(now){ if(id !== glide) return;
       var p = D ? Math.max(0, Math.min(1, (now - t0)/D)) : 1, e = 1 - Math.pow(1 - p, 3), want = y0 + (below() - y0)*e, top = box.getBoundingClientRect().top;      // a frame can be stamped a hair before the press that started it
       if(Math.abs(top - want) > 0.5) window.scrollTo({top: Math.max(0, window.scrollY + top - want), left: 0, behavior: "instant"});
       if(now - t0 < D + 140) requestAnimationFrame(step); else root.style.overflowAnchor = ""; })(t0);
