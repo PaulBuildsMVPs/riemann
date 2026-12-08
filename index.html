@@ -1095,7 +1095,10 @@ var so = new IntersectionObserver(function(es){ es.forEach(function(e){ secOn[e.
 var railEl = document.querySelector(".rail"); new IntersectionObserver(function(e){ railEl.classList.toggle("lite", e[0].isIntersecting); }, {rootMargin: "-45% 0px -50% 0px"}).observe(document.getElementById("top"));
 
 /* ---------- a greeting carried in the link ---------- */
-// The link holds everything: utm_content is the message, utm_term the two colours. Nothing is stored or sent anywhere.
+// The link holds everything, in the part after the # sign, which a browser keeps to itself and never sends to a server:
+//     #card=<the message, scrambled>.<card colour>.<text colour>
+// Scrambled: the bytes of the text are mixed with a fixed key and written out as letters and digits, so the message cannot be
+// read off the link at a glance. It is a disguise, not a lock. The key is right here for anyone who looks.
 (function(){
   var BASE = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname : "https://paulmvpbuild.github.io/riemann/";
   var MAX = 280, DARK = "1F221E", LIGHT = "F7F4EA";
@@ -1106,22 +1109,35 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     return L > 0.36 ? DARK : LIGHT; }
   function clean(s){ s = String(s == null ? "" : s).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "").replace(/\n{3,}/g, "\n\n");
     return Array.from(s).slice(0, MAX).join("").trim(); }
-  // Stricter than encodeURIComponent: ! ' ( ) * ~ are legal in a link but chat apps and mail programs often cut a link short at them
-  function enc(s){ try{ s = encodeURIComponent(s); }catch(e){ s = encodeURIComponent(s.replace(/[\uD800-\uDFFF]/g, "")); }
-    return s.replace(/[!'()*~]/g, function(c){ return "%" + c.charCodeAt(0).toString(16).toUpperCase(); }); }
-  function link(G){ var m = clean(G.msg); if(!m) return BASE;
-    var q = "utm_source=greeting_card&utm_medium=share&utm_content=" + enc(m);
-    if(G.bg || G.fg) q += "&utm_term=" + (G.bg || "none") + "-" + (G.fg || "auto");
-    return BASE + "?" + q + "&utm_campaign=riemann"; }      // ends on a plain word, so trailing punctuation in the message can never be dropped
-  function read(search){ var q; try{ q = new URLSearchParams(search); }catch(e){ return null; }
-    if(q.get("utm_source") !== "greeting_card") return null; var m = clean(q.get("utm_content")); if(!m) return null;
-    var t = /^([0-9a-f]{6}|none)-([0-9a-f]{6}|auto)$/i.exec(q.get("utm_term") || ""); return {msg: m, bg: t ? hex(t[1]) : null, fg: t ? hex(t[2]) : null}; }
+  var KEY = [14,13,47,25,14,17,34,69,37,90,45,72,51,98,35,62];      // the first zeta zero, 14.134725141734693790457251983562..., two digits at a time
+  function mix(b){ for(var i=0;i<b.length;i++) b[i] ^= KEY[i % KEY.length] ^ (i*29 & 255); return b; }
+  function tally(b){ for(var i=0, t=b.length*7; i<b.length; i++) t += b[i]; return t & 255; }      // one check byte, so a damaged link shows nothing instead of nonsense
+  function pack(s){ var u = new TextEncoder().encode(s), b = new Uint8Array(u.length + 1), o = "", i; b[0] = tally(u); b.set(u, 1); mix(b);
+    for(i=0;i<b.length;i++) o += String.fromCharCode(b[i]);
+    return btoa(o).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function unpack(p){ try{ var o = atob(p.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((p.length + 3) % 4)), b = new Uint8Array(o.length), i;
+      for(i=0;i<o.length;i++) b[i] = o.charCodeAt(i); mix(b); var u = b.subarray(1); return tally(u) === b[0] ? new TextDecoder().decode(u) : ""; }catch(e){ return ""; } }
+  // Letters, digits, - and _ only (the same alphabet as a YouTube address), and it always ends on a letter or digit, so no app has a reason to cut it short
+  function link(G){ var m = clean(G.msg); return m ? BASE + "#card=" + pack(m) + "." + (G.bg || "0") + "." + (G.fg || "0") : BASE; }
+  function read(loc){ var h = loc.hash || "", m, t, q; try{ h = decodeURIComponent(h); }catch(e){}
+    m = /^#card=([A-Za-z0-9_-]{2,2400})\.([0-9a-f]{6}|0)\.([0-9a-f]{6}|0)(?![0-9a-z])/i.exec(h);
+    if(m){ t = clean(unpack(m[1])); return t ? {msg: t, bg: hex(m[2]), fg: hex(m[3]), hash: true} : null; }
+    // the first greeting links carried the message unscrambled in UTM tags: they still work
+    try{ q = new URLSearchParams(loc.search || ""); }catch(e){ return null; }
+    if(q.get("utm_source") !== "greeting_card") return null; t = clean(q.get("utm_content")); if(!t) return null;
+    m = /^([0-9a-f]{6}|none)-([0-9a-f]{6}|auto)$/i.exec(q.get("utm_term") || ""); return {msg: t, bg: m ? hex(m[1]) : null, fg: m ? hex(m[2]) : null}; }
   function show(card, msg, G){ var fg = G.fg || autoFg(G.bg);
     msg.textContent = G.msg; card.classList.toggle("bg", !!G.bg); card.style.background = G.bg ? "#" + G.bg : ""; card.style.color = fg ? "#" + fg : ""; }
 
-  // on arrival: show what the link says
-  var here = read(location.search);
-  if(here){ show(document.getElementById("gcard"), document.getElementById("gmsg"), here); document.getElementById("ghint").hidden = false; }
+  // on arrival, and whenever a card link is pasted into this same tab: show what the link says
+  var keep = false;
+  function arrive(){ var g = read(location); if(!g) return; show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; }
+  arrive(); addEventListener("hashchange", arrive);
+  // The card lives after the #, where section jumps also write. So while a card is there, the page's own jumps scroll without touching the address.
+  document.addEventListener("click", function(e){
+    if(!keep || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null, t = a && document.getElementById(a.getAttribute("href").slice(1)); if(!t) return;
+    e.preventDefault(); t.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); });
 
   // the card maker
   var dlg = document.getElementById("gdlg"), ta = document.getElementById("gtext"), out = document.getElementById("glink"), cnt = document.getElementById("gcount"),
@@ -1163,7 +1179,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(ok, old); else old(); });
   if(navigator.share){ share.hidden = false; share.addEventListener("click", function(){ navigator.share({title: document.title, url: out.value}).catch(function(){}); }); }
   refresh();
-  window.GREET = {link: link, read: read, enc: enc, open: open, close: close, state: G, refresh: refresh};
+  window.GREET = {link: link, read: read, pack: pack, unpack: unpack, open: open, close: close, state: G, refresh: refresh};
 })();
 
 /* ---------- videos ---------- */
