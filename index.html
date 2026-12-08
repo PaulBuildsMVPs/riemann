@@ -7,6 +7,9 @@
 <meta name="description" content="A scroll-through journey into the Riemann hypothesis: narrated, animated and set to music.">
 <meta property="og:title" content="Riemann Hypothesis solution">
 <meta property="og:description" content="A scroll-through journey into the Riemann hypothesis: narrated, animated and set to music.">
+<meta property="og:image" content="https://paulmvpbuild.github.io/riemann/poster.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23F2F1EA'/%3E%3Cpath d='M3 24 L9 12 L13 19 L19 7 L24 17 L29 24Z' fill='%233F6B4F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,6 +201,58 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .credit{font-size:13px;margin-top:6px;min-height:3.2em;max-width:70ch}
 .clock{position:absolute;left:0;top:31px;line-height:1;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.1em;opacity:.65;pointer-events:none}
 
+/* greeting carried in the link */
+.greet{margin-top:76px;scroll-margin-top:110px}
+.gcard{display:flex;align-items:flex-start;gap:.42em;font-size:clamp(24px,3.4vw,38px);line-height:1.22;color:var(--ink)}
+.gcard.bg{border-radius:8px;padding:26px}
+.gcard picture{flex:none;display:flex;align-items:center;height:1.22em}
+.gsun{display:block;width:1em;height:1em}
+.gmsg{margin:0;font-weight:500;font-size:1em;letter-spacing:-.005em;max-width:26ch;white-space:pre-line;overflow-wrap:anywhere}
+.gmsg:empty{display:none}
+.gmsg.ghost{opacity:.42}
+.vsrc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.vsrc button:hover,.vsrc button:focus-visible{color:var(--muted);text-decoration:underline}
+.ghint{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:7px 15px 7px 9px;border-radius:999px;background:rgba(17,22,62,.5);border:1px solid rgba(255,255,255,.3);color:#F7F4FF;
+  font-size:12.5px;text-decoration:none;pointer-events:auto;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background .2s}
+.ghint[hidden]{display:none}
+.ghint:hover{background:rgba(17,22,62,.75)}
+.ghint img{display:block;width:18px;height:18px}
+.gdlg{border:0;padding:0;border-radius:12px;background:var(--card);color:var(--ink);width:min(580px,calc(100vw - 24px));max-height:min(92vh,880px);overflow:auto;overscroll-behavior:contain;
+  box-shadow:0 40px 90px -30px rgba(20,22,40,.6)}
+.gdlg::backdrop{background:rgba(24,26,44,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.gdlg-in{padding:22px 26px 26px}
+.gdlg-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.gdlg h3{margin:4px 0 0;font-weight:500;font-size:17px;line-height:1.3}
+.gx{flex:none;width:34px;height:34px;margin:-4px -8px 0 0;border:0;border-radius:50%;background:#E7E5DC;color:var(--ink);font:inherit;font-size:20px;line-height:1;cursor:pointer;transition:background .2s}
+.gx:hover{background:#DAD7CC}
+.glab{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 7px}
+#gtext{display:block;width:100%;min-height:84px;resize:vertical;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.5;padding:10px 12px}
+#gtext:focus-visible,#glink:focus-visible,.gbtn:focus-visible,.gx:focus-visible,.gsw button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(pointer:coarse){#gtext,#glink{font-size:16px}}
+.gcount{text-align:right;font-size:11px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.gcount+.glab{margin-top:4px}
+.glinkrow{display:flex;gap:8px}
+#glink{flex:1;min-width:0;border:1px solid var(--rule);border-radius:8px;background:rgba(242,241,234,.7);color:var(--ink);font:inherit;font-size:12px;padding:10px}
+.gbtn{flex:none;border:0;border-radius:8px;background:var(--ink);color:var(--paper);font:inherit;font-size:13px;padding:0 16px;min-width:76px;cursor:pointer;transition:background .2s}
+.gbtn:hover{background:#000}
+.gbtn.alt{background:#E7E5DC;color:var(--ink)}
+.gbtn.alt:hover{background:#DAD7CC}
+.gbtn[hidden]{display:none}
+.gprev{border:1px dashed var(--rule);border-radius:10px;padding:18px;background:var(--paper)}
+.gprev .gcard{font-size:clamp(20px,4.6vw,26px)}
+.gprev .gcard.bg{padding:18px}
+.gsw{display:flex;flex-wrap:wrap;gap:9px}
+.gsw button,.gsw label{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(31,34,30,.16);padding:0;cursor:pointer;background:var(--c);transition:transform .15s}
+.gsw button:hover,.gsw label:hover{transform:scale(1.1)}
+.gsw [aria-checked="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px #3564E0}
+.gsw .none{background:#fff linear-gradient(135deg,transparent 45%,#D8432F 45%,#D8432F 55%,transparent 55%)}
+.gsw .auto{background:linear-gradient(90deg,#1F221E 50%,#F7F4EA 50%)}
+.gsw .custom{background:conic-gradient(#F0483E,#F5A623,#F7E04B,#57C35A,#3CC6E8,#3D6BF2,#9B4DF0,#F0489B,#F0483E)}
+.gsw .custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.gsw .custom i{position:absolute;inset:6px;border-radius:50%;background:var(--c);border:2px solid #fff;display:none;pointer-events:none}
+.gsw .custom[aria-checked="true"] i{display:block}
+.gsw .custom:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+
 /* footer */
 footer{background:var(--deep);color:#DAD7CC;padding:64px 0 54px;font-size:13px}
 footer .cols{display:grid;grid-template-columns:minmax(0,60ch);gap:34px}
@@ -206,6 +261,16 @@ footer p{margin:0 0 8px}
 footer a{color:#F2F1EA;text-underline-offset:3px}
 footer .fine{margin-top:44px;padding-top:20px;border-top:1px solid #45433d;color:#8F8C82}
 footer .fine b{color:#E9B955;font-weight:500}
+footer .sub{margin:20px 0 0}
+.sub a{display:inline-flex;align-items:center;gap:12px;color:#8F8C82;text-decoration:none;transition:color .2s}
+.sub a:hover,.sub a:focus-visible{color:#F2F1EA}
+.sub a:hover span,.sub a:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+/* the play mark is pressed into the page: darker than its surround, a lit lip below and a shadow above */
+.yt{flex:none;width:34px;height:24px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.14)) drop-shadow(0 -1px 0 rgba(0,0,0,.6))}
+.yt path{fill:#1D1C19;transition:fill .2s}
+.yt .tri{fill:#3A3832}
+.sub a:hover .yt path:not(.tri),.sub a:focus-visible .yt path:not(.tri){fill:#C4302B}
+.sub a:hover .yt .tri,.sub a:focus-visible .yt .tri{fill:#fff}
 
 /* scroll rail */
 .rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:14px}
@@ -256,6 +321,7 @@ footer .fine b{color:#E9B955;font-weight:500}
   <div class="wrap">
     <h1>The oldest riddle of the primes</h1>
     <p>A short journey into the Riemann Hypothesis.</p>
+    <a class="ghint" id="ghint" href="#greeting" hidden><img src="./sunflower-still.png" alt="" width="18" height="18">A greeting is waiting for you at the end <span aria-hidden="true">&darr;</span></a>
   </div>
 </header>
 
@@ -387,6 +453,14 @@ footer .fine b{color:#E9B955;font-weight:500}
 
     <div class="video reveal" id="ov"><div id="yt-overview"></div><button type="button" class="poster ov" id="poster2" aria-label="Play the overview video"><span class="play" aria-hidden="true"></span></button></div>
     <p class="vsrc reveal">Original video <a href="https://x.com/imjustnewatai/status/2124414175007166892" target="_blank" rel="noopener">[1]</a> <a href="https://x.com/dhinchcliffe/status/2124190612421550592" target="_blank" rel="noopener">[2]</a> <a href="https://rubinpillay.substack.com/p/the-riemann-hypothesis-superintelligence" target="_blank" rel="noopener">[3]</a></p>
+
+    <div class="greet reveal" id="greeting">
+      <div class="gcard" id="gcard">
+        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./sunflower-still.png"><img class="gsun" src="./sunflower.png" alt="" width="96" height="96" loading="lazy" decoding="async"></picture>
+        <p class="gmsg" id="gmsg"></p>
+      </div>
+      <p class="vsrc"><button type="button" id="gopen" aria-haspopup="dialog">Send this page as a greeting card</button></p>
+    </div>
   </div>
 </section>
 
@@ -401,8 +475,29 @@ footer .fine b{color:#E9B955;font-weight:500}
       </div>
     </div>
     <p class="fine"><b>May contain mistakes.</b> Made for friends.</p>
+    <p class="sub"><a href="https://www.youtube.com/@paulbuildsmvps" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 28 20" aria-hidden="true"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path class="tri" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg><span>Subscribe for future content</span></a></p>
   </div>
 </footer>
+
+<dialog class="gdlg" id="gdlg" aria-labelledby="gdlg-t">
+  <div class="gdlg-in">
+    <div class="gdlg-top">
+      <h3 id="gdlg-t">Send this page as a greeting card</h3>
+      <button type="button" class="gx" aria-label="Close">&times;</button>
+    </div>
+    <label class="glab" for="gtext">Your greeting</label>
+    <textarea id="gtext" maxlength="280" rows="3" placeholder="Happy birthday, Ada! Here is a riddle older than your grandparents."></textarea>
+    <div class="gcount"><span id="gcount">0</span> / 280</div>
+    <label class="glab" for="glink">Shareable link</label>
+    <div class="glinkrow"><input id="glink" type="text" readonly spellcheck="false"><button type="button" class="gbtn" id="gcopy">Copy</button><button type="button" class="gbtn alt" id="gshare" hidden>Share</button></div>
+    <div class="glab">Preview</div>
+    <div class="gprev"><div class="gcard" id="gpcard"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./sunflower-still.png"><img class="gsun" src="./sunflower.png" alt="" width="96" height="96" decoding="async"></picture><p class="gmsg" id="gpmsg"></p></div></div>
+    <div class="glab" id="glab-bg">Card colour</div>
+    <div class="gsw" id="gsw-bg" role="radiogroup" aria-labelledby="glab-bg"></div>
+    <div class="glab" id="glab-fg">Text colour</div>
+    <div class="gsw" id="gsw-fg" role="radiogroup" aria-labelledby="glab-fg"></div>
+  </div>
+</dialog>
 
 <script src="./data.js"></script>
 <script>
@@ -998,6 +1093,78 @@ var so = new IntersectionObserver(function(es){ es.forEach(function(e){ secOn[e.
   if(cur) marks.forEach(function(m){ m.classList.toggle("on", m.dataset.s === cur); }); }, {rootMargin: "-45% 0px -50% 0px"});
 ["attempts","overview","music"].forEach(function(id){ so.observe(document.getElementById(id)); });
 var railEl = document.querySelector(".rail"); new IntersectionObserver(function(e){ railEl.classList.toggle("lite", e[0].isIntersecting); }, {rootMargin: "-45% 0px -50% 0px"}).observe(document.getElementById("top"));
+
+/* ---------- a greeting carried in the link ---------- */
+// The link holds everything: utm_content is the message, utm_term the two colours. Nothing is stored or sent anywhere.
+(function(){
+  var BASE = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname : "https://paulmvpbuild.github.io/riemann/";
+  var MAX = 280, DARK = "1F221E", LIGHT = "F7F4EA";
+  function hex(v){ v = String(v || "").replace(/^#/, ""); return /^[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : null; }
+  function autoFg(bg){                     // dark or light text, whichever reads better on this card
+    if(!bg) return null; var L = 0, w = [0.2126, 0.7152, 0.0722];
+    for(var k=0;k<3;k++){ var c = parseInt(bg.substr(k*2, 2), 16)/255; L += w[k]*(c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4)); }
+    return L > 0.36 ? DARK : LIGHT; }
+  function clean(s){ s = String(s == null ? "" : s).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "").replace(/\n{3,}/g, "\n\n");
+    return Array.from(s).slice(0, MAX).join("").trim(); }
+  // Stricter than encodeURIComponent: ! ' ( ) * ~ are legal in a link but chat apps and mail programs often cut a link short at them
+  function enc(s){ try{ s = encodeURIComponent(s); }catch(e){ s = encodeURIComponent(s.replace(/[\uD800-\uDFFF]/g, "")); }
+    return s.replace(/[!'()*~]/g, function(c){ return "%" + c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function link(G){ var m = clean(G.msg); if(!m) return BASE;
+    var q = "utm_source=greeting_card&utm_medium=share&utm_content=" + enc(m);
+    if(G.bg || G.fg) q += "&utm_term=" + (G.bg || "none") + "-" + (G.fg || "auto");
+    return BASE + "?" + q + "&utm_campaign=riemann"; }      // ends on a plain word, so trailing punctuation in the message can never be dropped
+  function read(search){ var q; try{ q = new URLSearchParams(search); }catch(e){ return null; }
+    if(q.get("utm_source") !== "greeting_card") return null; var m = clean(q.get("utm_content")); if(!m) return null;
+    var t = /^([0-9a-f]{6}|none)-([0-9a-f]{6}|auto)$/i.exec(q.get("utm_term") || ""); return {msg: m, bg: t ? hex(t[1]) : null, fg: t ? hex(t[2]) : null}; }
+  function show(card, msg, G){ var fg = G.fg || autoFg(G.bg);
+    msg.textContent = G.msg; card.classList.toggle("bg", !!G.bg); card.style.background = G.bg ? "#" + G.bg : ""; card.style.color = fg ? "#" + fg : ""; }
+
+  // on arrival: show what the link says
+  var here = read(location.search);
+  if(here){ show(document.getElementById("gcard"), document.getElementById("gmsg"), here); document.getElementById("ghint").hidden = false; }
+
+  // the card maker
+  var dlg = document.getElementById("gdlg"), ta = document.getElementById("gtext"), out = document.getElementById("glink"), cnt = document.getElementById("gcount"),
+      copy = document.getElementById("gcopy"), share = document.getElementById("gshare"), pcard = document.getElementById("gpcard"), pmsg = document.getElementById("gpmsg"), G = {msg: "", bg: null, fg: null};
+  var SETS = {
+    bg: {box: document.getElementById("gsw-bg"), first: ["none", "No card"], wheel: "#F6D860",
+         list: [["FBFAF5","Cream"],["F6D860","Sunflower"],["F7C59F","Peach"],["F4B6C2","Blush"],["D7C6F5","Lavender"],["B9C8F4","Sky"],["A8DADC","Aqua"],["D6E6AA","Sage"],["4F9A5A","Leaf"],["232A74","Indigo"],["6B2D73","Plum"],["1F221E","Ink"]]},
+    fg: {box: document.getElementById("gsw-fg"), first: ["auto", "Automatic"], wheel: "#2F5FE0",
+         list: [["F7F4EA","Paper white"],["000000","Black"],["6B7280","Slate"],["85421E","Brown"],["C8372D","Red"],["E8792F","Orange"],["E3A32E","Amber"],["3F9B4F","Green"],["2F8F86","Teal"],["2F5FE0","Blue"],["8A3FE0","Violet"],["C9356F","Pink"]]}
+  };
+  Object.keys(SETS).forEach(function(key){ var S = SETS[key];
+    function add(el, v, label){ el.setAttribute("role", "radio"); el.setAttribute("aria-label", label); el.title = label; el.dataset.v = v; S.box.appendChild(el); return el; }
+    var none = document.createElement("button"); none.type = "button"; none.className = S.first[0]; add(none, "", S.first[1]); none.addEventListener("click", function(){ G[key] = null; refresh(); });
+    var wheel = document.createElement("label"); wheel.className = "custom"; wheel.innerHTML = '<i></i><input type="color" aria-label="Any colour">'; add(wheel, "custom", "Any colour");
+    var inp = wheel.querySelector("input"); inp.value = S.wheel;
+    function custom(){ G[key] = hex(inp.value); refresh(); }
+    inp.addEventListener("input", custom); inp.addEventListener("change", custom); inp.addEventListener("click", custom);
+    S.list.forEach(function(c){ var b = document.createElement("button"); b.type = "button"; b.style.setProperty("--c", "#" + c[0]); add(b, c[0], c[1]); b.addEventListener("click", function(){ G[key] = c[0]; refresh(); }); });
+  });
+  function refresh(){
+    G.msg = ta.value; cnt.textContent = ta.value.length; out.value = link(G);
+    var m = clean(G.msg); show(pcard, pmsg, {msg: m || "Your greeting will appear here", bg: G.bg, fg: G.fg}); pmsg.classList.toggle("ghost", !m);
+    Object.keys(SETS).forEach(function(key){ var S = SETS[key], v = G[key], known = S.list.some(function(c){ return c[0] === v; });
+      S.box.querySelectorAll("[role=radio]").forEach(function(el){ var d = el.dataset.v, on = v ? (d === v || (d === "custom" && !known)) : d === "";
+        el.setAttribute("aria-checked", on); if(d === "custom") el.style.setProperty("--c", v && !known ? "#" + v : "transparent"); }); });
+  }
+  function open(){ refresh(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); ta.focus(); }
+  function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  document.getElementById("gopen").addEventListener("click", open);
+  dlg.querySelector(".gx").addEventListener("click", close);
+  var downOn = null;                         // close on a press that both starts and ends on the dimmed page behind
+  dlg.addEventListener("pointerdown", function(e){ downOn = e.target; });
+  dlg.addEventListener("click", function(e){ if(e.target === dlg && downOn === dlg) close(); });
+  ta.addEventListener("input", refresh);
+  out.addEventListener("focus", function(){ out.select(); });
+  copy.addEventListener("click", function(){
+    function ok(){ copy.textContent = "Copied"; setTimeout(function(){ copy.textContent = "Copy"; }, 1600); }
+    function old(){ out.focus(); out.select(); try{ if(document.execCommand("copy")) ok(); }catch(e){} }
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(ok, old); else old(); });
+  if(navigator.share){ share.hidden = false; share.addEventListener("click", function(){ navigator.share({title: document.title, url: out.value}).catch(function(){}); }); }
+  refresh();
+  window.GREET = {link: link, read: read, enc: enc, open: open, close: close, state: G, refresh: refresh};
+})();
 
 /* ---------- videos ---------- */
 var IDS = {hogwarts:"Fq-TZduAr_4", bach:"GB2JscOJSmM", overview:"5V-S91Va1jc"};      // in the order a visitor meets them
