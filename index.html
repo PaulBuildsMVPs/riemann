@@ -228,11 +228,11 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .glab{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 7px}
 #gtext{display:block;width:100%;min-height:84px;resize:vertical;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.5;padding:10px 12px}
 #gtext:focus-visible,#glink:focus-visible,.gbtn:focus-visible,.gx:focus-visible,.gsw button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media(pointer:coarse){#gtext,#glink{font-size:16px}}
 .gcount{text-align:right;font-size:11px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
 .gcount+.glab{margin-top:4px}
 .glinkrow{display:flex;gap:8px}
 #glink{flex:1;min-width:0;border:1px solid var(--rule);border-radius:8px;background:rgba(242,241,234,.7);color:var(--ink);font:inherit;font-size:12px;padding:10px}
+@media(pointer:coarse){#gtext,#glink{font-size:16px}}      /* phones zoom the page when a field with smaller text is focused */
 .gbtn{flex:none;border:0;border-radius:8px;background:var(--ink);color:var(--paper);font:inherit;font-size:13px;padding:0 16px;min-width:76px;cursor:pointer;transition:background .2s}
 .gbtn:hover{background:#000}
 .gbtn.alt{background:#E7E5DC;color:var(--ink)}
