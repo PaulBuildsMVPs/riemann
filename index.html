@@ -870,7 +870,11 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     if(!c || c.pre || !window.fetch || !window.URL || !URL.createObjectURL){ if(cb) cb(); return; }
     c.pre = true;
     fetch(v.getAttribute("src")).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(b){
-      if(v.paused && !v.currentTime && !c.box.classList.contains("open")){ v.src = URL.createObjectURL(b); v.load(); c.mem = true; }
+      if(v.paused && !v.currentTime && !c.box.classList.contains("open")){
+        var orig = v.getAttribute("src"), url = URL.createObjectURL(b);
+        // should a browser refuse to play from memory, go back to the ordinary address
+        v.addEventListener("error", function back(){ v.removeEventListener("error", back); if(c.mem){ c.mem = false; v.src = orig; v.load(); if(c.box.classList.contains("open")) c.start(); } });
+        v.src = url; v.load(); c.mem = true; }
     }).catch(function(){ v.preload = "auto"; }).then(function(){ if(cb) cb(); });
   }
   window.SF = {FL: FL, play: play, open: openCard, preload: preload, clips: clips, hush: function(){ hush(null); }, get openIdx(){ return openIdx; }};
