@@ -223,6 +223,20 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gsun{display:block;width:1em;height:1em}
 .gmsg{margin:0;font-weight:500;font-size:1em;letter-spacing:-.005em;max-width:26ch;white-space:pre-line;overflow-wrap:anywhere}
 .gmsg:empty{display:none}
+/* the entrance: a rolling sunflower, and one cell per letter whose stand-in (a digit, then ciphertext) is drawn over the hidden letter */
+.gcard{position:relative}
+.gcard.show.bg{overflow:hidden}
+.gcard.show:not(.bg){clip-path:inset(-140px 0 -60px 0)}
+.groll{position:absolute;left:0;top:0;width:1em;height:1em;margin:-.5em 0 0 -.5em;pointer-events:none;z-index:1;will-change:transform}
+.gch{position:relative}
+.gr{visibility:hidden}
+.gs{position:absolute;left:50%;top:0;transform:translateX(-50%);line-height:normal;white-space:pre;opacity:0;transition:opacity .16s ease-out}
+.gch.on .gs{opacity:.6}
+.gch.real .gr{visibility:visible;animation:gpop .45s ease-out}
+.gch.real .gs{display:none}
+@keyframes gpop{from{opacity:.15}}
+.gcard picture.ghop{animation:ghop .75s ease-out}
+@keyframes ghop{0%,100%{transform:none}32%{transform:translateY(-.34em) rotate(-9deg)}62%{transform:none}78%{transform:translateY(-.11em) rotate(4deg)}}
 .gmsg.ghost{opacity:.42}
 .vsrc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .vsrc button:hover,.vsrc button:focus-visible{color:var(--muted);text-decoration:underline}
@@ -1166,9 +1180,116 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
   function show(card, msg, G){ var fg = G.fg || autoFg(G.bg);
     msg.textContent = G.msg; card.classList.toggle("bg", !!G.bg); card.style.background = G.bg ? "#" + G.bg : ""; card.style.color = fg ? "#" + fg : ""; }
 
+  /* The greeting's entrance. The sunflower hops about, then rolls along each line of the message over slightly bumpy ground.
+     Behind it the message comes up out of nothing: first as the primes written out in a row, a little later as AES ciphertext
+     (the message really is encrypted, on the spot, with a throwaway key), and finally, letter by letter in no particular order, as itself. */
+  var act = null, B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  function rnd64(){ return B64.charAt(Math.floor(Math.random()*64)); }
+  function makeEntrance(text){
+    var card = document.getElementById("gcard"), p = document.getElementById("gmsg"), pic = card.querySelector("picture"), me = {}, cells = [], lines = [], raf = 0, io = null, dead = false, aes = "";
+    // one cell per character: the real letter keeps its place in the line (so nothing ever reflows) while a stand-in is drawn over it
+    var parts = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter(undefined, {granularity: "grapheme"}).segment(text), function(q){ return q.segment; }) : Array.from(text);
+    p.textContent = ""; p.setAttribute("aria-label", text);
+    parts.forEach(function(ch){
+      if(ch === "\n"){ p.appendChild(document.createTextNode("\n")); return; }
+      var c = document.createElement("span"), r = document.createElement("span"), st = document.createElement("span");
+      c.className = "gch"; c.setAttribute("aria-hidden", "true"); r.className = "gr"; r.textContent = ch; st.className = "gs"; c.appendChild(r); c.appendChild(st); p.appendChild(c);
+      cells.push({el: c, s: st, stage: 0});
+    });
+    // first stand-in: the primes below 1000 written out one after another, starting from a random one
+    var pr = [], sv = [], a, b, digits = ""; for(a=2;a<1000;a++) if(!sv[a]){ pr.push(a); for(b=a*a;b<1000;b+=a) sv[b] = 1; }
+    for(a = Math.floor(Math.random()*pr.length); digits.length < cells.length + 3; a = (a+1) % pr.length) digits += pr[a];
+    // second stand-in: the message encrypted with AES, written the way ciphertext usually is
+    try{ var iv = crypto.getRandomValues(new Uint8Array(12));
+      crypto.subtle.generateKey({name: "AES-GCM", length: 256}, false, ["encrypt"]).then(function(k){ return crypto.subtle.encrypt({name: "AES-GCM", iv: iv}, k, new TextEncoder().encode(text)); })
+        .then(function(buf){ var u = new Uint8Array(buf), o = "", i; for(i=0;i<u.length;i++) o += String.fromCharCode(u[i]); aes = btoa(o).replace(/=+$/, ""); }).catch(function(){});
+    }catch(e){}
+
+    var roller = document.createElement("img"); roller.className = "groll"; roller.src = "./sunflower-still.png"; roller.alt = ""; roller.setAttribute("aria-hidden", "true"); roller.style.visibility = "hidden"; card.appendChild(roller);
+    var em = 30, R = 15, W = 0, home = {x: 0, y: 0}, v = 300, g = 800;
+    function measure(){
+      var cb = card.getBoundingClientRect(), hb = pic.getBoundingClientRect(), k = 0; em = parseFloat(getComputedStyle(card).fontSize) || 30; R = em/2; W = card.clientWidth;
+      home = {x: hb.left + hb.width/2 - cb.left, y: hb.top + hb.height/2 - cb.top}; lines = [];
+      cells.forEach(function(c){ var q = c.el.getBoundingClientRect(); c.x = q.left + q.width/2 - cb.left; c.y = q.top + q.height/2 - cb.top; c.skip = q.width < 1;      // a space swallowed by a line end
+        var L = lines[lines.length-1]; if(!L || Math.abs(L.y - c.y) > em*0.5){ L = {y: c.y, end: 0, cells: []}; lines.push(L); } L.cells.push(c);
+        if(!c.skip){ L.end = Math.max(L.end, c.x); c.vi = k++; if(c.stage < 1) c.s.textContent = digits.charAt(c.vi); } });
+      v = Math.max(220, Math.min(380, em*9.5)); g = em*26;
+    }
+    var ph = "wait", pt = 0, t = 0, last = 0, x = 0, y = 0, lift = 0, vy = 0, ang = 0, sx = 1, sy = 1, sq = 0, li = 0, bump = 0, spd = 0, x0 = 0, a0 = 0, a1 = 0, tb = 1, T3 = 0, TEND = 1e9;
+    function put(){ roller.style.transform = "translate(" + x.toFixed(1) + "px," + (y - lift).toFixed(1) + "px) rotate(" + ang.toFixed(3) + "rad) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")"; }
+    function hop(u, h){ return u > 0 && u < 1 ? h*em*4*u*(1-u) : 0; }                                  // the arc of one hop, h ems high
+    function arc(u){ return Math.sin(Math.max(0, Math.min(1, u))*Math.PI); }
+    function thud(q, when){ var m = 0; when.forEach(function(w){ m = Math.max(m, 1 - Math.abs(q - w)/0.08); }); sy = 1 - 0.11*Math.max(0, m); sx = 1 + 0.07*Math.max(0, m); }      // a little squash on landing
+    function lightUp(L, upTo){ L.cells.forEach(function(c){ if(!c.lit && c.x <= upTo){ c.lit = true; if(!c.skip){ c.stage = 1; c.el.classList.add("on"); } } }); }
+    function plan(){      // once the last line is uncovered: when each cell turns to ciphertext, and when it turns into itself
+      var n = cells.length, T2 = t + 2.6; cells.forEach(function(c, i){ c.a2 = T2 + i/n*1.0 + Math.random()*0.12; c.b2 = c.a2 + 0.3; });
+      T3 = T2 + 1.45 + 2.6; cells.forEach(function(c){ c.a3 = T3 + Math.random()*1.5; c.b3 = c.a3 + 0.36; }); TEND = T3 + 1.5 + 0.36 + 0.5;
+    }
+    function letters(){ var tick = Math.floor(t*22);
+      cells.forEach(function(c){
+        if(c.stage === 3) return;
+        if(t >= c.b3){ c.stage = 3; c.el.classList.add("real"); return; }
+        if(c.skip) return;
+        if(t >= c.a3){ if(c.tick !== tick){ c.tick = tick; c.s.textContent = rnd64(); } return; }
+        if(c.stage === 2) return;
+        if(t >= c.b2){ c.stage = 2; c.s.textContent = aes.charAt(c.vi) || rnd64(); return; }
+        if(t >= c.a2 && c.tick !== tick){ c.tick = tick; c.s.textContent = rnd64(); } });
+    }
+    function frame(now){
+      if(dead) return;
+      try{
+        var dt = Math.min(0.05, last ? (now - last)/1000 : 0); last = now; t += dt; pt += dt;
+        if(ph === "hello"){                                    // two and a half seconds of showing off
+          lift = hop((pt-0.15)/0.46, 0.40) + hop((pt-0.74)/0.52, 0.46) + hop((pt-1.52)/0.22, 0.10) + hop((pt-1.74)/0.22, 0.10) + hop((pt-2.02)/0.42, 0.30);
+          var u = Math.max(0, Math.min(1, (pt-0.74)/0.52));
+          ang = 0.22*arc((pt-0.15)/0.46) + 6.2832*u*u*(3-2*u) + (pt > 1.36 && pt < 2.0 ? 0.30*Math.sin((pt-1.36)*19.6) : 0) - 0.16*arc((pt-2.02)/0.42);
+          thud(pt, [0.61, 1.26, 1.74, 1.96, 2.44]);
+          if(pt >= 2.55){ measure(); ph = "roll"; pt = 0; li = 0; x = home.x; y = lines.length ? lines[0].y : home.y; lift = 0; vy = 0; ang = 0; sx = sy = 1; spd = 0; bump = x + em*1.6; }
+        } else if(ph === "roll"){                              // along the line, a bit faster once the words are behind it
+          var L = lines[li], dx; spd += (v*(x > L.end + em*1.4 ? 2.3 : 1) - spd)*Math.min(1, dt*5); dx = spd*dt; x += dx; ang += dx/R;
+          if(lift <= 0 && x >= bump && x < W - R){ vy = Math.sqrt(2*g*em*(0.035 + 0.16*Math.random()*Math.random())); bump = x + em*(1.3 + 3.4*Math.random()); }      // a stone in the road
+          if(vy || lift > 0){ lift += vy*dt; vy -= g*dt; if(lift <= 0){ lift = 0; vy = 0; sq = 0.09; } }
+          sq = Math.max(0, sq - dt); sy = 1 - 0.9*sq; sx = 1 + 0.6*sq;
+          lightUp(L, x);
+          if(x - R > W + 6){ lightUp(L, 1e9);
+            if(li < lines.length - 1){ li++; x = -R - 6; y = lines[li].y; lift = 0; vy = 0; bump = x + em*(1.2 + 2*Math.random()); }
+            else { ph = "away"; pt = 0; roller.style.visibility = "hidden"; plan(); } }
+        } else if(ph === "away"){                              // out of sight for a moment
+          if(pt >= 2.6){ ph = "back"; pt = 0; x0 = -R - 6; y = home.y; lift = 0; a0 = ang; tb = Math.max(0.6, (home.x - x0)/v*2); a1 = Math.ceil((a0 + (home.x - x0)/R)/6.2832)*6.2832; x = x0; sx = sy = 1; roller.style.visibility = ""; }
+        } else if(ph === "back"){                              // the short roll home, slowing to a stop the right way up
+          var e = Math.min(1, pt/tb); e = 1 - Math.pow(1 - e, 3); x = x0 + (home.x - x0)*e; ang = a0 + (a1 - a0)*e;
+          if(pt >= tb){ ph = "cheer"; pt = 0; ang = 0; x = home.x; }
+        } else if(ph === "cheer"){                             // home again: a few happy hops
+          lift = hop((pt-0.06)/0.42, 0.38) + hop((pt-0.54)/0.36, 0.25) + hop((pt-0.95)/0.28, 0.13);
+          ang = 0.20*arc((pt-0.06)/0.42) - 0.15*arc((pt-0.54)/0.36) + 0.08*arc((pt-0.95)/0.28); thud(pt, [0.48, 0.90, 1.23]);
+          if(pt >= 1.45){ ph = "rest"; roller.remove(); pic.style.visibility = ""; card.classList.remove("show"); }
+        }
+        if(ph !== "rest" && ph !== "away") put();
+        if(TEND < 1e9) letters();
+        if(t >= TEND && ph === "rest"){ me.end(false); pic.classList.remove("ghop"); void pic.offsetWidth; pic.classList.add("ghop"); return; }
+      }catch(err){ me.end(false); return; }
+      raf = requestAnimationFrame(frame);
+    }
+    function begin(){ if(dead || ph !== "wait") return; measure(); if(!lines.length){ me.end(false); return; }
+      card.classList.add("show"); pic.style.visibility = "hidden"; x = home.x; y = home.y; put(); roller.style.visibility = ""; ph = "hello"; pt = 0; t = 0; last = 0; raf = requestAnimationFrame(frame); }
+    function skip(){ me.end(false); }
+    function resized(){ if(ph !== "wait") me.end(false); }
+    me.end = function(silent){ if(dead) return; dead = true; cancelAnimationFrame(raf); if(io) io.disconnect(); roller.remove(); pic.style.visibility = ""; card.classList.remove("show");
+      card.removeEventListener("click", skip); removeEventListener("resize", resized); if(!silent) p.textContent = text; p.removeAttribute("aria-label"); if(act === me) act = null; };
+    me.state = function(){ return {phase: ph, t: +t.toFixed(2), line: li, lines: lines.length, cells: cells.length, stages: [0,1,2,3].map(function(k){ return cells.filter(function(c){ return c.stage === k; }).length; })}; };
+    card.addEventListener("click", skip); addEventListener("resize", resized);      // a press on the card, or a resized window, goes straight to the finished greeting
+    io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); io = null; setTimeout(begin, 500); } }, {threshold: 0.9}); io.observe(pic);
+    return me;
+  }
+  function entrance(text){
+    if(act) act.end(true);
+    if(reduce || !window.requestAnimationFrame || !window.IntersectionObserver) return;
+    try{ act = makeEntrance(text); }catch(e){ act = null; document.getElementById("gmsg").textContent = text; }
+  }
+
   // on arrival, and whenever a card link is pasted into this same tab: show what the link says
   var keep = false;
-  function arrive(){ var g = read(location); if(!g) return; show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; }
+  function arrive(){ var g = read(location); if(!g) return; if(act) act.end(true); show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; entrance(g.msg); }
   arrive(); addEventListener("hashchange", arrive);
   // The card lives after the #, where section jumps also write. So while a card is there, the page's own jumps scroll without touching the address.
   document.addEventListener("click", function(e){
@@ -1216,7 +1337,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.value).then(ok, old); else old(); });
   if(navigator.share){ share.hidden = false; share.addEventListener("click", function(){ navigator.share({title: document.title, url: out.value}).catch(function(){}); }); }
   refresh();
-  window.GREET = {link: link, read: read, pack: pack, unpack: unpack, open: open, close: close, state: G, refresh: refresh};
+  window.GREET = {link: link, read: read, pack: pack, unpack: unpack, open: open, close: close, state: G, refresh: refresh, get act(){ return act; }};
 })();
 
 /* ---------- videos ---------- */
