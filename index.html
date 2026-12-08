@@ -432,7 +432,7 @@ footer .sub{margin:20px 0 0}
         <div class="card acc">
           <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc1">Golden ratio - golden angle</button></h3>
           <div class="acc-w"><div class="acc-b sf-clip" id="acc1" inert><div class="acc-s">
-            <div class="sf-vid"><video src="./goldenangles.mp4" loop playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+            <div class="sf-vid"><video src="./goldenangles.mp4" playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
             <div class="sf-ctl"><button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button><input type="range" class="sf-rng" min="0" max="1000" step="1" value="0" aria-label="Position in the clip"></div>
             <a class="sf-src" href="https://www.youtube.com/shorts/owgcfeHQvtU" target="_blank" rel="noopener">Original video</a>
           </div></div></div>
@@ -440,7 +440,7 @@ footer .sub{margin:20px 0 0}
         <div class="card acc">
           <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc2">Watch a Vogel spiral</button></h3>
           <div class="acc-w"><div class="acc-b sf-clip" id="acc2" inert><div class="acc-s">
-            <div class="sf-vid v2"><video src="./vogelspirals.mp4" loop playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+            <div class="sf-vid v2"><video src="./vogelspirals.mp4" playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
             <div class="sf-ctl"><button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button><input type="range" class="sf-rng" min="0" max="1000" step="1" value="0" aria-label="Position in the clip"></div>
             <a class="sf-src" href="https://www.youtube.com/shorts/__MG64BS8j0" target="_blank" rel="noopener">Original video</a>
           </div></div></div>
@@ -939,17 +939,21 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
 
   /* --- three cards, one open at a time: the animation and the two clips --- */
   var accs = card.querySelectorAll(".acc"), clips = [], openIdx = 0, resume = false, duo = card.parentNode, glide = 0, FOLD = 560;      // FOLD: the length of the fold and unfold, as in the stylesheet
-  function clipPlaying(){ return clips.some(function(c){ return !c.v.paused; }); }
+  function clipPlaying(){ return clips.some(function(c){ return !c.v.paused && !c.v.ended; }); }
   function hush(except){ clips.forEach(function(c){ if(c !== except && !c.v.paused) c.v.pause(); }); }
   accs.forEach(function(box){
     var v = box.querySelector("video"); if(!v) return;
     var bp = box.querySelector(".sf-pp"), seek = box.querySelector(".sf-rng"), mute = box.querySelector(".sf-mute"), c = {v: v, box: box}, scrub = false; clips.push(c); box.clip = c;
     function paintMute(){ mute.setAttribute("aria-pressed", v.muted); mute.setAttribute("aria-label", v.muted ? "Unmute" : "Mute"); }
-    c.start = function(){ hush(c); if(window.RWM) Object.keys(RWM.players).forEach(function(k){ try{ if(RWM.players[k].getPlayerState() === 1) RWM.players[k].pauseVideo(); }catch(e){} });
+    // a clip plays once and rests on its last frame; from there, play means "again, from the start"
+    function atEnd(){ return v.ended || (v.duration > 0 && v.currentTime >= v.duration - 0.05); }
+    c.start = function(){ if(atEnd()) v.currentTime = 0; hush(c); if(window.RWM) Object.keys(RWM.players).forEach(function(k){ try{ if(RWM.players[k].getPlayerState() === 1) RWM.players[k].pauseVideo(); }catch(e){} });
       var pr = v.play(); if(pr && pr.catch) pr.catch(function(){ v.muted = true; paintMute(); var p2 = v.play(); if(p2 && p2.catch) p2.catch(function(){}); }); };
-    function toggle(){ if(v.paused) c.start(); else v.pause(); }
+    function toggle(){ if(v.paused || v.ended) c.start(); else v.pause(); }
     v.addEventListener("click", toggle); bp.addEventListener("click", toggle);
-    ["play","pause"].forEach(function(n){ v.addEventListener(n, function(){ bp.setAttribute("aria-pressed", !v.paused); bp.setAttribute("aria-label", v.paused ? "Play" : "Pause"); }); });
+    function paintPlay(){ var on = !v.paused && !v.ended; bp.setAttribute("aria-pressed", on); bp.setAttribute("aria-label", on ? "Pause" : atEnd() ? "Play again from the start" : "Play"); }
+    ["play","playing","pause","ended","seeked"].forEach(function(n){ v.addEventListener(n, paintPlay); });
+    v.addEventListener("ended", function(){ seek.value = 1000; });
     v.addEventListener("timeupdate", function(){ if(!scrub && v.duration) seek.value = Math.round(1000*v.currentTime/v.duration); });
     seek.addEventListener("input", function(){ scrub = true; if(v.duration) v.currentTime = seek.value/1000*v.duration; });
     ["change","pointerup","touchend"].forEach(function(n){ seek.addEventListener(n, function(){ scrub = false; }); });
