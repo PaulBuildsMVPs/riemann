@@ -960,15 +960,19 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
   // a colour kept s parts in one, the rest of it replaced by the grey that is just as light
   function tone(r, g, b, s){ var y = 0.2126*r + 0.7152*g + 0.0722*b; return "rgb(" + Math.round(y + (r - y)*s) + "," + Math.round(y + (g - y)*s) + "," + Math.round(y + (b - y)*s) + ")"; }
   var FAM = [{step:21, from:42, arp:ARP1, say:"clockwise: the primes keep to 12 of these 21 arms"}, {step:34, from:68, arp:ARP2, say:"anticlockwise: they keep to 16 of these 34 arms"}];
-  FAM.forEach(function(F){ var r, m, a, r1, r2, by = F.step*2.39996323 % 6.283185307;
+  FAM.forEach(function(F){ var r, m, mm, a, r0, r1, r2, half, by = F.step*2.39996323 % 6.283185307;
     if(by > Math.PI) by -= 6.283185307;      // how far round the flower the next seed of an arm sits from the last: a small step, one way for one family, the other way for the other
     F.ok = []; for(r=0; r<F.step; r++) F.ok[r] = gcd(r, F.step) === 1;      // which arms of this family can hold primes at all
     // The dotted line along each of those arms: one dot on every seed of the arm and one halfway to the next seed, following the arm's own
-    // curve. Each is [x, y, radius], x and y in units of the flower's radius; the dots are a little finer than the prime dots (about two thirds).
+    // curve. Each is [x, y, radius, room]: x, y and room in units of the flower's radius, the radius in pixels for a full-size flower
+    // (a little finer than the prime dots, about two thirds). Room is the distance from this dot to the next one along the arm: on a
+    // small flower the dots are drawn no wider than 60% of it, so that they stay dots and never run together into a solid line.
     F.dots = [];
     for(m=F.from+1; m<=NF; m++){ if(!F.ok[m % F.step]) continue;
-      a = m*2.39996323 - 1.2; r1 = Math.sqrt(m/NF); F.dots.push([r1*Math.cos(a), r1*Math.sin(a), 1.5 + 1.1*m/NF]);
-      if(m + F.step <= NF){ r2 = Math.sqrt((m + F.step/2)/NF); F.dots.push([r2*Math.cos(a + by/2), r2*Math.sin(a + by/2), 1.5 + 1.1*(m + F.step/2)/NF]); } }
+      a = m*2.39996323 - 1.2; r1 = Math.sqrt(m/NF); mm = m + F.step > NF ? m - F.step : m;      // the stretch of arm that starts at this seed (for the last seed of an arm, the one that ends there)
+      r0 = Math.sqrt(mm/NF); r2 = Math.sqrt((mm + F.step)/NF); half = Math.sqrt(r0*r0 + r2*r2 - 2*r0*r2*Math.cos(by))/2;
+      F.dots.push([r1*Math.cos(a), r1*Math.sin(a), 1.5 + 1.1*m/NF, half]);
+      if(m + F.step <= NF){ r2 = Math.sqrt((m + F.step/2)/NF); F.dots.push([r2*Math.cos(a + by/2), r2*Math.sin(a + by/2), 1.5 + 1.1*(m + F.step/2)/NF, half]); } }
   });
   var flower = stage("flower", function(ctx, w, h, t){
     if(!w) return;
@@ -995,8 +999,8 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     var green = tone(163, 189, 140, 1 - 0.35*g), p, i, d;
     for(n=1; n<=NF; n++){ if(isP[n] && n <= cur) continue;      // first the seeds that are not prime (or not yet counted): the ones under a line make way for it
       p = pos(n); u = n/NF; ctx.beginPath(); ctx.fillStyle = green; ctx.globalAlpha = F && n > F.from && F.ok[n % F.step] ? .75*(1 - g) : .75; ctx.arc(p[0], p[1], 1.3 + 1.0*u, 0, 6.3); ctx.fill(); }
-    if(F){ ctx.globalAlpha = g; ctx.fillStyle = GOLD; ctx.beginPath();      // then the dotted lines, all in one go
-      for(i=0; i<F.dots.length; i++){ d = F.dots[i]; ctx.moveTo(cx + R*d[0] + d[2], cy + R*d[1]); ctx.arc(cx + R*d[0], cy + R*d[1], d[2], 0, 6.3); }
+    if(F){ var fine = Math.max(0.6, Math.min(1, R/165)), rad; ctx.globalAlpha = g; ctx.fillStyle = GOLD; ctx.beginPath();      // then the dotted lines, all in one go
+      for(i=0; i<F.dots.length; i++){ d = F.dots[i]; rad = Math.min(d[2]*fine, 0.3*d[3]*R); ctx.moveTo(cx + R*d[0] + rad, cy + R*d[1]); ctx.arc(cx + R*d[0], cy + R*d[1], rad, 0, 6.3); }
       ctx.fill(); }
     ctx.globalAlpha = 1; ctx.fillStyle = GOLD;      // and the primes on top, as they always are
     for(n=2; n<=cur && n<=NF; n++) if(isP[n]){ p = pos(n); ctx.beginPath(); ctx.arc(p[0], p[1], 2.3 + 1.7*n/NF, 0, 6.3); ctx.fill(); }
@@ -1015,7 +1019,9 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     ctx.font = "500 15px "+FONT; ctx.fillStyle = INK; ctx.fillText(cur, 2, 30);
     // the line that says what is being shown stays for the family's whole turn
     FL.cap = FL.ph === "glow" ? Math.max(0, Math.min(1, since/0.12, (turn - since)/0.35)) : 0;
-    if(FL.cap > 0.01){ ctx.globalAlpha = FL.cap; ctx.textAlign = "center"; ctx.font = "10.5px "+FONT; ctx.fillStyle = INK; ctx.fillText(FAM[which].say, cx, h-1); ctx.globalAlpha = 1; }
+    if(FL.cap > 0.01){ var say = FAM[which].say; ctx.globalAlpha = FL.cap; ctx.textAlign = "center"; ctx.font = "10.5px "+FONT;
+      ctx.font = Math.min(10.5, 10.5*(w - 6)/ctx.measureText(say).width).toFixed(2) + "px "+FONT;      // on a narrow picture the line is set a little smaller, so that all of it shows
+      ctx.fillStyle = INK; ctx.fillText(say, cx, h-1); ctx.globalAlpha = 1; }
     // A press on the picture is answered the way a video player answers one: the sign of what it has just done, over the middle, growing and fading.
     var bz = (performance.now() - FL.bez)/480;
     if(bz >= 0 && bz < 1){ var br = 25*(1 + 0.6*bz), ba = (1 - bz)*(1 - bz);
