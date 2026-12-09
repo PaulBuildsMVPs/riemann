@@ -291,10 +291,9 @@ footer a{color:#F2F1EA;text-underline-offset:3px}
 footer .fine{margin-top:44px;padding-top:20px;border-top:1px solid #45433d;color:#8F8C82}
 footer .fine b{color:#E9B955;font-weight:500}
 /* Two links that match: an icon of one width, then the words, each centred on the other. With no greeting on show the invitation to send
-   one comes first; with a greeting above them it drops below the subscribe line. Its sunflower is grey until the pointer is on it. */
+   one comes first; with a greeting above them it is moved below the subscribe line (in arrive()). Its sunflower is grey until the pointer is on it. */
 .glinks{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .greet.has .glinks{margin-top:40px}
-.greet.has .send{order:2}
 .sub{margin:0;font-size:13px}
 .sub a,.sub button{display:inline-flex;align-items:center;gap:12px;font:inherit;color:var(--muted);text-align:left;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
 .sub a:hover,.sub a:focus-visible,.sub button:hover,.sub button:focus-visible{color:var(--ink)}
@@ -1310,7 +1309,8 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
 
   // on arrival, and whenever a card link is pasted into this same tab: show what the link says
   var keep = false, shownKey = "";
-  function arrive(){ var g = read(location); if(!g) return; var key = g.msg + "|" + g.bg + "|" + g.fg; if(key === shownKey) return; shownKey = key; document.getElementById("greeting").classList.add("has"); if(act) act.end(true); show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; entrance(g.msg); }
+  function arrive(){ var g = read(location); if(!g) return; var key = g.msg + "|" + g.bg + "|" + g.fg; if(key === shownKey) return; shownKey = key; var gw = document.getElementById("greeting"), gl = gw.querySelector(".glinks"); gw.classList.add("has"); gl.appendChild(gl.querySelector(".send")); if(act) act.end(true);      // with a greeting on show, the invitation to send one goes below the subscribe line
+     show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; entrance(g.msg); }
   arrive(); addEventListener("hashchange", arrive);
   // The card lives after the #, where section jumps also write. So while a card is there, the page's own jumps scroll without touching the address.
   document.addEventListener("click", function(e){
