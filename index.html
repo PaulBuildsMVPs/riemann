@@ -293,9 +293,12 @@ footer .fine b{color:#E9B955;font-weight:500}
 /* Two links that match: an icon of one width, then the words, each centred on the other. With no greeting on show the invitation to send
    one comes first; with a greeting above them it is moved below the subscribe line (in arrive()). Its sunflower is grey until the pointer is on it. */
 .glinks{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.greet.has .glinks{margin-top:40px}
+/* under a greeting the two links step back: further from the message, and at 62% strength until the pointer (or the keyboard) is on one */
+.greet.has .glinks{margin-top:76px}
+.greet.has .sub a,.greet.has .sub button{opacity:.62}
+.greet.has .sub a:hover,.greet.has .sub a:focus-visible,.greet.has .sub button:hover,.greet.has .sub button:focus-visible{opacity:1}
 .sub{margin:0;font-size:13px}
-.sub a,.sub button{display:inline-flex;align-items:center;gap:12px;font:inherit;color:var(--muted);text-align:left;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
+.sub a,.sub button{display:inline-flex;align-items:center;gap:12px;font:inherit;color:var(--muted);text-align:left;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;transition:color .2s,opacity .2s}
 .sub a:hover,.sub a:focus-visible,.sub button:hover,.sub button:focus-visible{color:var(--ink)}
 .sub a:hover span,.sub a:focus-visible span,.sub button:hover span,.sub button:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 .sub .sun{flex:none;display:block;width:var(--ico);height:var(--ico)}
@@ -454,7 +457,7 @@ footer .fine b{color:#E9B955;font-weight:500}
         <div class="card acc">
           <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc1">Golden ratio - golden angle</button></h3>
           <div class="acc-w"><div class="acc-b sf-clip" id="acc1" inert><div class="acc-s">
-            <div class="sf-vid"><video src="./goldenangles.mp4" playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+            <div class="sf-vid"><video src="./goldenangles.mp4?v=2" playsinline preload="metadata" aria-label="Animation: turning each seed by the golden angle builds a sunflower head."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
             <div class="sf-ctl"><button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button><input type="range" class="sf-rng" min="0" max="1000" step="1" value="0" aria-label="Position in the clip"></div>
             <a class="sf-src" href="https://www.youtube.com/shorts/owgcfeHQvtU" target="_blank" rel="noopener">Original video</a>
           </div></div></div>
@@ -462,7 +465,7 @@ footer .fine b{color:#E9B955;font-weight:500}
         <div class="card acc">
           <h3><button type="button" class="acc-t" aria-expanded="false" aria-controls="acc2">Watch a Vogel spiral</button></h3>
           <div class="acc-w"><div class="acc-b sf-clip" id="acc2" inert><div class="acc-s">
-            <div class="sf-vid v2"><video src="./vogelspirals.mp4" playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+            <div class="sf-vid v2"><video src="./vogelspirals.mp4?v=2" playsinline preload="metadata" aria-label="Animation: a Vogel spiral growing point by point."></video><button type="button" class="sf-mute" aria-label="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
             <div class="sf-ctl"><button type="button" class="sf-pp" aria-label="Play" aria-pressed="false"></button><input type="range" class="sf-rng" min="0" max="1000" step="1" value="0" aria-label="Position in the clip"></div>
             <a class="sf-src" href="https://www.youtube.com/shorts/__MG64BS8j0" target="_blank" rel="noopener">Original video</a>
           </div></div></div>
@@ -886,22 +889,30 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     [[1, 1], [4, 0.2], [10, 0.04]].forEach(function(h){ var o = ac.createOscillator(), og = ac.createGain(); o.type = "sine"; o.frequency.value = f*h[0];
       og.gain.setValueAtTime(h[1], t); og.gain.exponentialRampToValueAtTime(h[1]*0.02, t + L/h[0] + 0.1); o.connect(og); og.connect(g); o.start(t); o.stop(t+L+0.05); });
   }
-  // a rolled major chord, low to high, slowing a little towards the top and left to ring
+  // a rolled major chord, low to high. The roll is quick, about a third of a second, so that it lands inside the half-second flash it goes with;
+  // it slows a touch towards the top, and the bars are left to ring. Bars struck this close together pile up, so each stroke is lighter
+  // the more of them there are (measured: the chord peaks no louder than it did when it was rolled slowly).
   function flourish(semis){
     if(!audible()) return; var ac = audio(); if(!ac) return;
-    var t = ac.currentTime + 0.05, n = semis.length;
-    semis.forEach(function(sm, i){ var last = i === n-1; bar(ac, 164.81*Math.pow(2, sm/12), t, last ? 0.12 : 0.075 + 0.03*i/n, last ? 3.6 : 2.6); t += 0.075 + 0.012*i; });
+    var t = ac.currentTime + 0.03, n = semis.length, gap = 0.36/(n-1), k = 5.8/n;
+    semis.forEach(function(sm, i){ var last = i === n-1; bar(ac, 164.81*Math.pow(2, sm/12), t, k*(last ? 0.12 : 0.075 + 0.03*i/n), last ? 3.6 : 2.6); t += gap*(0.8 + 0.4*i/(n-2)); });
   }
   var ARP1 = [5, 12, 17, 21, 24, 28, 29, 33, 36], ARP2 = [0, 7, 12, 16, 19, 21, 24, 26, 28, 31, 36];   // A major 7 add 9, then home to E major 6/9
   ["pointerdown","keydown"].forEach(function(n){ addEventListener(n, function(){ gesture = true; }, {capture:true, passive:true}); });
 
   /* --- card 1: count the seeds, light the primes, then show the arms they keep to. It plays once and rests. --- */
-  var COUNT = 26, HOLD = 3, GLOW = 9;
-  var FL = {n: reduce ? NF : 0, ph: reduce ? "done" : "count", t: 0, last: 0, playing: false, dur: GLOW, half: 0, flashAt: 0, prime: 0, flash: -9};
+  var COUNT = 26, HOLD = 3, GLOW = 6;      // GLOW: two turns of three seconds, one for each family of arms
+  var FL = {n: reduce ? NF : 0, ph: reduce ? "done" : "count", t: 0, last: 0, playing: false, dur: GLOW, half: 0, flashAt: 0, prime: 0, flash: -9, g: 0, cap: 0};
   function lastPrime(n){ for(var k=Math.floor(n); k>1; k--) if(isP[k]) return k; return 0; }
   function setPlaying(v){ FL.playing = v; pp.setAttribute("aria-pressed", v); pp.setAttribute("aria-label", v ? "Pause" : "Play"); }
   function startGlow(d){ FL.ph = "glow"; FL.t = 0; FL.dur = d; FL.half = 0; flourish(ARP1); }
   function play(){ if(FL.ph !== "count" || FL.n >= NF){ FL.n = 0; FL.prime = 0; FL.ph = "count"; FL.t = 0; } FL.flashAt = 0; setPlaying(true); }
+  // How strongly a family of arms shows, x seconds after it is struck. It behaves like the bars that sound with it: up in a blink, full for
+  // half a second, nearly all of it gone within the next second (the shoulder is rounded, so nothing snaps), and then a faint trace
+  // that lingers until the family's turn is over.
+  function struck(x, turn){ if(x <= 0 || x >= turn) return 0;
+    var a = Math.min(1, x/0.06), u = x - 0.5, e = u <= 0 ? 1 : 0.85*(1 + u/0.13)*Math.exp(-u/0.13) + 0.15*Math.exp(-u/1.1);
+    return a*a*(3 - 2*a)*e*Math.min(1, (turn - x)/0.4); }
   var FAM = [{step:21, from:42, say:"clockwise: the primes keep to 12 of these 21 arms"}, {step:34, from:68, say:"anticlockwise: they keep to 16 of these 34 arms"}];
   FAM.forEach(function(F){ F.ok = []; for(var r=0; r<F.step; r++) F.ok[r] = gcd(r, F.step) === 1; });      // which arms of each family can hold primes at all
   var flower = stage("flower", function(ctx, w, h, t){
@@ -915,17 +926,18 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
       else if(FL.ph === "glow"){ FL.t += dt;
         if(!FL.half && FL.t > FL.dur/2){ FL.half = 1; flourish(ARP2); }
         if(FL.t > FL.dur){ FL.ph = "done"; setPlaying(false); } }
-      else if(FL.flashAt && performance.now() > FL.flashAt){ FL.flashAt = 0; startGlow(3.6); }   // scrubbed to the end by hand: a short reminder
+      else if(FL.flashAt && performance.now() > FL.flashAt){ FL.flashAt = 0; startGlow(4.6); }   // scrubbed to the end by hand: a slightly shorter reminder
     }
     var cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 10, cur = Math.floor(FL.n), n, u;
     function pos(m){ var r = R*Math.sqrt(m/NF), th = m*2.39996323 - 1.2; return [cx + r*Math.cos(th), cy + r*Math.sin(th)]; }
     // the arms: seeds whose numbers differ by 21 lie along a curve turning one way, by 34 the other way.
     // An arm whose numbers share a factor with its step cannot hold primes, so the primes crowd onto the rest.
-    var gs = [0, 0], g = 0;
-    if(FL.ph === "glow"){ var hd = FL.dur/2, which = FL.t < hd ? 0 : 1; gs[which] = Math.min(1, 1.5*Math.sin(Math.PI*Math.min(1, (FL.t - which*hd)/hd))); g = gs[which]; }
+    var turn = FL.dur/2, which = FL.t < turn ? 0 : 1, since = FL.t - which*turn, g = FL.ph === "glow" ? struck(since, turn) : 0;
+    FL.g = g;
     // While a family is shown, every seed on an arm that can hold primes takes the primes' own gold, so each arm reads as a line of dots.
-    // A soft sheen sweeps across them, the way a loading placeholder shimmers, and then it all fades back to how it was.
-    var F = g > 0 ? FAM[FL.t < FL.dur/2 ? 0 : 1] : null, sweep = -1.5 + 3*((t/1.3) % 1);
+    // A sheen races across them, the way a loading placeholder shimmers but far quicker: one pass every third of a second, the first
+    // setting off with the strike. Then it all fades back to how it was.
+    var F = g > 0.003 ? FAM[which] : null, sweep = -1.4 + 2.8*((since/0.32) % 1);
     for(n=1; n<=NF; n++){
       var p = pos(n), prime = isP[n] && n <= cur, arm = F && n > F.from && F.ok[n % F.step], sh = 0, d; u = n/NF;
       if(arm){ d = ((p[0]-cx)*0.83 + (p[1]-cy)*0.56)/R - sweep; sh = g*0.62*Math.exp(-d*d/0.07); }
@@ -948,7 +960,9 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     ctx.fillText(shownP ? shownP : "–", w-2, 40); ctx.restore();
     ctx.textAlign = "left"; ctx.font = "10px "+FONT; ctx.fillStyle = MUTED; ctx.fillText("SEED", 2, 12);
     ctx.font = "500 15px "+FONT; ctx.fillStyle = INK; ctx.fillText(cur, 2, 30);
-    if(g > 0.05){ ctx.globalAlpha = Math.min(1, g*1.4); ctx.textAlign = "center"; ctx.font = "10.5px "+FONT; ctx.fillStyle = INK; ctx.fillText(FAM[FL.t < FL.dur/2 ? 0 : 1].say, cx, h-1); ctx.globalAlpha = 1; }
+    // the line that says what was just shown stays for the family's whole turn: the flash is too brief to read by
+    FL.cap = FL.ph === "glow" ? Math.max(0, Math.min(1, since/0.12, (turn - since)/0.35)) : 0;
+    if(FL.cap > 0.01){ ctx.globalAlpha = FL.cap; ctx.textAlign = "center"; ctx.font = "10.5px "+FONT; ctx.fillStyle = INK; ctx.fillText(FAM[which].say, cx, h-1); ctx.globalAlpha = 1; }
   });
   pp.addEventListener("click", function(){ if(FL.playing) setPlaying(false); else { if(FL.ph === "glow") FL.ph = "done"; play(); } });
   snd.addEventListener("click", function(){ soundOn = !soundOn; snd.setAttribute("aria-pressed", soundOn); if(!soundOn && AC) AC.suspend(); });
@@ -1309,7 +1323,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
 
   // on arrival, and whenever a card link is pasted into this same tab: show what the link says
   var keep = false, shownKey = "";
-  function arrive(){ var g = read(location); if(!g) return; var key = g.msg + "|" + g.bg + "|" + g.fg; if(key === shownKey) return; shownKey = key; var gw = document.getElementById("greeting"), gl = gw.querySelector(".glinks"); gw.classList.add("has"); gl.appendChild(gl.querySelector(".send")); if(act) act.end(true);      // with a greeting on show, the invitation to send one goes below the subscribe line
+  function arrive(){ var g = read(location); if(!g) return; var key = g.msg + "|" + g.bg + "|" + g.fg; if(key === shownKey) return; shownKey = key; var gw = document.getElementById("greeting"), gl = gw.querySelector(".glinks"); gw.classList.add("has"); gl.appendChild(gl.querySelector(".send")); gl.querySelector(".send span").textContent = "Send a similar card"; if(act) act.end(true);      // with a greeting on show, the invitation to send one goes below the subscribe line and is worded as a reply
      show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; entrance(g.msg); }
   arrive(); addEventListener("hashchange", arrive);
   // The card lives after the #, where section jumps also write. So while a card is there, the page's own jumps scroll without touching the address.
