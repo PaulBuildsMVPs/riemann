@@ -216,18 +216,20 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .clock{position:absolute;left:0;top:31px;line-height:1;font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.1em;opacity:.65;pointer-events:none}
 
 /* greeting carried in the link */
-.greet{margin-top:76px;scroll-margin-top:110px}
+.greet{margin-top:76px;scroll-margin-top:110px;--ico:34px}      /* --ico: the width shared by the play mark and every sunflower here */
+.greet:not(.has) .gcard{display:none}
+.greet .gcard{gap:12px}      /* the same gap as in the two links below it, so the message and both lines of link text start level */
 .gcard{display:flex;align-items:flex-start;gap:.42em;font-size:clamp(24px,3.4vw,38px);line-height:1.22;color:var(--ink)}
 .gcard.bg{border-radius:8px;padding:26px}
 .gcard picture{flex:none;display:flex;align-items:center;height:1.22em}
-.gsun{display:block;width:1em;height:1em}
+.gsun{display:block;width:var(--ico,1em);height:var(--ico,1em)}
 .gmsg{margin:0;font-weight:500;font-size:1em;letter-spacing:-.005em;max-width:26ch;white-space:pre-line;overflow-wrap:anywhere}
 .gmsg:empty{display:none}
 /* the entrance: a rolling sunflower, and one cell per letter whose stand-in (a digit, then ciphertext) is drawn over the hidden letter */
 .gcard{position:relative}
 .gcard.show.bg{overflow:hidden}
 .gcard.show:not(.bg){clip-path:inset(-140px 0 -60px 0)}
-.groll{position:absolute;left:0;top:0;width:1em;height:1em;margin:-.5em 0 0 -.5em;pointer-events:none;z-index:1;will-change:transform}
+.groll{position:absolute;left:0;top:0;width:var(--ico,1em);height:var(--ico,1em);margin:calc(var(--ico,1em)/-2) 0 0 calc(var(--ico,1em)/-2);pointer-events:none;z-index:1;will-change:transform}
 .gsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}      /* read aloud, not seen */
 .gch{position:relative}
 .gr{visibility:hidden}
@@ -239,13 +241,6 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gcard picture.ghop{animation:ghop .75s ease-out}
 @keyframes ghop{0%,100%{transform:none}32%{transform:translateY(-.34em) rotate(-9deg)}62%{transform:none}78%{transform:translateY(-.11em) rotate(4deg)}}
 .gmsg.ghost{opacity:.42}
-/* no greeting on show: the invitation to send one stands beside the sunflower, the size and colour of a section label but in ordinary letters.
-   A greeting on show: it steps aside to a faint line under the card. */
-.gsend{align-self:center;font:inherit;font-size:12px;line-height:1.5;letter-spacing:.08em;color:var(--ink);opacity:.62;background:none;border:0;padding:6px 0;margin:0;cursor:pointer;text-align:left;transition:opacity .2s}
-.gsend:hover,.gsend:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}
-.greet.has .gsend,.greet:not(.has) .gcta{display:none}
-.vsrc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.vsrc button:hover,.vsrc button:focus-visible{color:var(--muted);text-decoration:underline}
 .ghint{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:7px 15px 7px 9px;border-radius:999px;background:rgba(17,22,62,.5);border:1px solid rgba(255,255,255,.3);color:#F7F4FF;
   font-size:12.5px;text-decoration:none;pointer-events:auto;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background .2s}
 .ghint[hidden]{display:none}
@@ -273,7 +268,7 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gbtn.alt:hover{background:#DAD7CC}
 .gbtn[hidden]{display:none}
 .gprev{border:1px dashed var(--rule);border-radius:10px;padding:18px;background:var(--paper)}
-.gprev .gcard{font-size:clamp(20px,4.6vw,26px)}
+.gprev .gcard{font-size:clamp(20px,4.6vw,26px);--ico:23px}
 .gprev .gcard.bg{padding:18px}
 .gsw{display:flex;flex-wrap:wrap;gap:9px}
 .gsw button,.gsw label{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(31,34,30,.16);padding:0;cursor:pointer;background:var(--c);transition:transform .15s}
@@ -295,12 +290,20 @@ footer p{margin:0 0 8px}
 footer a{color:#F2F1EA;text-underline-offset:3px}
 footer .fine{margin-top:44px;padding-top:20px;border-top:1px solid #45433d;color:#8F8C82}
 footer .fine b{color:#E9B955;font-weight:500}
-.sub{margin:46px 0 0;font-size:13px}
-.sub a{display:inline-flex;align-items:center;gap:12px;color:var(--muted);text-decoration:none;transition:color .2s}
-.sub a:hover,.sub a:focus-visible{color:var(--ink)}
-.sub a:hover span,.sub a:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+/* Two links that match: an icon of one width, then the words, each centred on the other. With no greeting on show the invitation to send
+   one comes first; with a greeting above them it drops below the subscribe line. Its sunflower is grey until the pointer is on it. */
+.glinks{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.greet.has .glinks{margin-top:40px}
+.greet.has .send{order:2}
+.sub{margin:0;font-size:13px}
+.sub a,.sub button{display:inline-flex;align-items:center;gap:12px;font:inherit;color:var(--muted);text-align:left;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;transition:color .2s}
+.sub a:hover,.sub a:focus-visible,.sub button:hover,.sub button:focus-visible{color:var(--ink)}
+.sub a:hover span,.sub a:focus-visible span,.sub button:hover span,.sub button:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.sub .sun{flex:none;display:block;width:var(--ico);height:var(--ico)}
+.sub .sun img{display:block;width:100%;height:100%;filter:grayscale(1);opacity:.75;transition:filter .25s,opacity .25s}
+.sub button:hover .sun img,.sub button:focus-visible .sun img{filter:none;opacity:1}
 /* the play mark is pressed into the paper: a shade darker than its surround, shadowed along the top edge and lit along the bottom */
-.yt{flex:none;width:34px;height:24px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 -1px 0 rgba(31,34,30,.24))}
+.yt{flex:none;width:var(--ico,34px);height:24px;filter:drop-shadow(0 1px 0 rgba(255,255,255,.95)) drop-shadow(0 -1px 0 rgba(31,34,30,.24))}
 .yt path{fill:#DAD7CC;transition:fill .2s}
 .yt .tri{fill:#F8F7F1}
 .sub a:hover .yt path:not(.tri),.sub a:focus-visible .yt path:not(.tri){fill:#C4302B}
@@ -492,10 +495,11 @@ footer .fine b{color:#E9B955;font-weight:500}
       <div class="gcard" id="gcard">
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="./sunflower-still.png"><img class="gsun" src="./sunflower.png" alt="" width="96" height="96" loading="lazy" decoding="async"></picture>
         <p class="gmsg" id="gmsg"></p>
-        <button type="button" class="gsend" id="gopen2" aria-haspopup="dialog">Send this page as a greeting card</button>
       </div>
-      <p class="vsrc gcta"><button type="button" id="gopen" aria-haspopup="dialog">Send this page as a greeting card</button></p>
-      <p class="sub"><a href="https://www.youtube.com/@paulbuildsmvps" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 28 20" aria-hidden="true"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path class="tri" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg><span>Subscribe for future content</span></a></p>
+      <div class="glinks">
+        <p class="sub send"><button type="button" id="gopen" aria-haspopup="dialog"><picture class="sun"><source media="(prefers-reduced-motion: reduce)" srcset="./sunflower-still.png"><img src="./sunflower.png" alt="" width="96" height="96" loading="lazy" decoding="async"></picture><span>Send this page as a greeting card</span></button></p>
+        <p class="sub"><a href="https://www.youtube.com/@paulbuildsmvps" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 28 20" aria-hidden="true"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path class="tri" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg><span>Subscribe for future content</span></a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -1224,7 +1228,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     var roller = document.createElement("img"); roller.className = "groll"; roller.src = "./sunflower-still.png"; roller.alt = ""; roller.setAttribute("aria-hidden", "true"); roller.style.visibility = "hidden"; card.appendChild(roller);
     var em = 30, R = 15, W = 0, home = {x: 0, y: 0}, v = 300, g = 800;
     function measure(){
-      var cb = card.getBoundingClientRect(), hb = pic.getBoundingClientRect(), k = 0; em = parseFloat(getComputedStyle(card).fontSize) || 30; R = em/2; W = card.clientWidth;
+      var cb = card.getBoundingClientRect(), hb = pic.getBoundingClientRect(), k = 0; em = parseFloat(getComputedStyle(card).fontSize) || 30; R = hb.width/2 || em/2; W = card.clientWidth;
       home = {x: hb.left + hb.width/2 - cb.left, y: hb.top + hb.height/2 - cb.top}; lines = [];
       cells.forEach(function(c){ var q = c.el.getBoundingClientRect(); c.x = q.left + q.width/2 - cb.left; c.y = q.top + q.height/2 - cb.top; c.skip = q.width < 1;      // a space swallowed by a line end
         var L = lines[lines.length-1]; if(!L || Math.abs(L.y - c.y) > em*0.5){ L = {y: c.y, end: 0, cells: []}; lines.push(L); } L.cells.push(c);
@@ -1341,7 +1345,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
   }
   function open(){ refresh(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); ta.focus(); }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-  document.getElementById("gopen").addEventListener("click", open); document.getElementById("gopen2").addEventListener("click", open);
+  document.getElementById("gopen").addEventListener("click", open);
   dlg.querySelector(".gx").addEventListener("click", close);
   var downOn = null;                         // close on a press that both starts and ends on the dimmed page behind
   dlg.addEventListener("pointerdown", function(e){ downOn = e.target; });
