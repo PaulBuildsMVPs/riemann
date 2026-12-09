@@ -239,6 +239,11 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gcard picture.ghop{animation:ghop .75s ease-out}
 @keyframes ghop{0%,100%{transform:none}32%{transform:translateY(-.34em) rotate(-9deg)}62%{transform:none}78%{transform:translateY(-.11em) rotate(4deg)}}
 .gmsg.ghost{opacity:.42}
+/* no greeting on show: the invitation to send one stands beside the sunflower, the size and colour of a section label but in ordinary letters.
+   A greeting on show: it steps aside to a faint line under the card. */
+.gsend{align-self:center;font:inherit;font-size:12px;line-height:1.5;letter-spacing:.08em;color:var(--ink);opacity:.62;background:none;border:0;padding:6px 0;margin:0;cursor:pointer;text-align:left;transition:opacity .2s}
+.gsend:hover,.gsend:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.greet.has .gsend,.greet:not(.has) .gcta{display:none}
 .vsrc button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .vsrc button:hover,.vsrc button:focus-visible{color:var(--muted);text-decoration:underline}
 .ghint{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:7px 15px 7px 9px;border-radius:999px;background:rgba(17,22,62,.5);border:1px solid rgba(255,255,255,.3);color:#F7F4FF;
@@ -473,7 +478,7 @@ footer .fine b{color:#E9B955;font-weight:500}
           <mo>=</mo><mn>0</mn>
         </math>
         <math display="block"><mi>&rho;</mi><mo>&isin;</mo><mi mathvariant="double-struck">C</mi><mo>,</mo><mspace width="0.6em"/><mn>0</mn><mo>&lt;</mo><mi mathvariant="normal">Re</mi><mo>(</mo><mi>&rho;</mi><mo>)</mo><mo>&lt;</mo><mn>1</mn></math></div>
-        <canvas id="waves" role="img" aria-label="A smooth curve built from waves, one per zeta zero, converging onto the staircase that counts the primes."></canvas>
+        <canvas id="waves" role="img" aria-label="A smooth curve built from waves, one per zeta zero, converging onto the staircase that counts the primes. Under the axis a bar marks each prime, appearing as the curve picks it out."></canvas>
         <canvas id="orb" role="slider" tabindex="0" aria-label="Number of zeta zeros used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
         <div class="cap" id="wavecap">&nbsp;</div>
         <p class="after">These waves create deviations in the line that resembles a staircase of the prime number distributions. These deviations in the prime staircase are hugely significant, and are literally what the Riemann Hypothesis is trying to measure and control. How far that staircase bends away from the smooth line is called the error term, and the entire hypothesis is a bet on how far the staircase is allowed to bend. The hypothesis is that all the zeta zeros sit neatly on the <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> line, the staircase stays tightly hugged against the smooth curve, bending only slightly (proportional to <math><msqrt><mi>x</mi></msqrt></math>). If even one zero sits off that line, its wave gets too loud, bending the staircase wildly out of control.</p>
@@ -487,8 +492,9 @@ footer .fine b{color:#E9B955;font-weight:500}
       <div class="gcard" id="gcard">
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="./sunflower-still.png"><img class="gsun" src="./sunflower.png" alt="" width="96" height="96" loading="lazy" decoding="async"></picture>
         <p class="gmsg" id="gmsg"></p>
+        <button type="button" class="gsend" id="gopen2" aria-haspopup="dialog">Send this page as a greeting card</button>
       </div>
-      <p class="vsrc"><button type="button" id="gopen" aria-haspopup="dialog">Send this page as a greeting card</button></p>
+      <p class="vsrc gcta"><button type="button" id="gopen" aria-haspopup="dialog">Send this page as a greeting card</button></p>
       <p class="sub"><a href="https://www.youtube.com/@paulbuildsmvps" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 28 20" aria-hidden="true"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path class="tri" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg><span>Subscribe for future content</span></a></p>
     </div>
   </div>
@@ -1049,19 +1055,30 @@ function cycOfF(f){                                             // where in the 
 function fOfN(n){ for(var i=0;i<LAST;i++) if(n <= STEPS[i+1]) return i + (n-STEPS[i])/(STEPS[i+1]-STEPS[i]); return LAST; }
 function nOfF(f){ var i = Math.min(LAST-1, Math.floor(f)); return STEPS[i] + (STEPS[i+1]-STEPS[i])*(f-i); }
 var orbEl = document.getElementById("orb");
+// The primes sit under the axis as a strip of bars, like the barcode in the film. A bar comes on when the wave curve first shows a step
+// of its own at that prime: scanning the number of zeros, that is where the curve's slope at the prime first stands clear (by half again)
+// of its slope half a unit to either side. Fifty zeros are enough to pick out every prime on this axis; the rest only sharpen the steps.
+var BAR = (function(){
+  var on = {2: 0.5}, grid = [], n, p, i;
+  for(n=0.25;n<5;n+=0.25) grid.push(n); for(n=5;n<20;n+=0.5) grid.push(n); for(n=20;n<=100;n+=1) grid.push(n);
+  function slope(x, N){ return (psiApprox(x+0.08, N) - psiApprox(x-0.08, N))/0.16; }
+  for(p=3;p<=XM;p++) if(isP[p]){ on[p] = 100; for(i=0;i<grid.length;i++){ n = grid[i]; if(slope(p, n) >= 1.5*Math.max(1, slope(p-0.5, n), slope(p+0.5, n))){ on[p] = n; break; } } }
+  return on;
+})();
 stage("waves", function(ctx, w, h, t){
   var dt = Math.min(0.1, Math.max(0, t-WV.last)); WV.last = t;
   if(!WV.drag && !reduce && performance.now() > WV.resumeAt){ WV.cyc = (WV.cyc + dt/2.4) % PERIOD; WV.f = fOfCyc(WV.cyc); }
   var N = nOfF(WV.f);
-  var L = 34, Rr = 10, T = 12, B = 26, X = function(x){ return L + (x-2)/(XM-2)*(w-L-Rr); }, Y = function(y){ return h-B - y/XM*(h-T-B); };
+  var L = 34, Rr = 10, T = 12, B = 38, X = function(x){ return L + (x-2)/(XM-2)*(w-L-Rr); }, Y = function(y){ return h-B - y/XM*(h-T-B); };
   ctx.font = "11px "+FONT; ctx.fillStyle = MUTED; ctx.strokeStyle = RULE; ctx.lineWidth = 1; ctx.textAlign = "center";
   for(var gx=10; gx<=50; gx+=10){ ctx.beginPath(); ctx.moveTo(X(gx)+.5, T); ctx.lineTo(X(gx)+.5, h-B); ctx.stroke(); ctx.fillText(gx, X(gx), h-8); }
   ctx.textAlign = "right"; for(var gy=0; gy<=50; gy+=10){ ctx.beginPath(); ctx.moveTo(L, Y(gy)+.5); ctx.lineTo(w-Rr, Y(gy)+.5); ctx.stroke(); ctx.fillText(gy, L-8, Y(gy)+4); }
   // the true staircase
   ctx.strokeStyle = INK; ctx.globalAlpha = .55; ctx.lineWidth = 1.2; ctx.beginPath(); var acc = 0; ctx.moveTo(X(2), Y(0));
   for(var n=2;n<=XM;n++){ ctx.lineTo(X(n), Y(acc)); acc += lam[n]; ctx.lineTo(X(n), Y(acc)); } ctx.stroke(); ctx.globalAlpha = 1;
-  // primes on the axis
-  ctx.fillStyle = GOLD; for(var m=2;m<=XM;m++) if(isP[m]){ ctx.beginPath(); ctx.arc(X(m), h-B, 2.4, 0, 6.3); ctx.fill(); }
+  // primes under the axis: each bar fades and grows in as the number of zeros passes the point where the curve picks that prime out
+  ctx.fillStyle = BLUE; for(var m=2;m<=XM;m++) if(isP[m]){ var a = Math.max(0, Math.min(1, (N - BAR[m])/Math.max(0.5, BAR[m]*0.12) + 0.5)); if(a <= 0) continue;
+    ctx.globalAlpha = a; ctx.fillRect(Math.round(X(m)) - 1, h-B+3, 2.2, 3 + 10*a); } ctx.globalAlpha = 1;
   // the wave sum
   ctx.strokeStyle = BLUE; ctx.lineWidth = 1.8; ctx.lineJoin = "round"; ctx.beginPath();
   for(var px=L; px<=w-Rr; px+=1.5){ var x = 2 + (px-L)/(w-L-Rr)*(XM-2), y = psiApprox(Math.max(2.02,x), N); if(px===L) ctx.moveTo(px, Y(y)); else ctx.lineTo(px, Y(y)); }
@@ -1289,7 +1306,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
 
   // on arrival, and whenever a card link is pasted into this same tab: show what the link says
   var keep = false, shownKey = "";
-  function arrive(){ var g = read(location); if(!g) return; var key = g.msg + "|" + g.bg + "|" + g.fg; if(key === shownKey) return; shownKey = key; if(act) act.end(true); show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; entrance(g.msg); }
+  function arrive(){ var g = read(location); if(!g) return; var key = g.msg + "|" + g.bg + "|" + g.fg; if(key === shownKey) return; shownKey = key; document.getElementById("greeting").classList.add("has"); if(act) act.end(true); show(document.getElementById("gcard"), document.getElementById("gmsg"), g); document.getElementById("ghint").hidden = false; keep = !!g.hash; entrance(g.msg); }
   arrive(); addEventListener("hashchange", arrive);
   // The card lives after the #, where section jumps also write. So while a card is there, the page's own jumps scroll without touching the address.
   document.addEventListener("click", function(e){
@@ -1324,7 +1341,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
   }
   function open(){ refresh(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); ta.focus(); }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-  document.getElementById("gopen").addEventListener("click", open);
+  document.getElementById("gopen").addEventListener("click", open); document.getElementById("gopen2").addEventListener("click", open);
   dlg.querySelector(".gx").addEventListener("click", close);
   var downOn = null;                         // close on a press that both starts and ends on the dimmed page behind
   dlg.addEventListener("pointerdown", function(e){ downOn = e.target; });
