@@ -51,6 +51,11 @@ canvas{display:block;width:100%}
 /* sections */
 section.band{padding:110px 0 120px;position:relative;overflow:hidden}
 .sage{background:var(--sage)} .sky{background:var(--sky)}
+/* section 02 lies between two fields of white dots that roll like water seen from low down: brightest along the edge that faces the text, thinning away from it */
+#attempts{padding:196px 0 206px}
+#attempts>.wrap{position:relative;z-index:1}
+.shore{position:absolute;left:0;width:100%;height:150px;pointer-events:none}
+.shore.top{top:0} .shore.bot{bottom:0}
 .label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.62;margin:0 0 18px}
 h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;max-width:22ch;letter-spacing:-.005em}
 .lede{max-width:52ch;margin:20px 0 0}
@@ -141,7 +146,7 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 }
 .sf-read{display:inline-block;margin:8px 0 0;padding:0;border:0;background:none;font:inherit;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #sf-long{margin-top:10px}
-#sf-long[hidden]{display:none}
+#sf-long[hidden],#wv-long[hidden]{display:none}
 .sf-clip .sf-ctl{max-width:340px;margin:8px auto 0}
 .sf-vid{position:relative;border-radius:8px;overflow:hidden;background:#000;max-width:340px;margin:4px auto 0;cursor:pointer}
 .sf-vid video{display:block;width:100%;aspect-ratio:360/528}
@@ -218,11 +223,8 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 /* greeting carried in the link */
 .greet{margin-top:76px;scroll-margin-top:110px;--ico:34px}      /* --ico: the width shared by the play mark and every sunflower here */
 .greet:not(.has) .gcard{display:none}
-.greet .gcard{gap:12px}      /* the same gap as in the two links below it, so the message and both lines of link text start level */
-.gcard{display:flex;align-items:flex-start;gap:.42em;font-size:clamp(24px,3.4vw,38px);line-height:1.22;color:var(--ink)}
+.gcard{display:flex;font-size:clamp(24px,3.4vw,38px);line-height:1.22;color:var(--ink)}      /* at rest a card is its message and nothing else */
 .gcard.bg{border-radius:8px;padding:26px}
-.gcard picture{flex:none;display:flex;align-items:center;height:1.22em}
-.gsun{display:block;width:var(--ico,1em);height:var(--ico,1em)}
 .gmsg{margin:0;font-weight:500;font-size:1em;letter-spacing:-.005em;max-width:26ch;white-space:pre-line;overflow-wrap:anywhere}
 .gmsg:empty{display:none}
 /* the entrance: a rolling sunflower, and one cell per letter whose stand-in (a digit, then ciphertext) is drawn over the hidden letter */
@@ -234,12 +236,11 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gch{position:relative}
 .gr{visibility:hidden}
 .gs{position:absolute;left:50%;top:0;transform:translateX(-50%);line-height:normal;white-space:pre;opacity:0;transition:opacity .16s ease-out}
-.gch.on .gs{opacity:.6}
+.gch.on .gs{opacity:.55}
+.gch.enc .gs{opacity:.8}
 .gch.real .gr{visibility:visible;animation:gpop .45s ease-out}
 .gch.real .gs{display:none}
 @keyframes gpop{from{opacity:.15}}
-.gcard picture.ghop{animation:ghop .75s ease-out}
-@keyframes ghop{0%,100%{transform:none}32%{transform:translateY(-.34em) rotate(-9deg)}62%{transform:none}78%{transform:translateY(-.11em) rotate(4deg)}}
 .gmsg.ghost{opacity:.42}
 .ghint{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:7px 15px 7px 9px;border-radius:999px;background:rgba(17,22,62,.5);border:1px solid rgba(255,255,255,.3);color:#F7F4FF;
   font-size:12.5px;text-decoration:none;pointer-events:auto;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background .2s}
@@ -268,7 +269,7 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gbtn.alt:hover{background:#DAD7CC}
 .gbtn[hidden]{display:none}
 .gprev{border:1px dashed var(--rule);border-radius:10px;padding:18px;background:var(--paper)}
-.gprev .gcard{font-size:clamp(20px,4.6vw,26px);--ico:23px}
+.gprev .gcard{font-size:clamp(20px,4.6vw,26px)}
 .gprev .gcard.bg{padding:18px}
 .gsw{display:flex;flex-wrap:wrap;gap:9px}
 .gsw button,.gsw label{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(31,34,30,.16);padding:0;cursor:pointer;background:var(--c);transition:transform .15s}
@@ -326,6 +327,7 @@ footer .fine b{color:#E9B955;font-weight:500}
   .duo{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
   footer .cols{grid-template-columns:1fr}.nav nav{gap:14px;font-size:12px}.nav nav a.opt{display:none}
   section.band,#overview{padding:76px 0 84px}
+  #attempts{padding:146px 0 154px} .shore{height:104px}
   #flower{max-width:340px;margin-left:auto;margin-right:auto}
 }
 @media(max-width:700px){.brand .bt{display:none}}
@@ -386,6 +388,7 @@ footer .fine b{color:#E9B955;font-weight:500}
 </section>
 
 <section class="band sage" id="attempts">
+  <canvas class="shore top" id="shore-a" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="label reveal">/ 02 &nbsp; First attempts with Claude &middot; August 2026</p>
     <p class="lede reveal">A staff member at Anthropic was playing around and asked Claude to try and solve the Riemann hypothesis. It failed, but remarkably, it improved a bound that had stood for decades.</p>
@@ -430,11 +433,12 @@ footer .fine b{color:#E9B955;font-weight:500}
       <a class="btn" href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">Read the Anthropic post &rarr;</a>
     </div>
   </div>
+  <canvas class="shore bot" id="shore-b" aria-hidden="true"></canvas>
 </section>
 
 <section id="overview">
   <div class="wrap">
-    <p class="label reveal">/ 03 &nbsp; History of the Riemann Hypothesis &middot; November 1859</p>
+    <p class="label reveal">/ 03 &nbsp; Primes and their distributions &middot; November 1859</p>
     <h2 class="reveal">What is the Riemann Hypothesis?</h2>
     <p class="lede reveal">Primes look highly unpredictable. Riemann guessed that hidden wave-like patterns keep their growth relatively predictable and the shadows of their occurrence in a predictable line.</p>
 
@@ -450,8 +454,8 @@ footer .fine b{color:#E9B955;font-weight:500}
             <button type="button" class="sf-snd" aria-label="Sound" aria-pressed="true">&#9834;</button>
             </div>
             <p>This is a Sunflower Spiral (also known as a Vogel spiral or phyllotactic spiral), similar to a polar version of the Ulam spiral.</p>
-            <button type="button" class="sf-read" aria-expanded="false" aria-controls="sf-long">Read more</button>
             <p id="sf-long" hidden>(1) As Helmut Vogel discovered in 1979, if you take a dot from the centre and turn it by the golden angle (&asymp;&nbsp;138&deg;) and step out by the square root of the count, the dots form interlocking clockwise and counterclockwise spirals that mimic how seeds pack into a sunflower head. (2) If you number each seed sequentially (1, 2, 3, 4&nbsp;&hellip;) starting from the very center and moving outward by radius, and color only the prime-numbered seeds gold (such as 2, 3, 5, 7, 11&nbsp;&hellip;), those gold dots align along distinct spiral arms instead of looking completely random. These unexpected lattice patterns suggest deep structural confluences of pure number theory and physical organic form, where the same harmonic constraints that govern how a sunflower packs its seeds also reveal the latent architecture of arithmetic.</p>
+            <button type="button" class="sf-read" aria-expanded="false" aria-controls="sf-long">Read more</button>
           </div></div></div>
         </div>
         <div class="card acc">
@@ -486,7 +490,8 @@ footer .fine b{color:#E9B955;font-weight:500}
         <canvas id="waves" role="img" aria-label="A smooth curve built from waves, one per zeta zero, converging onto the staircase that counts the primes. Under the axis a bar marks each prime, appearing as the curve picks it out."></canvas>
         <canvas id="orb" role="slider" tabindex="0" aria-label="Number of zeta zeros used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></canvas>
         <div class="cap" id="wavecap">&nbsp;</div>
-        <p class="after">These waves create deviations in the line that resembles a staircase of the prime number distributions. These deviations in the prime staircase are hugely significant, and are literally what the Riemann Hypothesis is trying to measure and control. How far that staircase bends away from the smooth line is called the error term, and the entire hypothesis is a bet on how far the staircase is allowed to bend. The hypothesis is that all the zeta zeros sit neatly on the <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> line, the staircase stays tightly hugged against the smooth curve, bending only slightly (proportional to <math><msqrt><mi>x</mi></msqrt></math>). If even one zero sits off that line, its wave gets too loud, bending the staircase wildly out of control.</p>
+        <p class="after" id="wv-long" hidden>These waves create deviations in the line that resembles a staircase of the prime number distributions. These deviations in the prime staircase are hugely significant, and are literally what the Riemann Hypothesis is trying to measure and control. How far that staircase bends away from the smooth line is called the error term, and the entire hypothesis is a bet on how far the staircase is allowed to bend. In 1859, Riemann partially observed and hypothesised correctly that all the zeta zeros sit neatly on the <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> line, the staircase stays tightly hugged against the smooth curve, bending only slightly (proportional to <math><msqrt><mi>x</mi></msqrt></math>). As observed by the recent proof, if even one zero sits off that line, its wave gets too loud, bending the staircase wildly out of control, which was shown not to be possible and thus proving the hypothesis.</p>
+        <button type="button" class="sf-read" aria-expanded="false" aria-controls="wv-long">Read more</button>
       </div>
     </div>
 
@@ -495,7 +500,6 @@ footer .fine b{color:#E9B955;font-weight:500}
 
     <div class="greet reveal" id="greeting">
       <div class="gcard" id="gcard">
-        <picture><source media="(prefers-reduced-motion: reduce)" srcset="./sunflower-still.png"><img class="gsun" src="./sunflower.png" alt="" width="96" height="96" loading="lazy" decoding="async"></picture>
         <p class="gmsg" id="gmsg"></p>
       </div>
       <div class="glinks">
@@ -532,7 +536,7 @@ footer .fine b{color:#E9B955;font-weight:500}
     <label class="glab" for="glink">Shareable link</label>
     <div class="glinkrow"><input id="glink" type="text" readonly spellcheck="false"><button type="button" class="gbtn" id="gcopy">Copy</button><button type="button" class="gbtn alt" id="gshare" hidden>Share</button></div>
     <div class="glab">Preview</div>
-    <div class="gprev"><div class="gcard" id="gpcard"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./sunflower-still.png"><img class="gsun" src="./sunflower.png" alt="" width="96" height="96" decoding="async"></picture><p class="gmsg" id="gpmsg"></p></div></div>
+    <div class="gprev"><div class="gcard" id="gpcard"><p class="gmsg" id="gpmsg"></p></div></div>
     <div class="glab" id="glab-bg">Card colour</div>
     <div class="gsw" id="gsw-bg" role="radiogroup" aria-labelledby="glab-bg"></div>
     <div class="glab" id="glab-fg">Text colour</div>
@@ -857,6 +861,38 @@ var EVENTS = [
   addEventListener("pointerup", function(){ down = false; setTimeout(function(){ scroller.classList.remove("drag"); }, 0); });
 })();
 
+/* ---------- section 02: two shores of white dots ---------- */
+// A grid of points on a rolling surface seen from low down, as in the old "particle waves" demos: the far rows crowd into a bright band along
+// the horizon, the near rows spread out and thin away. The strip above the text is the same water upside down, so both bright bands face
+// the text between them. Nothing is downloaded for this: a few thousand small squares, redrawn thirty times a second, and only while a
+// strip is on screen.
+(function(){
+  function hash(n){ n = Math.sin(n)*43758.5453; return n - Math.floor(n); }      // a fixed scatter: the same dot always gets the same nudge
+  function shore(id, flip, seed){
+    var ROWS = 28, ZREF = 9;
+    stage(id, function(ctx, w, h, t){
+      if(!w) return;
+      var far = Math.max(90, Math.min(300, w/5.5)), depth = h + 8, zmax = 1 + (ROWS-1)*0.3 + (ROWS-1)*(ROWS-1)*0.007, j, i;      // far: the most dots any row has across the strip, so the total does not grow with the width
+      ctx.fillStyle = "#fff";
+      for(j=0; j<ROWS; j++){
+        var z = 1 + j*0.3 + j*j*0.007, dx = 2*Math.max(z, ZREF)/far, half = Math.ceil(z/dx) + 1, k = depth/Math.pow(z, 0.55), base = depth/z + 4, size = 1.15 + 1.0/z, off = (j*0.6180339887 % 1)*dx;
+        // the nearest rows fade out towards the outer edge, and the farthest thin away beyond the bright band
+        ctx.globalAlpha = 0.95*Math.min(1, (z - 1)/1.1 + 0.12)*Math.min(1, Math.max(0.14, (zmax - z)/(zmax - ZREF)));
+        ctx.beginPath();
+        for(i=-half; i<=half; i++){
+          var x = i*dx + off + (hash(i*7.13 + j*3.71) - 0.5)*0.55*dx, sx = w/2 + (w/2)*x/z; if(sx < -2 || sx > w + 2) continue;      // rows are staggered and each dot nudged, so the eye follows the swell and not a ruled grid
+          var y = base - k*(0.105*Math.sin(1.3*x + 0.9*z - 0.9*t + seed) + 0.08*Math.sin(-0.7*x + 1.7*z + 0.63*t + 2*seed) + 0.05*Math.sin(2.3*x - 0.6*z + 1.1*t + 1.3) + 0.03*Math.sin(3.4*x + 2.9*z - 1.4*t + seed));
+          if(flip) y = h - y;
+          ctx.rect(sx - size/2, y - size/2, size, size);
+        }
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }, 30);
+  }
+  shore("shore-a", true, 0.7); shore("shore-b", false, 3.1);
+})();
+
 /* ---------- overview: sunflower of primes, a four-card carousel ---------- */
 var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<=NF;p2++) if(isP[p2]) for(var q=p2*p2;q<=NF;q+=p2) isP[q]=false;
 (function(){
@@ -970,8 +1006,17 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     FL.flashAt = FL.n >= NF ? performance.now() + 1300 : 0; if(reduce) flower.redraw(); });
 
   /* --- read more --- */
-  var read = card.querySelector(".sf-read"), longP = document.getElementById("sf-long");
-  read.addEventListener("click", function(){ var open = longP.hidden; longP.hidden = !open; read.textContent = open ? "Show less" : "Read more"; read.setAttribute("aria-expanded", open); });
+  // The link sits under the text it opens, so "Show less" is waiting where the reading ends. On closing, the page is held so that the link
+  // stays where it was on the screen and nothing under it moves. (A card that is pinned in place, as the left-hand ones are beside the
+  // tall pane, does not follow the page: there the scroll is put back and the card simply closes where it stands.)
+  document.querySelectorAll(".sf-read").forEach(function(b){ var box = document.getElementById(b.getAttribute("aria-controls"));
+    b.addEventListener("click", function(){ var open = box.hidden, root = document.documentElement, y0 = b.getBoundingClientRect().top, dy;
+      root.style.overflowAnchor = "none"; box.hidden = !open; b.textContent = open ? "Show less" : "Read more"; b.setAttribute("aria-expanded", open);
+      dy = b.getBoundingClientRect().top - y0;
+      if(!open && Math.abs(dy) > 1){ window.scrollBy({top: dy, left: 0, behavior: "instant"});
+        if(Math.abs(b.getBoundingClientRect().top - y0) > Math.abs(dy) - 1) window.scrollBy({top: -dy, left: 0, behavior: "instant"}); }
+      root.style.overflowAnchor = ""; });
+  });
 
   /* --- three cards, one open at a time: the animation and the two clips --- */
   var accs = card.querySelectorAll(".acc"), clips = [], openIdx = 0, resume = false, duo = card.parentNode, glide = 0, FOLD = 560;      // FOLD: the length of the fold and unfold, as in the stylesheet
@@ -1181,11 +1226,12 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
 /* ---------- a greeting carried in the link ---------- */
 // The link holds everything, in the part after the # sign, which a browser keeps to itself and never sends to a server:
 //     #card=<the message, scrambled>.<card colour>.<text colour>
+// A colour is six hex digits. For the card, 0 stands for the usual white one and n for no card at all; for the text, 0 means "whichever reads best".
 // Scrambled: the bytes of the text are mixed with a fixed key and written out as letters and digits, so the message cannot be
 // read off the link at a glance. It is a disguise, not a lock. The key is right here for anyone who looks.
 (function(){
   var BASE = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname : "https://paulbuildsmvps.github.io/riemann/";
-  var MAX = 280, DARK = "1F221E", LIGHT = "F7F4EA";
+  var MAX = 280, DARK = "1F221E", LIGHT = "F7F4EA", WHITE = "FFFFFF";      // WHITE: the card a greeting gets unless its sender picks otherwise
   function hex(v){ v = String(v || "").replace(/^#/, ""); return /^[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : null; }
   function autoFg(bg){                     // dark or light text, whichever reads better on this card
     if(!bg) return null; var L = 0, w = [0.2126, 0.7152, 0.0722];
@@ -1202,24 +1248,27 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
   function unpack(p){ try{ var o = atob(p.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((p.length + 3) % 4)), b = new Uint8Array(o.length), i;
       for(i=0;i<o.length;i++) b[i] = o.charCodeAt(i); mix(b); var u = b.subarray(1); return tally(u) === b[0] ? new TextDecoder().decode(u) : ""; }catch(e){ return ""; } }
   // Letters, digits, - and _ only (the same alphabet as a YouTube address), and it always ends on a letter or digit, so no app has a reason to cut it short
-  function link(G){ var m = clean(G.msg); return m ? BASE + "#card=" + pack(m) + "." + (G.bg || "0") + "." + (G.fg || "0") : BASE; }
+  function link(G){ var m = clean(G.msg); return m ? BASE + "#card=" + pack(m) + "." + (G.bg === WHITE ? "0" : G.bg || "n") + "." + (G.fg || "0") : BASE; }
   function read(loc){ var h = loc.hash || "", m, t, q; try{ h = decodeURIComponent(h); }catch(e){}
-    m = /^#card=([A-Za-z0-9_-]{2,2400})\.([0-9a-f]{6}|0)\.([0-9a-f]{6}|0)(?![0-9a-z])/i.exec(h);
-    if(m){ t = clean(unpack(m[1])); return t ? {msg: t, bg: hex(m[2]), fg: hex(m[3]), hash: true} : null; }
+    m = /^#card=([A-Za-z0-9_-]{2,2400})\.([0-9a-f]{6}|0|n)\.([0-9a-f]{6}|0)(?![0-9a-z])/i.exec(h);
+    if(m){ t = clean(unpack(m[1])); return t ? {msg: t, bg: m[2] === "0" ? WHITE : hex(m[2]), fg: hex(m[3]), hash: true} : null; }
     // the first greeting links carried the message unscrambled in UTM tags: they still work
     try{ q = new URLSearchParams(loc.search || ""); }catch(e){ return null; }
     if(q.get("utm_source") !== "greeting_card") return null; t = clean(q.get("utm_content")); if(!t) return null;
-    m = /^([0-9a-f]{6}|none)-([0-9a-f]{6}|auto)$/i.exec(q.get("utm_term") || ""); return {msg: t, bg: m ? hex(m[1]) : null, fg: m ? hex(m[2]) : null}; }
+    m = /^([0-9a-f]{6}|none)-([0-9a-f]{6}|auto)$/i.exec(q.get("utm_term") || ""); return {msg: t, bg: m && hex(m[1]) || WHITE, fg: m ? hex(m[2]) : null}; }      // (those links had no way to say "no card" on purpose: none was simply what you got)
   function show(card, msg, G){ var fg = G.fg || autoFg(G.bg);
     msg.textContent = G.msg; card.classList.toggle("bg", !!G.bg); card.style.background = G.bg ? "#" + G.bg : ""; card.style.color = fg ? "#" + fg : ""; }
 
-  /* The greeting's entrance. The sunflower hops about, then rolls along each line of the message over slightly bumpy ground.
-     Behind it the message comes up out of nothing: first as the primes written out in a row, a little later as AES ciphertext
-     (the message really is encrypted, on the spot, with a throwaway key), and finally, letter by letter in no particular order, as itself. */
+  /* The greeting's entrance. A sunflower waits where the message will begin, hops about, then rolls along each line over slightly bumpy
+     ground and off the far edge of the last one, for good: what is left is the message alone. The message comes up in the flower's wake,
+     every character on its own clock from the moment the flower passes it. First a digit (the primes written out in a row); about half a
+     second later a character of AES ciphertext (the message really is encrypted, on the spot, with a throwaway key); about half a second
+     after that, itself. So each line turns from numbers to cipher to words, left to right, while the flower is still on it, and the
+     lines below wait for the flower to reach them. */
   var act = null, B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   function rnd64(){ return B64.charAt(Math.floor(Math.random()*64)); }
   function makeEntrance(text){
-    var card = document.getElementById("gcard"), p = document.getElementById("gmsg"), pic = card.querySelector("picture"), me = {}, cells = [], lines = [], raf = 0, io = null, dead = false, aes = "";
+    var card = document.getElementById("gcard"), p = document.getElementById("gmsg"), me = {}, cells = [], lines = [], raf = 0, io = null, dead = false, aes = "";
     // one cell per character: the real letter keeps its place in the line (so nothing ever reflows) while a stand-in is drawn over it
     var parts = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter(undefined, {granularity: "grapheme"}).segment(text), function(q){ return q.segment; }) : Array.from(text);
     p.textContent = ""; var plain = document.createElement("span"); plain.className = "gsr"; plain.textContent = text; p.appendChild(plain);
@@ -1238,35 +1287,37 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
         .then(function(buf){ var u = new Uint8Array(buf), o = "", i; for(i=0;i<u.length;i++) o += String.fromCharCode(u[i]); aes = btoa(o).replace(/=+$/, ""); }).catch(function(){});
     }catch(e){}
 
-    var roller = document.createElement("img"); roller.className = "groll"; roller.src = "./sunflower-still.png"; roller.alt = ""; roller.setAttribute("aria-hidden", "true"); roller.style.visibility = "hidden"; card.appendChild(roller);
-    var em = 30, R = 15, W = 0, home = {x: 0, y: 0}, v = 300, g = 800;
+    var roller = document.createElement("img"); roller.className = "groll"; roller.src = "./sunflower-still.png"; roller.alt = ""; roller.setAttribute("aria-hidden", "true"); card.appendChild(roller);
+    var em = 30, R = 17, W = 0, home = {x: 0, y: 0}, v = 300, g = 800;
     function measure(){
-      var cb = card.getBoundingClientRect(), hb = pic.getBoundingClientRect(), k = 0; em = parseFloat(getComputedStyle(card).fontSize) || 30; R = hb.width/2 || em/2; W = card.clientWidth;
-      home = {x: hb.left + hb.width/2 - cb.left, y: hb.top + hb.height/2 - cb.top}; lines = [];
+      var cb = card.getBoundingClientRect(), pb = p.getBoundingClientRect(), k = 0; em = parseFloat(getComputedStyle(card).fontSize) || 30; R = roller.offsetWidth/2 || 17; W = card.clientWidth; lines = [];
       cells.forEach(function(c){ var q = c.el.getBoundingClientRect(); c.x = q.left + q.width/2 - cb.left; c.y = q.top + q.height/2 - cb.top; c.skip = q.width < 1;      // a space swallowed by a line end
         var L = lines[lines.length-1]; if(!L || Math.abs(L.y - c.y) > em*0.5){ L = {y: c.y, end: 0, cells: []}; lines.push(L); } L.cells.push(c);
         if(!c.skip){ L.end = Math.max(L.end, c.x); c.vi = k++; if(c.stage < 1) c.s.textContent = digits.charAt(c.vi); } });
+      home = {x: pb.left - cb.left + R, y: lines.length ? lines[0].y : pb.top - cb.top + em*0.61};      // where the flower waits: over the spot the first letters will take
       v = Math.max(220, Math.min(380, em*9.5)); g = em*26;
     }
-    var ph = "wait", pt = 0, t = 0, last = 0, x = 0, y = 0, lift = 0, vy = 0, ang = 0, sx = 1, sy = 1, sq = 0, li = 0, bump = 0, spd = 0, x0 = 0, a0 = 0, a1 = 0, tb = 1, T3 = 0, TEND = 1e9;
+    var ph = "wait", pt = 0, t = 0, last = 0, x = 0, y = 0, lift = 0, vy = 0, ang = 0, sx = 1, sy = 1, sq = 0, li = 0, bump = 0, spd = 0, TEND = 1e9;
     function put(){ var rattle = ph === "roll" && lift <= 0 ? em*0.022*(Math.sin(x/em*5.3) + 0.6*Math.sin(x/em*12.1 + 1.7)) : 0;      // the grain of a dirt road, felt only while it is on the ground
       roller.style.transform = "translate(" + x.toFixed(1) + "px," + (y - lift - rattle).toFixed(1) + "px) rotate(" + ang.toFixed(3) + "rad) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")"; }
+    function place(){ if(dead || ph !== "wait") return; measure(); x = home.x; y = home.y; put(); }      // until it sets off, the flower just sits at its place
     function hop(u, h){ return u > 0 && u < 1 ? h*em*4*u*(1-u) : 0; }                                  // the arc of one hop, h ems high
     function arc(u){ return Math.sin(Math.max(0, Math.min(1, u))*Math.PI); }
     function thud(q, when){ var m = 0; when.forEach(function(w){ m = Math.max(m, 1 - Math.abs(q - w)/0.08); }); sy = 1 - 0.11*Math.max(0, m); sx = 1 + 0.07*Math.max(0, m); }      // a little squash on landing
-    function lightUp(L, upTo){ L.cells.forEach(function(c){ if(!c.lit && c.x <= upTo){ c.lit = true; if(!c.skip){ c.stage = 1; c.el.classList.add("on"); } } }); }
-    function plan(){      // once the last line is uncovered: when each cell turns to ciphertext, and when it turns into itself
-      var n = cells.length, T2 = t + 2.6; cells.forEach(function(c, i){ c.a2 = T2 + i/n*1.0 + Math.random()*0.12; c.b2 = c.a2 + 0.3; });
-      T3 = T2 + 1.45 + 2.6; cells.forEach(function(c){ c.a3 = T3 + Math.random()*1.5; c.b3 = c.a3 + 0.36; }); TEND = T3 + 1.5 + 0.36 + 0.5;
-    }
-    function letters(){ var tick = Math.floor(t*22);
+    // A cell the flower has just passed starts its own clock: a digit at once; a third of a second or so later it scrambles into its
+    // character of ciphertext (settled about half a second after the digit came); the same again, and it scrambles into itself.
+    // The small random spread keeps the change from looking like a ruler sliding along the line.
+    function lightUp(L, upTo){ L.cells.forEach(function(c){ if(c.lit || c.x > upTo) return; c.lit = true;
+      c.a2 = t + 0.34 + 0.2*Math.random(); c.b2 = c.a2 + 0.2; c.a3 = c.b2 + 0.34 + 0.26*Math.random(); c.b3 = c.a3 + 0.24;
+      if(!c.skip){ c.stage = 1; c.el.classList.add("on"); } }); }
+    function letters(){ var tick = Math.floor(t*24);
       cells.forEach(function(c){
-        if(c.stage === 3) return;
+        if(!c.lit || c.stage === 3) return;
         if(t >= c.b3){ c.stage = 3; c.el.classList.add("real"); return; }
         if(c.skip) return;
         if(t >= c.a3){ if(c.tick !== tick){ c.tick = tick; c.s.textContent = rnd64(); } return; }
         if(c.stage === 2) return;
-        if(t >= c.b2){ c.stage = 2; c.s.textContent = aes.charAt(c.vi) || rnd64(); return; }
+        if(t >= c.b2){ c.stage = 2; c.el.classList.add("enc"); c.s.textContent = aes.charAt(c.vi) || rnd64(); return; }
         if(t >= c.a2 && c.tick !== tick){ c.tick = tick; c.s.textContent = rnd64(); } });
     }
     function frame(now){
@@ -1287,32 +1338,24 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
           lightUp(L, x);
           if(x - R > W + 6){ lightUp(L, 1e9);
             if(li < lines.length - 1){ li++; x = -R - 6; y = lines[li].y; lift = 0; vy = 0; bump = x + em*(1.2 + 2*Math.random()); }
-            else { ph = "away"; pt = 0; roller.style.visibility = "hidden"; plan(); } }
-        } else if(ph === "away"){                              // out of sight for a moment
-          if(pt >= 2.6){ ph = "back"; pt = 0; x0 = -R - 6; y = home.y; lift = 0; a0 = ang; tb = Math.max(0.6, (home.x - x0)/v*2); a1 = Math.ceil((a0 + (home.x - x0)/R)/6.2832)*6.2832; x = x0; sx = sy = 1; roller.style.visibility = ""; }
-        } else if(ph === "back"){                              // the short roll home, slowing to a stop the right way up
-          var e = Math.min(1, pt/tb); e = 1 - Math.pow(1 - e, 3); x = x0 + (home.x - x0)*e; ang = a0 + (a1 - a0)*e;
-          if(pt >= tb){ ph = "cheer"; pt = 0; ang = 0; x = home.x; }
-        } else if(ph === "cheer"){                             // home again: a few happy hops
-          lift = hop((pt-0.06)/0.42, 0.38) + hop((pt-0.54)/0.36, 0.25) + hop((pt-0.95)/0.28, 0.13);
-          ang = 0.20*arc((pt-0.06)/0.42) - 0.15*arc((pt-0.54)/0.36) + 0.08*arc((pt-0.95)/0.28); thud(pt, [0.48, 0.90, 1.23]);
-          if(pt >= 1.45){ ph = "rest"; roller.remove(); pic.style.visibility = ""; card.classList.remove("show"); }
+            else { ph = "gone"; roller.remove(); TEND = t; cells.forEach(function(c){ if(c.b3 > TEND) TEND = c.b3; }); TEND += 0.5; } }      // off the far edge of the last line, and it does not come back
         }
-        if(ph !== "rest" && ph !== "away") put();
-        if(TEND < 1e9) letters();
-        if(t >= TEND && ph === "rest"){ me.end(false); pic.classList.remove("ghop"); void pic.offsetWidth; pic.classList.add("ghop"); return; }
+        if(ph === "hello" || ph === "roll") put();
+        letters();
+        if(t >= TEND){ me.end(false); return; }      // the last letter has settled
       }catch(err){ me.end(false); return; }
       raf = requestAnimationFrame(frame);
     }
     function begin(){ if(dead || ph !== "wait") return; measure(); if(!lines.length){ me.end(false); return; }
-      card.classList.add("show"); pic.style.visibility = "hidden"; x = home.x; y = home.y; put(); roller.style.visibility = ""; ph = "hello"; pt = 0; t = 0; last = 0; raf = requestAnimationFrame(frame); }
+      card.classList.add("show"); x = home.x; y = home.y; put(); ph = "hello"; pt = 0; t = 0; last = 0; raf = requestAnimationFrame(frame); }
     function skip(){ me.end(false); }
-    function resized(){ if(ph !== "wait" && card.clientWidth !== W) me.end(false); }      // only a change of width re-wraps the lines (a phone resizes whenever its address bar slides away)
-    me.end = function(silent){ if(dead) return; dead = true; cancelAnimationFrame(raf); if(io) io.disconnect(); roller.remove(); pic.style.visibility = ""; card.classList.remove("show");
+    function resized(){ if(ph === "wait") place(); else if(card.clientWidth !== W) me.end(false); }      // only a change of width re-wraps the lines (a phone resizes whenever its address bar slides away)
+    me.end = function(silent){ if(dead) return; dead = true; cancelAnimationFrame(raf); if(io) io.disconnect(); roller.remove(); card.classList.remove("show");
       card.removeEventListener("click", skip); removeEventListener("resize", resized); if(!silent) p.textContent = text; if(act === me) act = null; };
-    me.state = function(){ return {phase: ph, t: +t.toFixed(2), line: li, lines: lines.length, cells: cells.length, stages: [0,1,2,3].map(function(k){ return cells.filter(function(c){ return c.stage === k; }).length; })}; };
+    me.state = function(){ return {phase: ph, t: +t.toFixed(2), line: li, lines: lines.length, cells: cells.length, flower: !!roller.parentNode, stages: [0,1,2,3].map(function(k){ return cells.filter(function(c){ return c.stage === k; }).length; })}; };
     card.addEventListener("click", skip); addEventListener("resize", resized);      // a press on the card, or a resized window, goes straight to the finished greeting
-    io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); io = null; setTimeout(begin, 500); } }, {threshold: 0.9}); io.observe(pic);
+    place(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(place);      // the web font may still be on its way, and it moves the first line
+    io = new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io.disconnect(); io = null; setTimeout(begin, 500); } }, {threshold: 0.9}); io.observe(roller);      // it starts once the flower itself is in view
     return me;
   }
   function entrance(text){
@@ -1334,10 +1377,10 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
 
   // the card maker
   var dlg = document.getElementById("gdlg"), ta = document.getElementById("gtext"), out = document.getElementById("glink"), cnt = document.getElementById("gcount"),
-      copy = document.getElementById("gcopy"), share = document.getElementById("gshare"), pcard = document.getElementById("gpcard"), pmsg = document.getElementById("gpmsg"), G = {msg: "", bg: null, fg: null};
+      copy = document.getElementById("gcopy"), share = document.getElementById("gshare"), pcard = document.getElementById("gpcard"), pmsg = document.getElementById("gpmsg"), G = {msg: "", bg: WHITE, fg: null};
   var SETS = {
     bg: {box: document.getElementById("gsw-bg"), first: ["none", "No card"], wheel: "#F6D860",
-         list: [["FBFAF5","Cream"],["F6D860","Sunflower"],["F7C59F","Peach"],["F4B6C2","Blush"],["D7C6F5","Lavender"],["B9C8F4","Sky"],["A8DADC","Aqua"],["D6E6AA","Sage"],["4F9A5A","Leaf"],["232A74","Indigo"],["6B2D73","Plum"],["1F221E","Ink"]]},
+         list: [[WHITE,"White"],["F6D860","Sunflower"],["F7C59F","Peach"],["F4B6C2","Blush"],["D7C6F5","Lavender"],["B9C8F4","Sky"],["A8DADC","Aqua"],["D6E6AA","Sage"],["4F9A5A","Leaf"],["232A74","Indigo"],["6B2D73","Plum"],["1F221E","Ink"]]},
     fg: {box: document.getElementById("gsw-fg"), first: ["auto", "Automatic"], wheel: "#2F5FE0",
          list: [["F7F4EA","Paper white"],["000000","Black"],["6B7280","Slate"],["85421E","Brown"],["C8372D","Red"],["E8792F","Orange"],["E3A32E","Amber"],["3F9B4F","Green"],["2F8F86","Teal"],["2F5FE0","Blue"],["8A3FE0","Violet"],["C9356F","Pink"]]}
   };
