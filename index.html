@@ -1015,7 +1015,7 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
       dy = b.getBoundingClientRect().top - y0;
       if(!open && Math.abs(dy) > 1){ window.scrollBy({top: dy, left: 0, behavior: "instant"});
         if(Math.abs(b.getBoundingClientRect().top - y0) > Math.abs(dy) - 1) window.scrollBy({top: -dy, left: 0, behavior: "instant"}); }
-      root.style.overflowAnchor = ""; });
+      reserve(); root.style.overflowAnchor = ""; });
   });
 
   /* --- three cards, one open at a time: the animation and the two clips --- */
@@ -1053,7 +1053,7 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
     if(prev === 0){ resume = FL.playing && FL.ph === "count"; if(FL.playing) setPlaying(false); }
     // beside the tall pane, look ahead: lay the cards out as they will end up, note where the opened one lands, put everything back, and only then let it move
     var end = y0; if(twoCols){ card.classList.add("still"); setOpen(i); end = box.getBoundingClientRect().top; setOpen(prev); void card.offsetHeight; card.classList.remove("still"); void card.offsetHeight; }
-    setOpen(i); openIdx = i; hush(box.clip || null);
+    setOpen(i); openIdx = i; busyUntil = performance.now() + D + 80; hush(box.clip || null);
     if(i === 0){ if(resume) setPlaying(true); } else { try{ box.clip.v.currentTime = 0; }catch(e){} box.clip.start(); }
     var root = document.documentElement;
     function quit(){ if(id === glide){ glide++; root.style.overflowAnchor = ""; } }      // the reader took over the scrolling
@@ -1076,6 +1076,21 @@ var NF = 620, isP = []; for(var a=0;a<=NF;a++) isP[a] = a>1; for(var p2=2;p2*p2<
       if(now - t0 < D + 140) requestAnimationFrame(step); else root.style.overflowAnchor = ""; })(t0);
   }
   accs.forEach(function(box, j){ box.querySelector(".acc-t").addEventListener("click", function(){ openCard(j); }); });
+  // Beside the other pane, the row must never be shorter than the tallest the three cards can get, or opening one would move everything
+  // under the row. The other pane used to see to that by being taller; with its long text folded away it no longer is. So the height is
+  // reserved here: each card is opened in turn, unseen and without animation, and the tallest result becomes the row's least height.
+  var busyUntil = 0, rz = 0;
+  function reserve(){
+    clearTimeout(rz); if(performance.now() < busyUntil){ rz = setTimeout(reserve, FOLD + 120); return; }      // not in the middle of a fold
+    duo.style.minHeight = "";
+    if(getComputedStyle(duo).gridTemplateColumns.trim().split(/\s+/).length < 2) return;
+    var tall = 0; card.classList.add("still");
+    accs.forEach(function(b, j){ setOpen(j); tall = Math.max(tall, card.getBoundingClientRect().height); });
+    setOpen(openIdx); void card.offsetHeight; card.classList.remove("still"); void card.offsetHeight;
+    duo.style.minHeight = Math.ceil(tall) + "px";
+  }
+  reserve(); addEventListener("resize", function(){ clearTimeout(rz); rz = setTimeout(reserve, 160); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   new IntersectionObserver(function(e){ inView = e[0].isIntersecting;
     if(inView && !autoplayed && !reduce){ autoplayed = true; play(); } }, {threshold: 0.4}).observe(document.getElementById("flower"));
   // fetch a whole clip in the background, so that it later plays from memory with no waiting
