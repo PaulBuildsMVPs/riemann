@@ -225,11 +225,12 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 /* greeting carried in the link */
 .greet{margin-top:76px;scroll-margin-top:110px;--ico:34px}      /* --ico: the width shared by the play mark and every sunflower here */
 .greet:not(.has) .gbox{display:none}
-/* A card with a colour of its own has a border that breathes: a soft band of the primes' gold just outside its edge, blurred, slowly
-   growing fainter and stronger again. (Built like the "pulse border card" of shadcn/ui blocks: a layer behind the card, a touch larger
+/* A card with a colour of its own has a border that breathes: a soft band just outside its edge, blurred, slowly growing fainter and
+   stronger again. On the usual butter-yellow card the band is the primes' gold; on any other it is the card's own colour, deepened
+   where that is pale (--glow, set in show()), so the band always stands out from the pale page. (Built like the "pulse border card" of shadcn/ui blocks: a layer behind the card, a touch larger
    than it, whose opacity alone is animated.) */
 .gbox{position:relative}
-.gbox.lit::before{content:"";position:absolute;inset:-2px;border-radius:10px;background:rgba(217,154,43,.62);opacity:.8;filter:blur(6px);pointer-events:none;animation:gpulse 2s cubic-bezier(.4,0,.6,1) infinite}
+.gbox.lit::before{content:"";position:absolute;inset:-2px;border-radius:10px;background:rgba(var(--glow,217,154,43),var(--glow-a,.62));opacity:.8;filter:blur(6px);pointer-events:none;animation:gpulse 2s cubic-bezier(.4,0,.6,1) infinite}
 @keyframes gpulse{50%{opacity:.38}}
 @media(prefers-reduced-motion:reduce){.gbox.lit::before{animation:none}}
 .gcard{display:flex;font-size:clamp(24px,3.4vw,38px);line-height:1.22;color:var(--ink)}      /* at rest a card is its message and nothing else */
@@ -268,7 +269,26 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 #gtext{display:block;width:100%;min-height:84px;resize:vertical;border:1px solid var(--rule);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.5;padding:10px 12px}
 #gtext:focus-visible,#glink:focus-visible,.gbtn:focus-visible,.gx:focus-visible,.gsw button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .gcount{text-align:right;font-size:11px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
-.gcount+.glab{margin-top:4px}
+.gcount.full{color:#C8372D}
+/* under the message box: a button that opens a sheet of emoji with a search; a press on one puts it into the message at the cursor */
+.gtools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px}
+.gtools .gcount{margin-top:0}
+.gemo-b{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12px;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:999px;padding:4px 12px 4px 8px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.gemo-b:hover,.gemo-b[aria-expanded="true"]{color:var(--ink);border-color:var(--muted);background:#fff}
+.gemo-b:focus-visible,#gemo-q:focus-visible,.gemo-g button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.gemo-b span,.gemo-g button{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.gemo-b span{font-size:15px;line-height:1}
+.gemo{margin-top:8px;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:10px}
+.gemo[hidden]{display:none}
+#gemo-q{display:block;width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink)}
+.gemo-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:2px;max-height:178px;overflow-y:auto;margin-top:8px;scrollbar-width:thin}
+.gemo-g button{font-size:22px;line-height:1;height:36px;border:0;background:none;border-radius:8px;cursor:pointer;padding:0}
+.gemo-g button:hover{background:var(--paper)}
+.gemo-g button[hidden],.gemo-h[hidden]{display:none}
+.gemo-h{grid-column:1/-1;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:8px 2px 2px}
+.gemo-h:first-child{margin-top:2px}
+.gemo-none{margin:10px 2px 2px;font-size:12px;color:var(--muted)}
+.gemo+.glab{margin-top:10px}
 .glinkrow{display:flex;gap:8px}
 #glink{flex:1;min-width:0;border:1px solid var(--rule);border-radius:8px;background:rgba(242,241,234,.7);color:var(--ink);font:inherit;font-size:12px;padding:10px}
 @media(pointer:coarse){#gtext,#glink{font-size:16px}}      /* phones zoom the page when a field with smaller text is focused */
@@ -280,7 +300,7 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gprev{border:1px dashed var(--rule);border-radius:10px;padding:18px;background:var(--paper)}
 .gprev .gcard{font-size:clamp(20px,4.6vw,26px)}
 .gprev .gcard.bg{padding:calc(18px + .25em) 18px}
-.gsw{display:flex;flex-wrap:wrap;gap:7px}
+.gsw{display:flex;flex-wrap:wrap;gap:6px}      /* fifteen across, even when the maker shows a scrollbar */
 .gsw button,.gsw label{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(31,34,30,.16);padding:0;cursor:pointer;background:var(--c);transition:transform .15s}
 .gsw button:hover,.gsw label:hover{transform:scale(1.1)}
 .gsw [aria-checked="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px #3564E0}
@@ -541,7 +561,12 @@ footer .fine b{color:#E9B955;font-weight:500}
     </div>
     <label class="glab" for="gtext">Your greeting</label>
     <textarea id="gtext" maxlength="280" rows="3" placeholder="Happy birthday, Ada! Here is a riddle older than your grandparents."></textarea>
-    <div class="gcount"><span id="gcount">0</span> / 280</div>
+    <div class="gtools"><button type="button" class="gemo-b" id="gemo-b" aria-expanded="false" aria-controls="gemo"><span aria-hidden="true">🙂</span>Emoji</button><div class="gcount"><span id="gcount">0</span> / 280</div></div>
+    <div class="gemo" id="gemo" hidden>
+      <input type="search" id="gemo-q" placeholder="Search: cake, heart, sunflower" aria-label="Search emoji" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="gemo-g" id="gemo-g"></div>
+      <p class="gemo-none" id="gemo-none" hidden>No emoji found for that.</p>
+    </div>
     <label class="glab" for="glink">Shareable link</label>
     <div class="glinkrow"><input id="glink" type="text" readonly spellcheck="false"><button type="button" class="gbtn" id="gcopy">Copy</button><button type="button" class="gbtn alt" id="gshare" hidden>Share</button></div>
     <div class="glab">Preview</div>
@@ -1285,6 +1310,22 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
   var BASE = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname : "https://paulbuildsmvps.github.io/riemann/";
   var MAX = 280, DARK = "1F221E", LIGHT = "F7F4EA", USUAL = "FDF5C1";      // USUAL: the card a greeting gets unless its sender picks otherwise, a pale butter yellow
   function hex(v){ v = String(v || "").replace(/^#/, ""); return /^[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : null; }
+  // The colour and strength of a card's breathing border, as ["r,g,b", alpha]. The usual butter-yellow card keeps the primes' gold (the
+  // stylesheet's own values, so nothing is returned for it). Any other card gets a deeper shade of its own colour: as much darker than
+  // the card as that gold is than the butter yellow, and never lighter than the gold itself, so the border cannot melt into the pale
+  // page around it. A pale tint is given more of its own colour on the way. A card with no hue to speak of (white, cream, grey) gets a
+  // grey that is darker and drawn more strongly still, since grey has no colour to help it show; a card that is very dark already
+  // simply uses its own colour.
+  function lum(r, g, b){ function f(c){ c /= 255; return c <= 0.03928 ? c/12.92 : Math.pow((c + 0.055)/1.055, 2.4); } return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b); }
+  var GOLD_L = lum(217, 154, 43), USUAL_L = lum(253, 245, 193);
+  function glowFor(bg){ if(!bg || bg === USUAL) return null;
+    var r = parseInt(bg.substr(0, 2), 16), g = parseInt(bg.substr(2, 2), 16), b = parseInt(bg.substr(4, 2), 16), L = lum(r, g, b);
+    if(L <= 0.06) return [r + "," + g + "," + b, 0.62];
+    var R = r/255, G = g/255, B = b/255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn, l = (mx + mn)/2, h = 0, sat = 0, grey = d < 0.07, aim = Math.min(GOLD_L, L*GOLD_L/USUAL_L), c, i;
+    if(grey) aim *= 0.72; else { sat = Math.max(0.55, d/(1 - Math.abs(2*l - 1))); h = (mx === R ? ((G - B)/d + 6) % 6 : mx === G ? (B - R)/d + 2 : (R - G)/d + 4)/6; }
+    function k(n){ var a = (n + h*12) % 12; return Math.round(255*(l - sat*Math.min(l, 1 - l)*Math.max(-1, Math.min(a - 3, 9 - a, 1)))); }
+    for(i=0; i<100; i++){ c = [k(0), k(8), k(4)]; if(lum(c[0], c[1], c[2]) <= aim) break; l -= 0.01; }
+    return [c.join(","), grey ? 0.8 : 0.62]; }
   function autoFg(bg){                     // dark or light text, whichever reads better on this card
     if(!bg) return null; var L = 0, w = [0.2126, 0.7152, 0.0722];
     for(var k=0;k<3;k++){ var c = parseInt(bg.substr(k*2, 2), 16)/255; L += w[k]*(c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4)); }
@@ -1310,7 +1351,9 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     m = /^([0-9a-f]{6}|none)-([0-9a-f]{6}|auto)$/i.exec(q.get("utm_term") || ""); return {msg: t, bg: m && hex(m[1]) || USUAL, fg: m ? hex(m[2]) : null}; }      // (those links had no way to say "no card" on purpose: none was simply what you got)
   function show(card, msg, G){ var fg = G.fg || autoFg(G.bg);
     msg.textContent = G.msg; card.classList.toggle("bg", !!G.bg); card.style.background = G.bg ? "#" + G.bg : ""; card.style.color = fg ? "#" + fg : "";
-    if(card.parentNode.classList.contains("gbox")) card.parentNode.classList.toggle("lit", !!G.bg); }      // a coloured card gets the breathing border, a bare message does not
+    var box = card.parentNode, glow = glowFor(G.bg);      // a coloured card gets the breathing border, a bare message does not
+    if(box.classList.contains("gbox")){ box.classList.toggle("lit", !!G.bg);
+      if(glow){ box.style.setProperty("--glow", glow[0]); box.style.setProperty("--glow-a", glow[1]); } else { box.style.removeProperty("--glow"); box.style.removeProperty("--glow-a"); } } }
 
   /* The greeting's entrance. A sunflower waits where the message will begin, hops about, then rolls along each line over slightly bumpy
      ground and off the far edge of the last one, for good: what is left is the message alone. The message comes up in the flower's wake,
@@ -1456,7 +1499,30 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
       S.box.querySelectorAll("[role=radio]").forEach(function(el){ var d = el.dataset.v, on = v ? (d === v || (d === "custom" && !known)) : d === "";
         el.setAttribute("aria-checked", on); if(d === "custom") el.style.setProperty("--c", v && !known ? "#" + v : "transparent"); }); });
   }
-  function open(){ refresh(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); ta.focus(); }
+  // ---- emoji: a sheet under the message box, with a search. A press on one puts it into the message where the cursor is. ----
+  // The list is "group:emoji name, words to search by|..." for each group. Single emoji only: nothing joined, no flags, no skin tones.
+  var EMO = "Celebration:🎉 party popper, celebrate congratulations hooray|🎊 confetti ball, celebrate party|🥳 partying face, party birthday celebrate|🎂 birthday cake, party candles|🍰 cake slice, dessert shortcake|🧁 cupcake, cake sweet|🎁 gift, present wrapped birthday christmas|🎀 ribbon, bow|🎈 balloon, party birthday|🥂 clinking glasses, cheers toast champagne celebrate|🍾 champagne bottle, celebrate pop cork|🍻 beers, cheers toast|🕯️ candle, light|🎆 fireworks, celebrate new year|🎇 sparkler, fireworks|✨️ sparkles, shine magic stars|🌟 glowing star, shine|⭐️ star, favourite|💫 dizzy star, shooting|🏆 trophy, winner champion prize|🥇 gold medal, first winner|🏅 medal, sports award|🎖️ military medal, honour award|👑 crown, king queen royal|🎓 graduation cap, graduate degree school|💍 ring, wedding engagement diamond|🎄 christmas tree, xmas|🎅 santa claus, father christmas xmas|🤶 mrs claus, mother christmas xmas|☃️ snowman, winter snow|❄️ snowflake, winter cold snow|🎃 pumpkin, halloween jack o lantern|👻 ghost, halloween boo|🐣 hatching chick, easter|🐇 rabbit, bunny easter|🥚 egg, easter|🧧 red envelope, lunar new year lucky money|🪔 diya lamp, diwali light|🕎 menorah, hanukkah|🌙 crescent moon, night ramadan eid;Faces:😀 grinning face, smile happy|😃 big smile, happy joy|😄 smiling eyes, happy laugh|😁 beaming grin, happy|😆 laughing, haha lol|😅 sweat smile, phew relief nervous|😂 tears of joy, laugh lol funny|🤣 rolling laughing, rofl lol|🙂 slight smile, okay|🙃 upside down, silly sarcasm|😉 wink, joke flirt|😊 blushing smile, happy shy pleased|😇 angel, halo innocent|🥰 smiling with hearts, love adore|😍 heart eyes, love crush|🤩 star struck, wow amazing excited|😘 blowing kiss, love|😚 kiss, love|😋 yum, delicious tasty|😛 tongue out, playful|😜 wink tongue, joking crazy|🤪 zany, crazy goofy silly|🤗 hug, hugging warm|🤭 giggle, oops hand over mouth|🤫 shush, quiet secret|🤔 thinking, hmm wonder|😏 smirk, sly|😌 relieved, calm content peaceful|😴 sleeping, zzz tired|😎 cool, sunglasses|🤓 nerd, glasses geek maths|🧐 monocle, curious inspect|😮 surprised, wow oh|😲 astonished, shocked wow|😳 flushed, embarrassed|🥺 pleading, puppy eyes please|😢 crying, sad tear|😭 sobbing, cry sad|😱 screaming, shock fear|🤯 mind blown, exploding head wow|😬 grimace, awkward eek|🙄 eye roll, whatever|😤 huff, proud determined|😡 angry, mad rage|🤒 ill, sick thermometer get well|🤕 hurt, bandage injured get well|🤧 sneeze, cold tissue get well|😷 mask, sick|🥶 freezing, cold|🥵 hot, heat sweating|😈 smiling devil, mischief|🤖 robot, ai machine|👽 alien, ufo|💀 skull, dead|🤡 clown, silly|💩 poo, funny;People and hands:👋 waving hand, hello hi bye goodbye|👍 thumbs up, yes like good ok|👎 thumbs down, no dislike|👏 clapping, applause bravo well done|🙌 raised hands, hooray yay praise|🙏 folded hands, thank you thanks please pray|🤝 handshake, deal agree|💪 strong, muscle power|✌️ victory, peace|🤞 fingers crossed, good luck hope|👌 ok, perfect|🤟 love you, hand|🤘 rock on, horns|👊 fist bump, punch|✋️ raised hand, high five stop|👀 eyes, look see|🧠 brain, smart think|💋 kiss mark, lips|👶 baby, newborn birth|👧 girl, child|👦 boy, child|👩 woman, mum mother|👨 man, dad father|👵 grandma, grandmother old woman|👴 grandpa, grandfather old man|👪 family, parents children|💃 dancer, dancing woman|🕺 man dancing, disco|🤷 shrug, dunno|🙋 raising hand, me question;Hearts:❤️ red heart, love|🧡 orange heart, love|💛 yellow heart, love friendship|💚 green heart, love|💙 blue heart, love|💜 purple heart, love|🖤 black heart, love|🤍 white heart, love pure|🤎 brown heart, love|💖 sparkling heart, love|💗 growing heart, love|💓 beating heart, love|💞 revolving hearts, love|💕 two hearts, love|💘 heart with arrow, cupid valentine love|💝 heart with ribbon, gift valentine love|💔 broken heart, sad|❣️ heart exclamation, love|💌 love letter, valentine mail;Nature:🌻 sunflower, flower yellow|🌼 blossom, daisy flower|🌸 cherry blossom, spring flower pink|🌺 hibiscus, flower|🌹 rose, flower love red|🌷 tulip, flower spring|💐 bouquet, flowers|🥀 wilted flower, sad|🌱 seedling, grow sprout plant|🌿 herb, leaf green|☘️ shamrock, irish clover|🍀 four leaf clover, luck lucky|🍁 maple leaf, autumn fall|🍂 fallen leaves, autumn|🍃 leaves in wind, breeze|🌳 tree, nature|🌲 evergreen, pine tree|🌴 palm tree, tropical holiday|🌵 cactus, desert|🌾 sheaf of rice, wheat harvest|🍄 mushroom, toadstool|🐝 bee, honey|🦋 butterfly, insect|🐞 ladybird, ladybug|🐌 snail, slow|🐛 caterpillar, bug|🐶 dog, puppy|🐱 cat, kitten|🐭 mouse, animal|🐹 hamster, animal|🐰 bunny, rabbit face|🦊 fox, animal|🐻 bear, animal|🐼 panda, animal|🐨 koala, animal|🐯 tiger, animal|🦁 lion, animal|🐮 cow, animal|🐷 pig, animal|🐸 frog, animal|🐵 monkey, animal|🐔 chicken, hen|🐧 penguin, bird|🐦 bird, animal|🦉 owl, wise bird|🦄 unicorn, magic|🐴 horse, animal|🐢 turtle, tortoise|🐬 dolphin, sea|🐳 whale, sea|🐟 fish, sea|🐙 octopus, sea|🦀 crab, sea|🐘 elephant, animal|🦒 giraffe, animal|🦔 hedgehog, animal|🐿️ squirrel, chipmunk|🕊️ dove, peace bird|🌈 rainbow, pride hope|☀️ sun, sunny weather|🌤️ sun behind cloud, weather|⛅️ partly cloudy, weather|☁️ cloud, weather|🌧️ rain, weather|⛈️ thunderstorm, storm weather|⚡️ lightning, zap energy|🔥 fire, hot lit flame|💧 droplet, water|🌊 wave, sea ocean water|🌕 full moon, night|🌍 earth, globe world|🪐 ringed planet, saturn space|☄️ comet, space|🌌 milky way, galaxy stars night space;Food and drink:🍎 apple, red fruit|🍊 orange, tangerine fruit|🍋 lemon, fruit|🍌 banana, fruit|🍉 watermelon, fruit summer|🍇 grapes, fruit|🍓 strawberry, fruit|🍒 cherries, fruit|🍑 peach, fruit|🍍 pineapple, fruit|🥭 mango, fruit|🥝 kiwi, fruit|🥑 avocado, food|🍅 tomato, food|🥕 carrot, food|🌽 corn, maize|🍞 bread, loaf|🥐 croissant, breakfast|🧀 cheese, food|🍕 pizza, food|🍔 burger, hamburger|🍟 fries, chips|🌮 taco, food|🍣 sushi, food|🍜 noodles, ramen|🍝 spaghetti, pasta|🥗 salad, food|🍪 cookie, biscuit|🍩 doughnut, donut|🍫 chocolate, sweet|🍬 sweet, candy|🍭 lollipop, candy|🍦 ice cream, dessert|🥧 pie, pi dessert|🍯 honey, pot|☕️ coffee, hot drink tea|🍵 tea, green tea cup|🥛 milk, glass|🍷 wine, glass|🍸 cocktail, martini|🍹 tropical drink, cocktail holiday|🍺 beer, drink;Places and things:🏠 house, home|🏡 house with garden, home|🏖️ beach, holiday umbrella|⛰️ mountain, hill|🏔️ snowy mountain, peak|🏕️ camping, tent|🌅 sunrise, morning|🌄 sunrise over mountains, morning|🌃 night with stars, city|✈️ aeroplane, plane travel flight|🚀 rocket, launch space|🚗 car, drive|🚲 bicycle, bike|🚂 train, locomotive|⛵️ sailing boat, sailboat|🎡 ferris wheel, fair|🎢 roller coaster, fair|📚 books, study reading|📖 open book, read|✏️ pencil, write|🖊️ pen, write|📝 note, memo write|📬 mailbox, post letter|📷 camera, photo|📱 phone, mobile|💻 laptop, computer|⌚️ watch, time|⏰️ alarm clock, time wake|⌛️ hourglass, time|🕰️ mantel clock, time|💡 light bulb, idea|🔑 key, unlock|🗝️ old key, secret|🔒 locked, lock secure|🔓 unlocked, open|🔔 bell, ring|🎒 backpack, school|💼 briefcase, work job|💰 money bag, rich|💎 gem, diamond jewel|🧸 teddy bear, toy|🪁 kite, fly|🎵 music note, song|🎶 music notes, song melody|🎤 microphone, sing karaoke|🎸 guitar, music|🎹 piano, keyboard music|🎻 violin, music|🥁 drum, music|🎺 trumpet, music|🎭 theatre, drama masks|🎬 clapper board, film movie|🎨 palette, art paint|🎯 bullseye, target dart|🎲 dice, game chance|🧩 puzzle piece, jigsaw|🎮 video game, controller|⚽️ football, soccer|🏀 basketball, sport|🎾 tennis, sport|🏈 american football, sport|⚾️ baseball, sport|🏐 volleyball, sport|🏓 table tennis, ping pong|🏸 badminton, sport|⛳️ golf, flag hole|🏊 swimming, sport|🚴 cycling, sport bike|🧘 yoga, meditation calm|🎣 fishing, rod|🧗 climbing, sport|⛷️ skiing, winter sport|🏂 snowboarding, winter sport;Maths and symbols:➕️ plus, add|➖️ minus, subtract|✖️ multiply, times|➗️ divide, division|♾️ infinity, forever|🔢 numbers, 1234 count|💯 hundred, perfect score|🧮 abacus, maths count|📐 set square, geometry triangle ruler|📏 ruler, measure|📈 chart rising, graph up growth|📉 chart falling, graph down|📊 bar chart, graph statistics|🔬 microscope, science|🔭 telescope, astronomy stars|🧪 test tube, science chemistry|🧬 dna, science|⚛️ atom, science physics|🧲 magnet, attract|🧭 compass, direction|✅️ tick, check done yes|❌️ cross, no wrong|❓️ question mark, ask|❗️ exclamation mark, wow|⁉️ exclamation question, what|‼️ double exclamation, wow|💬 speech bubble, talk message|💭 thought bubble, think dream|💤 zzz, sleep|🔴 red circle, dot|🟠 orange circle, dot|🟡 yellow circle, dot|🟢 green circle, dot|🔵 blue circle, dot|🟣 purple circle, dot|⚫️ black circle, dot|⚪️ white circle, dot|🔺 red triangle, up|🔷 blue diamond, shape|⬆️ up arrow, north|➡️ right arrow, east next|⬇️ down arrow, south|⬅️ left arrow, west back|🔁 repeat, loop again|♻️ recycle, green|☮️ peace symbol, love|☯️ yin yang, balance";
+  var emoB = document.getElementById("gemo-b"), emoBox = document.getElementById("gemo"), emoQ = document.getElementById("gemo-q"), emoG = document.getElementById("gemo-g"), emoNone = document.getElementById("gemo-none"), emoAll = [], emoHeads = [];
+  function emoBuild(){ if(emoAll.length) return;      // made the first time the sheet is opened
+    EMO.split(";").forEach(function(group){ var at = group.indexOf(":"), h = document.createElement("div"); h.className = "gemo-h"; h.textContent = group.slice(0, at); emoG.appendChild(h); emoHeads.push(h);
+      group.slice(at + 1).split("|").forEach(function(e){ var sp = e.indexOf(" "), words = e.slice(sp + 1), name = words.split(",")[0], b = document.createElement("button");
+        b.type = "button"; b.textContent = e.slice(0, sp); b.title = name; b.setAttribute("aria-label", name); b.k = words.toLowerCase().replace(/,/g, ""); emoG.appendChild(b); emoAll.push(b); }); }); }
+  function emoFilter(){ var q = emoQ.value.toLowerCase().trim().split(/\s+/).filter(Boolean), found = 0;
+    emoAll.forEach(function(b){ b.hidden = !q.every(function(w){ return b.k.indexOf(w) >= 0; }); if(!b.hidden) found++; });
+    emoHeads.forEach(function(h){ h.hidden = q.length > 0; }); emoNone.hidden = found > 0; emoG.scrollTop = 0; }      // the group names show only while browsing
+  function emoOpen(v){ emoBox.hidden = !v; emoB.setAttribute("aria-expanded", v); if(!v) return;
+    emoBuild(); emoQ.value = ""; emoFilter(); if(matchMedia("(pointer: fine)").matches) emoQ.focus(); else ta.blur(); }      // (on a phone the keyboard is put away instead: it would cover the emoji. The message keeps its cursor all the same.)
+  function emoPut(ch){ var a = ta.selectionStart, z = ta.selectionEnd, full = cnt.parentNode;
+    if(ta.value.length - (z - a) + ch.length > MAX){ full.classList.add("full"); setTimeout(function(){ full.classList.remove("full"); }, 700); return; }      // no room left: the counter says so
+    ta.setRangeText(ch, a, z, "end"); refresh(); }
+  emoB.addEventListener("click", function(){ emoOpen(emoBox.hidden); });
+  emoQ.addEventListener("input", emoFilter);
+  emoG.addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest("button") : null; if(b) emoPut(b.textContent); });
+  emoQ.addEventListener("keydown", function(e){ if(e.key !== "Enter") return; e.preventDefault(); var first = emoQ.value.trim() ? emoAll.filter(function(b){ return !b.hidden; })[0] : null; if(first) emoPut(first.textContent); });      // Enter takes the first one found
+  // Esc closes the sheet first; only a second Esc closes the maker
+  emoBox.addEventListener("keydown", function(e){ if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); emoOpen(false); emoB.focus(); } });
+  dlg.addEventListener("cancel", function(e){ if(!emoBox.hidden){ e.preventDefault(); emoOpen(false); emoB.focus(); } });
+  function open(){ emoOpen(false); refresh(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); ta.focus(); }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
   document.getElementById("gopen").addEventListener("click", open);
   dlg.querySelector(".gx").addEventListener("click", close);
