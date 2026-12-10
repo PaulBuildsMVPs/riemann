@@ -1313,7 +1313,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
   // The colour and strength of a card's breathing border, as ["r,g,b", alpha]. The usual butter-yellow card keeps the primes' gold (the
   // stylesheet's own values, so nothing is returned for it). Any other card gets a deeper shade of its own colour: as much darker than
   // the card as that gold is than the butter yellow, and never lighter than the gold itself, so the border cannot melt into the pale
-  // page around it. A pale tint is given more of its own colour on the way. A card with no hue to speak of (white, cream, grey) gets a
+  // page around it. Its colour is kept moderate on the way: fuller than a pale tint, quieter than a loud one. A card with no hue to speak of (white, cream, grey) gets a
   // grey that is darker and drawn more strongly still, since grey has no colour to help it show; a card that is very dark already
   // simply uses its own colour.
   function lum(r, g, b){ function f(c){ c /= 255; return c <= 0.03928 ? c/12.92 : Math.pow((c + 0.055)/1.055, 2.4); } return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b); }
@@ -1322,7 +1322,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     var r = parseInt(bg.substr(0, 2), 16), g = parseInt(bg.substr(2, 2), 16), b = parseInt(bg.substr(4, 2), 16), L = lum(r, g, b);
     if(L <= 0.06) return [r + "," + g + "," + b, 0.62];
     var R = r/255, G = g/255, B = b/255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn, l = (mx + mn)/2, h = 0, sat = 0, grey = d < 0.07, aim = Math.min(GOLD_L, L*GOLD_L/USUAL_L), c, i;
-    if(grey) aim *= 0.72; else { sat = Math.max(0.55, d/(1 - Math.abs(2*l - 1))); h = (mx === R ? ((G - B)/d + 6) % 6 : mx === G ? (B - R)/d + 2 : (R - G)/d + 4)/6; }
+    if(grey) aim *= 0.72; else { sat = Math.min(0.66, Math.max(0.5, d/(1 - Math.abs(2*l - 1)))); h = (mx === R ? ((G - B)/d + 6) % 6 : mx === G ? (B - R)/d + 2 : (R - G)/d + 4)/6; }
     function k(n){ var a = (n + h*12) % 12; return Math.round(255*(l - sat*Math.min(l, 1 - l)*Math.max(-1, Math.min(a - 3, 9 - a, 1)))); }
     for(i=0; i<100; i++){ c = [k(0), k(8), k(4)]; if(lum(c[0], c[1], c[2]) <= aim) break; l -= 0.01; }
     return [c.join(","), grey ? 0.8 : 0.62]; }
