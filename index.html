@@ -299,17 +299,47 @@ h2{font-weight:500;font-size:clamp(24px,3.4vw,38px);line-height:1.22;margin:0;ma
 .gprev{border:1px dashed var(--rule);border-radius:10px;padding:18px;background:var(--paper)}
 .gprev .gcard{font-size:clamp(20px,4.6vw,26px)}
 .gprev .gcard.bg{padding:calc(18px + .25em) 18px}
-.gsw{display:flex;flex-wrap:wrap;gap:6px}      /* fifteen across, even when the maker shows a scrollbar */
-.gsw button,.gsw label{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(31,34,30,.16);padding:0;cursor:pointer;background:var(--c);transition:transform .15s}
-.gsw button:hover,.gsw label:hover{transform:scale(1.1)}
+.gsw{display:flex;flex-wrap:wrap;gap:6px}      /* fifteen across at the maker's full width, scrollbar or not; in a narrower window the last ones go to a second row */
+.gsw button{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(31,34,30,.16);padding:0;cursor:pointer;background:var(--c);transition:transform .15s}
+.gsw button:hover{transform:scale(1.1)}
 .gsw [aria-checked="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px #3564E0}
 .gsw .none{background:#fff linear-gradient(135deg,transparent 45%,#D8432F 45%,#D8432F 55%,transparent 55%)}
 .gsw .auto{background:linear-gradient(90deg,#1F221E 50%,#F7F4EA 50%)}
 .gsw .custom{background:conic-gradient(#F0483E,#F5A623,#F7E04B,#57C35A,#3CC6E8,#3D6BF2,#9B4DF0,#F0489B,#F0483E)}
-.gsw .custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.gsw .custom.open:not([aria-checked="true"]){box-shadow:0 0 0 2px var(--card),0 0 0 4px rgba(31,34,30,.3)}
 .gsw .custom i{position:absolute;inset:6px;border-radius:50%;background:var(--c);border:2px solid #fff;display:none;pointer-events:none}
 .gsw .custom[aria-checked="true"] i{display:block}
-.gsw .custom:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+/* any colour: the rainbow swatch opens this under its row. A square to choose the shade in (across: how vivid, up: how bright),
+   a slider for the hue, and boxes for exact numbers. --h, --s, --v and --c on the panel say where everything is. */
+.gpk{width:min(100%,292px);margin-top:10px;border:1px solid var(--rule);border-radius:10px;background:#fff;overflow:hidden}
+.gpk[hidden]{display:none}
+.gpk-sv{position:relative;height:150px;cursor:crosshair;touch-action:none;-webkit-user-select:none;user-select:none;
+  background:linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,rgba(255,255,255,0)),hsl(var(--h),100%,50%)}
+.gpk-sv i{position:absolute;left:calc(var(--s)*100%);top:calc(100% - var(--v)*100%);width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 2px #16181A;pointer-events:none}
+.gpk-sv:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.gpk-row{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
+.gpk-eye{position:relative;flex:none;width:28px;height:28px;margin-left:-4px;padding:3px;border:0;border-radius:6px;background:none;color:var(--ink);cursor:pointer}
+.gpk-eye::after,.gpk-fmt::after{content:"";position:absolute;inset:-4px}      /* a little more to press than there is to see */
+.gpk-fmt::after{inset:-8px -6px}
+.gpk-eye:hover,.gpk-fmt:hover{background:var(--paper);color:var(--ink)}
+.gpk-eye[hidden]{display:none}
+.gpk-eye svg,.gpk-fmt svg{display:block;width:100%;height:100%}
+.gpk-dot{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);border:1px solid rgba(31,34,30,.16)}
+/* the rainbow runs the way the reference does, red through purple and blue to green and back to red; its ends are drawn in by half a thumb so the colour under the thumb is the colour it gives */
+.gpk-hue{flex:1;min-width:0;margin:0;height:24px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;
+  --t:linear-gradient(to right,#f00 10px,#f0f calc(10px + (100% - 20px)/6),#00f calc(10px + (100% - 20px)/3),#0ff 50%,#0f0 calc(100% - 10px - (100% - 20px)/3),#ff0 calc(100% - 10px - (100% - 20px)/6),#f00 calc(100% - 10px))}
+.gpk-hue::-webkit-slider-runnable-track{height:12px;border-radius:3px;background:var(--t)}
+.gpk-hue::-moz-range-track{height:12px;border-radius:3px;background:var(--t)}
+.gpk-hue::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-4px;border-radius:50%;background:hsl(var(--h),100%,50%);border:2px solid #fff;box-shadow:0 0 0 1px rgba(31,34,30,.3),0 1px 3px rgba(0,0,0,.3)}
+.gpk-hue::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:hsl(var(--h),100%,50%);border:2px solid #fff;box-shadow:0 0 0 1px rgba(31,34,30,.3),0 1px 3px rgba(0,0,0,.3)}
+.gpk-f{display:grid;grid-template-columns:1fr 1fr 1fr 22px;gap:5px 8px;align-items:center;padding:0 12px 12px 14px}
+.gpk-f input{grid-row:1;min-width:0;width:100%;font:inherit;font-size:13px;text-align:center;padding:6px 2px;border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.gpk-f span{grid-row:2;font-size:11px;letter-spacing:.08em;color:var(--muted);text-align:center}
+.gpk-f.hex input:first-of-type,.gpk-f.hex span:first-of-type{grid-column:1/4}
+.gpk-f.hex input:not(:first-of-type),.gpk-f.hex span:not(:first-of-type){display:none}
+.gpk-fmt{position:relative;grid-row:2;grid-column:4;width:22px;height:22px;padding:2px;border:0;border-radius:6px;background:none;color:var(--muted);cursor:pointer}
+.gpk-f input:focus-visible,.gpk-eye:focus-visible,.gpk-fmt:focus-visible,.gpk-hue:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(pointer:coarse){.gpk-f input{font-size:16px}.gpk-hue{height:34px}}      /* (smaller text in a box makes phones zoom the page) */
 
 /* footer */
 footer{background:var(--deep);color:#DAD7CC;padding:64px 0 54px;font-size:13px}
@@ -1482,13 +1512,77 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     fg: {box: document.getElementById("gsw-fg"), first: ["auto", "Automatic"], wheel: "#2F5FE0",
          list: [["F7F4EA","Paper white"],["000000","Black"],["6B7280","Slate"],["85421E","Brown"],["C8372D","Red"],["E8792F","Orange"],["E3A32E","Amber"],["3F9B4F","Green"],["2F8F86","Teal"],["2F5FE0","Blue"],["8A3FE0","Violet"],["C9356F","Pink"]]}
   };
+  // ---- any colour: the rainbow swatch opens a picker under its row of swatches. A square to choose the shade in (across: how vivid,
+  //      up: how bright), a slider for the hue, and boxes for exact numbers. While it is open it shows the row's present colour, always:
+  //      a swatch pressed meanwhile moves its handle, and "no colour" puts it away. ----
+  var PICKS = [], FMT = 0, FMTS = [["R", "G", "B"], ["H", "S", "L"], ["HEX"]], FSAY = [["Red", "Green", "Blue"], ["Hue", "Saturation", "Lightness"], ["Hex code"]];      // one number format for both pickers
+  function hx(c){ return c.map(function(n){ return (n < 16 ? "0" : "") + n.toString(16); }).join("").toUpperCase(); }
+  function hsv2rgb(h, s, v){ function f(n){ var k = (n + h/60) % 6; return Math.round(255*(v - v*s*Math.max(0, Math.min(k, 4 - k, 1)))); } return [f(5), f(3), f(1)]; }
+  function rgb2hsv(r, g, b){ r /= 255; g /= 255; b /= 255; var mx = Math.max(r, g, b), d = mx - Math.min(r, g, b), h = 0;
+    if(d) h = 60*(mx === r ? ((g - b)/d + 6) % 6 : mx === g ? (b - r)/d + 2 : (r - g)/d + 4);
+    return [h, mx ? d/mx : 0, mx]; }
+  function sv2sl(s, v){ var l = v*(1 - s/2), m = Math.min(l, 1 - l); return [m ? (v - l)/m : 0, l]; }      // the same colour said the HSL way, and back
+  function sl2sv(s, l){ var v = l + s*Math.min(l, 1 - l); return [v ? 2*(1 - l/v) : 0, v]; }
+  function shut(){ var was = !emoBox.hidden || PICKS.some(function(p){ return p.open; }); emoOpen(false); PICKS.forEach(function(p){ p.show(false); }); return was; }      // puts away the emoji sheet and any picker, and says whether there was one
+  function picker(key, S, wheel){
+    var el = document.createElement("div"), me = {open: false}, h = 0, s = 0, v = 0;      // the colour is kept as hue, vividness and brightness: a grey then still knows its hue
+    el.className = "gpk"; el.id = "gpk-" + key; el.hidden = true; el.setAttribute("role", "group"); el.setAttribute("aria-label", key === "bg" ? "Any card colour" : "Any text colour");
+    el.innerHTML = '<div class="gpk-sv" tabindex="0" role="slider" aria-label="Shade: left and right for how vivid, up and down for how bright"><i></i></div>' +
+      '<div class="gpk-row"><button type="button" class="gpk-eye" aria-label="Pick a colour from the screen" title="Pick a colour from the screen" hidden>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.6-4.4 7.7-7.7 2.8 2.8-7.7 7.7z"/><path d="M12.3 6.9l4.8 4.8"/><path d="M13.3 7.9l2.3-2.3a2 2 0 0 1 2.8 2.8l-2.3 2.3" fill="currentColor"/></svg></button>' +
+        '<span class="gpk-dot"></span><input type="range" class="gpk-hue" min="0" max="360" step="1" aria-label="Hue"></div>' +
+      '<div class="gpk-f"><input type="text"><input type="text"><input type="text"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>' +
+        '<button type="button" class="gpk-fmt" aria-label="Change the number format" title="Change the number format"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10l4-4 4 4M8 14l4 4 4-4"/></svg></button></div>';
+    S.box.parentNode.insertBefore(el, S.box.nextSibling); wheel.setAttribute("aria-controls", el.id);
+    var sv = el.querySelector(".gpk-sv"), hue = el.querySelector(".gpk-hue"), eye = el.querySelector(".gpk-eye"), flds = el.querySelector(".gpk-f"), ins = [].slice.call(flds.querySelectorAll("input")), labs = flds.querySelectorAll("span");
+    ins.forEach(function(inp){ inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("autocapitalize", "off"); });
+    function cur(){ return hx(hsv2rgb(h, s, v)); }
+    function take(x){ var n = parseInt(x, 16), c = rgb2hsv(n >> 16, n >> 8 & 255, n & 255); if(c[1] && c[2]) h = c[0]; if(c[2]) s = c[1]; v = c[2]; }      // a grey keeps the hue it came from, and black the vividness too: the handle and the slider stay where they were
+    function paint(typing){ var c = cur(), q = sv2sl(s, v), t = FMT === 0 ? hsv2rgb(h, s, v) : FMT === 1 ? [Math.round(h) % 360, Math.round(q[0]*100) + "%", Math.round(q[1]*100) + "%"] : ["#" + c];
+      el.style.setProperty("--h", h); el.style.setProperty("--s", s); el.style.setProperty("--v", v); el.style.setProperty("--c", "#" + c);
+      hue.value = 360 - h; hue.setAttribute("aria-valuetext", Math.round(h) % 360 + " degrees");
+      sv.setAttribute("aria-valuenow", Math.round(s*100)); sv.setAttribute("aria-valuetext", Math.round(s*100) + "% vivid, " + Math.round(v*100) + "% bright");
+      flds.classList.toggle("hex", FMT === 2);
+      t.forEach(function(x, i){ if(ins[i] !== typing) ins[i].value = x; ins[i].setAttribute("aria-label", FSAY[FMT][i]); ins[i].setAttribute("inputmode", FMT === 2 ? "text" : "numeric"); labs[i].textContent = FMTS[FMT][i]; }); }      // (the box being typed in is left alone)
+    function put(typing){ G[key] = S.last = cur(); paint(typing); refresh(); }
+    function at(e){ var r = sv.getBoundingClientRect(); s = Math.max(0, Math.min(1, (e.clientX - r.left)/r.width)); v = 1 - Math.max(0, Math.min(1, (e.clientY - r.top)/r.height)); put(); }
+    sv.addEventListener("pointerdown", function(e){ if(e.button) return; e.preventDefault(); try{ sv.setPointerCapture(e.pointerId); }catch(x){} sv.focus({preventScroll: true}); at(e); });
+    sv.addEventListener("pointermove", function(e){ if(sv.hasPointerCapture && sv.hasPointerCapture(e.pointerId)) at(e); });      // a drag may leave the square: it follows along its edge
+    sv.addEventListener("keydown", function(e){ var d = e.shiftKey ? 0.1 : 0.01, k = e.key;
+      if(k === "ArrowLeft") s -= d; else if(k === "ArrowRight") s += d; else if(k === "ArrowUp") v += d; else if(k === "ArrowDown") v -= d; else return;
+      e.preventDefault(); s = Math.max(0, Math.min(1, s)); v = Math.max(0, Math.min(1, v)); put(); });
+    hue.addEventListener("input", function(){ h = 360 - hue.value; put(); });
+    function typed(inp, done){ var i = ins.indexOf(inp), x = inp.value.trim(), n, q;      // takes what a box holds, if that makes sense, and says whether anything moved
+      if(FMT === 2){ x = x.replace(/^#/, ""); if(done && /^[0-9a-f]{3}$/i.test(x)) x = x.replace(/./g, "$&$&"); x = hex(x); if(!x || x === cur()) return false; take(x); return true; }
+      n = parseFloat(x); if(isNaN(n)) return false;
+      if(FMT === 0){ q = hsv2rgb(h, s, v); n = Math.max(0, Math.min(255, Math.round(n))); if(q[i] === n) return false; q[i] = n; take(hx(q)); }
+      else if(i === 0) h = Math.max(0, Math.min(360, n));
+      else { q = sv2sl(s, v); q[i - 1] = Math.max(0, Math.min(1, n/100)); q = sl2sv(q[0], q[1]); if(q[1]) s = q[0]; v = q[1]; }
+      return true; }
+    function settle(inp){ if(FMT === 2 && typed(inp, true)) put(); else paint(); }      // on leaving a box, or Enter: a hex of three figures counts now, and every box is written out in full again
+    ins.forEach(function(inp){
+      inp.addEventListener("input", function(){ if(typed(inp)) put(inp); });
+      inp.addEventListener("blur", function(){ settle(inp); });
+      inp.addEventListener("keydown", function(e){ var d = e.key === "ArrowUp" ? 1 : e.key === "ArrowDown" ? -1 : 0, n = parseFloat(inp.value);
+        if(e.key === "Enter"){ e.preventDefault(); settle(inp); inp.select(); return; }
+        if(!d || FMT === 2 || isNaN(n)) return;      // the up and down keys step a number, by ten with Shift
+        e.preventDefault(); inp.value = n + d*(e.shiftKey ? 10 : 1); if(typed(inp)) put(); else paint(); inp.select(); }); });
+    el.querySelector(".gpk-fmt").addEventListener("click", function(){ FMT = (FMT + 1) % 3; paint(); });
+    if(window.EyeDropper){ eye.hidden = false; eye.addEventListener("click", function(){      // where the browser has one: a pipette for any colour on the screen
+      try{ new window.EyeDropper().open().then(function(r){ var x = hex(r && r.sRGBHex); if(x && me.open){ take(x); put(); } }, function(){}); }catch(x){} }); }
+    el.addEventListener("keydown", function(e){ if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); shut(); wheel.focus(); } });
+    me.show = function(on){ if(on === me.open) return; me.open = on; el.hidden = !on; wheel.classList.toggle("open", on); if(!on) return;
+      PICKS.forEach(function(p){ if(p !== me) p.show(false); }); if(G[key] !== cur()) take(G[key]); paint(); sv.focus({preventScroll: true});
+      var r = el.getBoundingClientRect(), d = dlg.getBoundingClientRect(), over = r.bottom + 14 - d.bottom;      // the whole picker in view, with as little scrolling as that takes
+      if(over > 0) dlg.scrollBy({top: over, behavior: reduce ? "auto" : "smooth"}); };
+    me.sync = function(){ var x = G[key]; if(!me.open) return; if(!x) me.show(false); else if(x !== cur()){ take(x); paint(); } };
+    return me; }
   Object.keys(SETS).forEach(function(key){ var S = SETS[key];
     function add(el, v, label){ el.setAttribute("role", "radio"); el.setAttribute("aria-label", label); el.title = label; el.dataset.v = v; S.box.appendChild(el); return el; }
     var none = document.createElement("button"); none.type = "button"; none.className = S.first[0]; add(none, "", S.first[1]); none.addEventListener("click", function(){ G[key] = null; refresh(); });
-    var wheel = document.createElement("label"); wheel.className = "custom"; wheel.innerHTML = '<i></i><input type="color" aria-label="Any colour">'; add(wheel, "custom", "Any colour");
-    var inp = wheel.querySelector("input"); inp.value = S.wheel;
-    function custom(){ G[key] = hex(inp.value); refresh(); }
-    inp.addEventListener("input", custom); inp.addEventListener("change", custom); inp.addEventListener("click", custom);
+    var wheel = document.createElement("button"); wheel.type = "button"; wheel.className = "custom"; wheel.innerHTML = "<i></i>"; add(wheel, "custom", "Any colour");
+    var pick = picker(key, S, wheel); PICKS.push(pick);
+    wheel.addEventListener("click", function(){ if(pick.open){ pick.show(false); return; } if(!G[key]) G[key] = S.last || hex(S.wheel); pick.show(true); refresh(); });      // from "no colour" it starts at the last colour made with it, or a bright one
     S.list.forEach(function(c){ var b = document.createElement("button"); b.type = "button"; b.style.setProperty("--c", "#" + c[0]); add(b, c[0], c[1]); b.addEventListener("click", function(){ G[key] = c[0]; refresh(); }); });
   });
   function refresh(){
@@ -1497,6 +1591,7 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
     Object.keys(SETS).forEach(function(key){ var S = SETS[key], v = G[key], known = S.list.some(function(c){ return c[0] === v; });
       S.box.querySelectorAll("[role=radio]").forEach(function(el){ var d = el.dataset.v, on = v ? (d === v || (d === "custom" && !known)) : d === "";
         el.setAttribute("aria-checked", on); if(d === "custom") el.style.setProperty("--c", v && !known ? "#" + v : "transparent"); }); });
+    PICKS.forEach(function(p){ p.sync(); });
   }
   // ---- emoji: a sheet under the message box, with a search. A press on one puts it into the message where the cursor is. ----
   // The list is "group:emoji name, words to search by|..." for each group. Single emoji only: nothing joined, no flags, no skin tones.
@@ -1518,10 +1613,10 @@ var railEl = document.querySelector(".rail"); new IntersectionObserver(function(
   emoQ.addEventListener("input", emoFilter);
   emoG.addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest("button") : null; if(b) emoPut(b.textContent); });
   emoQ.addEventListener("keydown", function(e){ if(e.key !== "Enter") return; e.preventDefault(); var first = emoQ.value.trim() ? emoAll.filter(function(b){ return !b.hidden; })[0] : null; if(first) emoPut(first.textContent); });      // Enter takes the first one found
-  // Esc closes the sheet first; only a second Esc closes the maker
-  emoBox.addEventListener("keydown", function(e){ if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); emoOpen(false); emoB.focus(); } });
-  dlg.addEventListener("cancel", function(e){ if(!emoBox.hidden){ e.preventDefault(); emoOpen(false); emoB.focus(); } });
-  function open(){ emoOpen(false); refresh(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); ta.focus(); }
+  // Esc puts away the emoji sheet and any colour picker first; only a second Esc closes the maker
+  emoBox.addEventListener("keydown", function(e){ if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); shut(); emoB.focus(); } });
+  dlg.addEventListener("cancel", function(e){ var emo = !emoBox.hidden; if(shut()){ e.preventDefault(); if(emo) emoB.focus(); } });
+  function open(){ shut(); refresh(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); ta.focus(); }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
   document.getElementById("gopen").addEventListener("click", open);
   dlg.querySelector(".gx").addEventListener("click", close);
